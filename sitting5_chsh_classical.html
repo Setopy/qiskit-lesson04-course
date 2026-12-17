@@ -1250,5 +1250,56 @@ document.addEventListener('click', function (e) {
   try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
 });
 </script>
+<!-- view-switch v1 -->
+<style>
+.viewbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 18px;padding:8px 12px;
+  border:1px solid rgba(127,127,127,.35);border-radius:8px;font-size:.95em}
+.viewbar a{font-weight:600}
+.viewbar button{font:inherit;padding:4px 10px;border-radius:6px;border:1px solid rgba(127,127,127,.6);
+  background:transparent;color:inherit;cursor:pointer}
+html.open-all .stepnav,html.open-all .dots,html.open-all .progress,html.open-all .stepbar .dots,
+html.open-all .cp-controls,html.open-all .nav-status{display:none!important}
+html.open-all mjx-container{position:relative;max-width:100%;overflow-x:auto;overflow-y:hidden}
+html.open-all mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}
+</style>
+<script>
+(function () {
+  var KEY = 'qiskit-course-show-all';
+  var r = document.documentElement;
+  var forced = /[?&]all\b/.test(location.search);
+  var on = forced;
+  try { if (!forced) on = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  var bar = document.createElement('div');
+  bar.className = 'viewbar';
+  bar.innerHTML = '<a href="contents.html">← All lessons: contents</a>' +
+    '<button type="button"></button><span class="viewnote"></span>';
+  var btn = bar.querySelector('button'), note = bar.querySelector('.viewnote');
+  var h1 = document.querySelector('h1');
+  if (h1 && h1.parentNode) h1.parentNode.insertBefore(bar, h1.nextSibling);
+  else document.body.insertBefore(bar, document.body.firstChild);
+  function apply() {
+    if (on) {
+      r.classList.remove('paced', 'js');
+      r.classList.add('open-all');
+      btn.textContent = 'Go back to step by step';
+      note.textContent = 'All steps are open.';
+      if (location.hash) {
+        var t = document.getElementById(location.hash.slice(1));
+        if (t) setTimeout(function () { t.scrollIntoView(); }, 50);
+      }
+    } else {
+      btn.textContent = 'Show all steps';
+      note.textContent = '';
+    }
+  }
+  btn.addEventListener('click', function () {
+    on = !on;
+    try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
+    if (on) { apply(); return; }
+    location.href = location.pathname;   /* reload so the step gate starts again */
+  });
+  apply();
+})();
+</script>
 </body>
 </html>
