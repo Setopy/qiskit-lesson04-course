@@ -1,0 +1,1254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 04 · Sitting 5</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb;      /* teal: outcome 0 / kept part / Π0 */
+    --other: #b45309; --other-soft: #f8e5cf;    /* amber: outcome 1 / Π1 */
+    --gate: #2557c7; --gate-soft: #e3eafb;      /* blue: gates and given state */
+    --faint: #b8b4aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 600 1.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 6px; }
+  h2 { font: 600 1.35rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 44px 0 10px;
+       padding-top: 14px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1.08rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 26px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  p, li { overflow-wrap: anywhere; }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel);
+         padding: 1px 4px; border-radius: 4px; }
+  .box { background: var(--panel); border-left: 4px solid var(--gate); padding: 10px 14px; margin: 16px 0;
+         border-radius: 0 6px 6px 0; }
+  .box.keep { border-left-color: var(--keep); }
+  .box.other { border-left-color: var(--other); }
+  .takeaway { font-style: italic; }
+  .math-scroll { overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 20px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl { overflow-x: auto; }
+  details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-top: 14px; }
+  summary { cursor: pointer; font: 600 1rem system-ui, -apple-system, sans-serif; }
+  ol.steps li, ul li { margin: 4px 0; }
+  /* SVG classes: colours come from the tokens above */
+  .s-ink { fill: var(--ink); } .s-muted { fill: var(--muted); }
+  .s-keep { fill: var(--keep); } .s-other { fill: var(--other); } .s-gate { fill: var(--gate); }
+  .f-bg { fill: var(--bg); } .f-panel { fill: var(--panel); }
+  .f-keep-soft { fill: var(--keep-soft); } .f-other-soft { fill: var(--other-soft); } .f-gate-soft { fill: var(--gate-soft); }
+  .l-ink { stroke: var(--ink); fill: none; } .l-faint { stroke: var(--faint); fill: none; }
+  .l-keep { stroke: var(--keep); fill: none; } .l-other { stroke: var(--other); fill: none; }
+  .l-gate { stroke: var(--gate); fill: none; } .l-muted { stroke: var(--muted); fill: none; }
+  .t { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .ts { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* ---------- paced steps ---------- */
+  section.step { margin-top: 44px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  section.step > h2 { border-top: 0; margin-top: 4px; padding-top: 0; }
+  .part { font: 600 0.78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.06em;
+          text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+              font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .dots { display: none; flex-wrap: wrap; gap: 2px; }
+  .dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+                 border: 2px solid var(--faint); background: transparent; }
+  .dot.final::before { border-radius: 3px; }
+  .dot.is-open::before { border-color: var(--keep); background: var(--keep-soft); }
+  .dot.is-here::before { border-color: var(--keep); background: var(--keep); }
+  .dot:disabled { cursor: default; }
+  .dot:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; border-radius: 4px; }
+  .checkpoint { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--other);
+                border-radius: 0 8px 8px 0; padding: 4px 16px 14px; margin: 30px 0 10px; }
+  .checkpoint > h3 { margin-top: 14px; }
+  .checkpoint details { background: var(--bg); }
+  .cp-controls { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px;
+                 font: 0.95rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-controls label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input { width: 9.5em; font: 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 5px 8px;
+              background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 6px; }
+  .btn { font: 600 0.92rem system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 12px; border-radius: 6px;
+         border: 1px solid var(--gate); background: var(--gate-soft); color: var(--ink); cursor: pointer; }
+  .btn.quiet { background: transparent; border-color: var(--faint); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible, .cp-input:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; }
+  .cp-feedback { min-height: 1.2em; margin: 6px 0 0; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-feedback.ok { color: var(--keep); } .cp-feedback.no { color: var(--other); }
+  .stepnav { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+             margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .nav-status { flex: 1 1 200px; color: var(--muted); font: 0.9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .paced-only { display: none; }
+  .paced .paced-only { display: block; }
+  .paced .dots { display: inline-flex; }
+  .paced .cp-controls, .paced .stepnav { display: flex; }
+  .paced section.step { display: none; border-top: 0; margin-top: 28px; }
+  .paced section.step.is-current { display: block; }
+</style>
+<style>mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}mjx-assistive-mml{max-width:100%!important}</style>
+
+<style id="code-blocks">
+details.codeblock { margin: 18px 0 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+details.codeblock > summary { cursor: pointer; padding: 10px 14px; font: 600 0.92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-tag { display: inline-block; font-size: 0.72rem; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  background: var(--gate-soft); color: var(--gate); }
+.code-note { margin: 0 14px 8px; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-wrap { position: relative; margin: 0 10px 10px; }
+pre.hl { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%;
+  font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff; border: 1px solid var(--rule); }
+pre.hl code { font: inherit; background: none; border: 0; padding: 0; }
+.copy-code { position: absolute; top: 6px; right: 6px; font: 0.75rem -apple-system, sans-serif; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+details.code-out { margin: 0 10px 12px; }
+details.code-out > summary { cursor: pointer; font: 0.85rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); padding: 4px 2px; }
+pre.out { margin: 6px 0; padding: 10px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; border-radius: 0; }
+div.out-math { margin: 6px 0; padding: 4px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f8f8f8; }
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+.hl { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .hl .hll { background-color: #49483e }
+:root:not([data-theme="light"]) .hl { background: #272822; color: #F8F8F2 }
+:root:not([data-theme="light"]) .hl .c { color: #959077 } /* Comment */
+:root:not([data-theme="light"]) .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root:not([data-theme="light"]) .hl .esc { color: #F8F8F2 } /* Escape */
+:root:not([data-theme="light"]) .hl .g { color: #F8F8F2 } /* Generic */
+:root:not([data-theme="light"]) .hl .k { color: #66D9EF } /* Keyword */
+:root:not([data-theme="light"]) .hl .l { color: #AE81FF } /* Literal */
+:root:not([data-theme="light"]) .hl .n { color: #F8F8F2 } /* Name */
+:root:not([data-theme="light"]) .hl .o { color: #FF4689 } /* Operator */
+:root:not([data-theme="light"]) .hl .x { color: #F8F8F2 } /* Other */
+:root:not([data-theme="light"]) .hl .p { color: #F8F8F2 } /* Punctuation */
+:root:not([data-theme="light"]) .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .hl .cm { color: #959077 } /* Comment.Multiline */
+:root:not([data-theme="light"]) .hl .cp { color: #959077 } /* Comment.Preproc */
+:root:not([data-theme="light"]) .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .hl .c1 { color: #959077 } /* Comment.Single */
+:root:not([data-theme="light"]) .hl .cs { color: #959077 } /* Comment.Special */
+:root:not([data-theme="light"]) .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root:not([data-theme="light"]) .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root:not([data-theme="light"]) .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root:not([data-theme="light"]) .hl .go { color: #66D9EF } /* Generic.Output */
+:root:not([data-theme="light"]) .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root:not([data-theme="light"]) .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .hl .gu { color: #959077 } /* Generic.Subheading */
+:root:not([data-theme="light"]) .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root:not([data-theme="light"]) .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root:not([data-theme="light"]) .hl .m { color: #AE81FF } /* Literal.Number */
+:root:not([data-theme="light"]) .hl .s { color: #E6DB74 } /* Literal.String */
+:root:not([data-theme="light"]) .hl .na { color: #A6E22E } /* Name.Attribute */
+:root:not([data-theme="light"]) .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root:not([data-theme="light"]) .hl .nc { color: #A6E22E } /* Name.Class */
+:root:not([data-theme="light"]) .hl .no { color: #66D9EF } /* Name.Constant */
+:root:not([data-theme="light"]) .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root:not([data-theme="light"]) .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root:not([data-theme="light"]) .hl .ne { color: #A6E22E } /* Name.Exception */
+:root:not([data-theme="light"]) .hl .nf { color: #A6E22E } /* Name.Function */
+:root:not([data-theme="light"]) .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root:not([data-theme="light"]) .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root:not([data-theme="light"]) .hl .nx { color: #A6E22E } /* Name.Other */
+:root:not([data-theme="light"]) .hl .py { color: #F8F8F2 } /* Name.Property */
+:root:not([data-theme="light"]) .hl .nt { color: #FF4689 } /* Name.Tag */
+:root:not([data-theme="light"]) .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root:not([data-theme="light"]) .hl .ow { color: #FF4689 } /* Operator.Word */
+:root:not([data-theme="light"]) .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root:not([data-theme="light"]) .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root:not([data-theme="light"]) .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root:not([data-theme="light"]) .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root:not([data-theme="light"]) .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .hl .hll { background-color: #49483e }
+:root[data-theme="dark"] .hl { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .hl .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .hl .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .hl .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .hl .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .hl .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .hl .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .hl .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .hl .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .hl .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .hl .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .hl .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .hl .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .hl .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root[data-theme="dark"] .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .hl .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .hl .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root[data-theme="dark"] .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .hl .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .hl .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .hl .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root[data-theme="dark"] .hl .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .hl .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .hl .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .hl .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .hl .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .hl .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .hl .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .hl .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<main>
+
+<p class="sub" style="margin:0 0 14px;font-size:0.92rem"><a href="index.html">← Lesson 04 course</a> · <a href="sitting4_superdense_coding.html">← Sitting 4: Superdense coding</a></p>
+
+<h1>Sitting 5: The CHSH game and classical strategies</h1>
+<p class="sub">Lesson 04 (Watrous), section “CHSH game”: the subsections “Nonlocal games”, “CHSH game description” and “Limitation of classical strategies” (deterministic and probabilistic). The source's figure of the referee, Alice and Bob is redrawn in Step 1; every other diagram is new and checked against the code.</p>
+
+<div class="box">
+  <strong>Where we stopped.</strong> Sittings 1 to 4 used a shared e-bit \(|\phi^+\rangle\) as a <em>resource inside a protocol</em>: with it, one qubit plus two classical bits teleports a qubit, and one qubit carries two classical bits. In both, someone sends something. This sitting and the next look at a situation where <em>nobody sends anything at all</em>, and ask whether the e-bit can still help. Today we set the scene and find the best that Alice and Bob can do <em>without</em> it.
+</div>
+
+<h3>Where we are going</h3>
+<p>One question runs through the sitting: <em>two players who cannot talk must give answers that are correlated in a way that depends on both of their questions. How often can they win, if they only have classical means?</em> Five steps, one idea each:</p>
+<ol class="steps">
+  <li><strong>Nonlocal games.</strong> A referee asks Alice \(x\) and Bob \(y\); they answer \(a\) and \(b\) without communicating; a fixed rule says win or lose.</li>
+  <li><strong>The CHSH game.</strong> Uniform question bits; win if and only if \(a \oplus b = x \wedge y\).</li>
+  <li><strong>Deterministic strategies.</strong> All 16 of them, and the parity argument that none wins more than 3 of the 4 question pairs.</li>
+  <li><strong>Probabilistic strategies.</strong> Shared randomness is a weighted average of deterministic strategies, so it cannot beat \(3/4\).</li>
+  <li><strong>What 3/4 means.</strong> The classical bound, a seeded simulation of 1000 rounds, and a first look at the number \(\cos^2(\pi/8) \approx 0.854\) that Sitting 6 reaches with an e-bit.</li>
+</ol>
+
+<h3>What we need from earlier sittings</h3>
+<ul>
+  <li><strong>XOR and AND on bits:</strong> \(a \oplus b\) is 1 exactly when \(a \ne b\); \(x \wedge y\) is 1 exactly when \(x = y = 1\).</li>
+  <li><strong>The four functions from one bit to one bit</strong> (Lesson 01): constant 0, identity, NOT, constant 1. We write one as the pair \(\big(f(0), f(1)\big)\): \((0,0)\), \((0,1)\), \((1,0)\), \((1,1)\).</li>
+  <li><strong>Probabilistic operations</strong> (Lesson 01): every probabilistic operation is a random choice of deterministic operations, so its effect is a weighted average of theirs.</li>
+  <li><strong>Expected value:</strong> if an event has probability \(p\) in each of \(n\) independent rounds, it happens \(np\) times on average, with standard deviation \(\sqrt{np(1-p)}\).</li>
+</ul>
+
+<div class="box keep paced-only">
+  <strong>How this page works.</strong> You see one step at a time. Each step ends with a checkpoint: predict the answer, then type it and press <em>Check</em> (or work it on paper and press <em>I've tried it</em>). That opens the next step. The working stays folded until you open it. You can go back to any earlier step with <em>Back</em> or the dots.
+</div>
+
+<!-- ======================================================= -->
+<section class="step" id="step-1" aria-labelledby="h-step-1">
+<div class="progress"><span class="plabel">Step 1 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-1" tabindex="-1">Step 1: Nonlocal games</h2>
+
+<p class="part">Intuition</p>
+<p>Think of two suspects questioned in separate rooms. They could agree on a story beforehand, but once the questioning starts they cannot talk. Each hears only <em>their own</em> question, yet the detective judges the <em>pair</em> of answers together. If the right answer for one of them depends on what the other was asked, they are in trouble: neither knows the other's question. A <strong>nonlocal game</strong> turns this situation into mathematics. “Nonlocal” refers to the separation: Alice and Bob may be so far apart that a light signal could not travel between them before they must answer.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 320" role="img" aria-label="The referee sends question x to Alice and y to Bob, receives answers a and b, and decides win or lose; a wall between Alice and Bob blocks communication">
+  <rect x="230" y="16" width="180" height="66" rx="8" class="f-gate-soft"/>
+  <rect x="230" y="16" width="180" height="66" rx="8" class="l-gate" stroke-width="1.5"/>
+  <text x="320" y="42" class="ts s-ink" font-size="16" font-weight="600" text-anchor="middle">Referee</text>
+  <text x="320" y="62" class="ts s-muted" font-size="12" text-anchor="middle">draws (x, y) with prob. p(x, y)</text>
+  <text x="320" y="76" class="ts s-muted" font-size="12" text-anchor="middle">then judges (a, b)</text>
+  <rect x="30" y="218" width="170" height="62" rx="8" class="f-panel"/>
+  <rect x="30" y="218" width="170" height="62" rx="8" class="l-ink" stroke-width="1.2"/>
+  <text x="115" y="245" class="ts s-ink" font-size="16" font-weight="600" text-anchor="middle">Alice</text>
+  <text x="115" y="267" class="ts s-muted" font-size="12" text-anchor="middle">sees x only</text>
+  <rect x="440" y="218" width="170" height="62" rx="8" class="f-panel"/>
+  <rect x="440" y="218" width="170" height="62" rx="8" class="l-ink" stroke-width="1.2"/>
+  <text x="525" y="245" class="ts s-ink" font-size="16" font-weight="600" text-anchor="middle">Bob</text>
+  <text x="525" y="267" class="ts s-muted" font-size="12" text-anchor="middle">sees y only</text>
+  <!-- questions (teal, down) -->
+  <line x1="245" y1="84" x2="108" y2="208" class="l-keep" stroke-width="2.5"/>
+  <polygon points="102,214 104,200 114,209" class="s-keep"/>
+  <text x="150" y="140" class="t s-keep" font-size="16" font-weight="600">x</text>
+  <line x1="395" y1="84" x2="532" y2="208" class="l-keep" stroke-width="2.5"/>
+  <polygon points="538,214 536,200 526,209" class="s-keep"/>
+  <text x="482" y="140" class="t s-keep" font-size="16" font-weight="600">y</text>
+  <!-- answers (amber, up) -->
+  <line x1="148" y1="216" x2="272" y2="94" class="l-other" stroke-width="2.5"/>
+  <polygon points="278,88 275,102 265,92" class="s-other"/>
+  <text x="222" y="170" class="t s-other" font-size="16" font-weight="600">a</text>
+  <line x1="492" y1="216" x2="368" y2="94" class="l-other" stroke-width="2.5"/>
+  <polygon points="362,88 365,102 375,92" class="s-other"/>
+  <text x="408" y="170" class="t s-other" font-size="16" font-weight="600">b</text>
+  <!-- wall -->
+  <line x1="320" y1="120" x2="320" y2="290" class="l-muted" stroke-width="3" stroke-dasharray="6 5"/>
+  <line x1="215" y1="252" x2="425" y2="252" class="l-faint" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <line x1="306" y1="238" x2="334" y2="266" class="l-other" stroke-width="2.5"/>
+  <line x1="334" y1="238" x2="306" y2="266" class="l-other" stroke-width="2.5"/>
+  <text x="330" y="140" class="ts s-muted" font-size="12">no messages</text>
+  <text x="330" y="155" class="ts s-muted" font-size="12">once play starts</text>
+  <text x="20" y="312" class="ts s-muted" font-size="12">Before the game: agree on a strategy (and, in Sitting 6, share an e-bit).</text>
+</svg>
+<figcaption>Teal: the questions, sent by the referee. Amber: the answers, sent back. The dashed wall means Alice and Bob cannot exchange anything during the game; the crossed line is the message they are not allowed to send.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>A <strong>nonlocal game</strong> is fixed by two things, both known to everyone in advance:</p>
+<ul>
+  <li>a probability \(p(x,y)\) for every pair of questions, where \(x\) is Alice's question and \(y\) is Bob's (classical states; bits in this sitting), and</li>
+  <li>a <strong>rule</strong> (predicate) \(V(x,y,a,b) \in \{0,1\}\) that says whether the answers \(a\) (Alice's) and \(b\) (Bob's) <em>win</em> (\(V = 1\)) or <em>lose</em> (\(V = 0\)) on the questions \((x,y)\).</li>
+</ul>
+<p>One round: the referee draws \((x,y)\) with probability \(p(x,y)\), sends \(x\) to Alice and \(y\) to Bob, collects \(a\) and \(b\), and announces \(V(x,y,a,b)\). Alice and Bob are a <em>team</em> (a cooperative game): they may plan together beforehand, but during the round they may not communicate. A <strong>strategy</strong> is that plan. Its quality is its winning probability</p>
+<div class="math-scroll">\[ \Pr(\text{win}) = \sum_{x,y} p(x,y)\,\Pr\big(V(x,y,a,b) = 1 \,\big|\, \text{questions } x, y\big). \]</div>
+
+<p class="part">Derivation</p>
+<h3>What “no communication” forces</h3>
+<ol>
+  <li>Alice's answer can only be computed from what Alice has: her question \(x\) and whatever she prepared in advance. So \(a\) may depend on \(x\) but <em>not</em> on \(y\).</li>
+  <li>Likewise \(b\) may depend on \(y\) and the advance plan, but not on \(x\).</li>
+  <li>The rule \(V\), however, may depend on all four of \(x, y, a, b\). That mismatch is the whole difficulty: the referee judges with information that neither player has alone.</li>
+</ol>
+
+<p class="part">Verification</p>
+<p>A tiny example shows the mismatch biting. <strong>Toy game:</strong> \(x\) and \(y\) are uniform bits, and the team wins if and only if \(b = x\) (Bob must announce <em>Alice's</em> question). Bob's answer is some function of \(y\) alone. Try Bob's plan “\(b = 0\) always”: he wins when \(x = 0\), which happens with probability \(1/2\). The code checks Bob's other plans; you will predict the best value in the checkpoint.</p>
+
+<p class="part">What it means</p>
+<p>A nonlocal game is a clean test of <em>correlation without communication</em>. Whatever resource the players share before the game (a list of agreed answers, shared random coins, or, later, an e-bit) can only help them by correlating their answers; it can never carry the questions across the wall. The game measures how much that correlation is worth.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: in a nonlocal game the referee judges the pair of answers with both questions in hand, while each player answers knowing only their own question; the strategy is all they can share.</p>
+
+<div class="checkpoint" data-answer="0.5" data-tol="0.005">
+  <h3>Checkpoint</h3>
+  <p>In the toy game above (uniform \(x, y\); win if and only if \(b = x\)), what is the <em>largest</em> winning probability any plan for Alice and Bob can reach without communication?</p>
+  <div class="cp-controls">
+    <label>Pr(win) = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 0.5"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(1/2\).</strong> Bob's answer is one of four functions of \(y\): \((0,0), (0,1), (1,0), (1,1)\). Whatever value \(b\) he outputs for a given \(y\), it equals \(x\) with probability \(1/2\), because \(x\) is a fair coin independent of \(y\) and Bob has no access to it:</p>
+    <div class="math-scroll">\[ \Pr(b = x) = \sum_{y} \tfrac12 \Pr\big(x = b(y)\big) = \sum_y \tfrac12 \cdot \tfrac12 = \tfrac12 . \]</div>
+    <p>Alice's answer does not enter the rule, so nothing she does helps. The game can be won with certainty only if Alice <em>sends</em> \(x\) to Bob, which is exactly what the wall forbids. (Sitting 6 will show that even an e-bit cannot help here: shared entanglement never carries a message.)</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 1</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting5.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 5: The CHSH game and classical strategies</span>
+<span class="c1"># (runs after setup.py; every helper here is prefixed s5_)</span>
+<span class="c1"># ============================================================</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">product</span>
+
+<span class="n">s5_bits</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">s5_funcs</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;const 0&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">&quot;identity&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;NOT&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">&quot;const 1&quot;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)}</span>   <span class="c1"># f -&gt; (f(0), f(1))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_win_prob</span><span class="p">(</span><span class="n">predicate</span><span class="p">,</span> <span class="n">alice</span><span class="p">,</span> <span class="n">bob</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># alice, bob: tuples (answer to question 0, answer to question 1)</span>
+    <span class="c1"># p: dict (x, y) -&gt; probability; default is uniform 1/4 each</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">p</span> <span class="ow">or</span> <span class="p">{(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span> <span class="mf">0.25</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">s5_bits</span><span class="p">,</span> <span class="n">s5_bits</span><span class="p">)}</span>
+    <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="p">[(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)]</span> <span class="o">*</span> <span class="n">predicate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">alice</span><span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="n">bob</span><span class="p">[</span><span class="n">y</span><span class="p">])</span> <span class="k">for</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">in</span> <span class="n">p</span><span class="p">)</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 1: Nonlocal games&quot;</span><span class="p">)</span>
+<span class="c1"># Toy game: x, y uniform bits; Alice and Bob win iff Bob&#39;s answer b equals ALICE&#39;s question x.</span>
+<span class="n">s5_toy</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">b</span> <span class="o">==</span> <span class="n">x</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bob&#39;s answer is a function of y only.  His 4 possible plans:&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s5_name</span><span class="p">,</span> <span class="n">s5_bob</span> <span class="ow">in</span> <span class="n">s5_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">s5_best</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">s5_win_prob</span><span class="p">(</span><span class="n">s5_toy</span><span class="p">,</span> <span class="n">s5_alice</span><span class="p">,</span> <span class="n">s5_bob</span><span class="p">)</span> <span class="k">for</span> <span class="n">s5_alice</span> <span class="ow">in</span> <span class="n">s5_funcs</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;  b(y) = </span><span class="si">{</span><span class="n">s5_name</span><span class="si">:</span><span class="s2">8s</span><span class="si">}</span><span class="s2"> -&gt; Pr(win) = </span><span class="si">{</span><span class="n">s5_best</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Best possible without communication: 0.5  (b carries no information about x)&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 1: Nonlocal games
+============================================================
+Bob's answer is a function of y only.  His 4 possible plans:
+  b(y) = const 0  -&gt; Pr(win) = 0.5
+  b(y) = identity -&gt; Pr(win) = 0.5
+  b(y) = NOT      -&gt; Pr(win) = 0.5
+  b(y) = const 1  -&gt; Pr(win) = 0.5
+Best possible without communication: 0.5  (b carries no information about x)
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-2" aria-labelledby="h-step-2">
+<div class="progress"><span class="plabel">Step 2 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-2" tabindex="-1">Step 2: The CHSH game</h2>
+
+<p class="part">Intuition</p>
+<p>The CHSH game (named after Clauser, Horne, Shimony and Holt, who described it in 1969 as an experiment rather than a game) asks for something almost reasonable: <em>agree</em>, except when both of you are asked “1”; then <em>disagree</em>. If the special case were absent, “both always say 0” would win every round. The single exceptional question pair, which neither player can recognise alone, is what makes it hard.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 290" role="img" aria-label="Two by two grid of question pairs. Three cells require a equal to b; the cell x equals 1, y equals 1 is left as a question mark">
+  <text x="330" y="22" class="ts s-muted" font-size="13" text-anchor="middle">Bob's question y</text>
+  <text x="235" y="48" class="t s-ink" font-size="15" text-anchor="middle">y = 0</text>
+  <text x="425" y="48" class="t s-ink" font-size="15" text-anchor="middle">y = 1</text>
+  <text x="44" y="165" class="ts s-muted" font-size="13" text-anchor="middle" transform="rotate(-90 44 165)">Alice's question x</text>
+  <text x="100" y="114" class="t s-ink" font-size="15" text-anchor="middle">x = 0</text>
+  <text x="100" y="220" class="t s-ink" font-size="15" text-anchor="middle">x = 1</text>
+  <!-- cells -->
+  <rect x="145" y="60" width="180" height="100" class="f-keep-soft"/><rect x="145" y="60" width="180" height="100" class="l-keep" stroke-width="1.5"/>
+  <text x="235" y="88" class="t s-muted" font-size="13" text-anchor="middle">x ∧ y = 0</text>
+  <text x="235" y="114" class="t s-keep" font-size="16" font-weight="600" text-anchor="middle">win: a = b</text>
+  <text x="235" y="140" class="t s-muted" font-size="12" text-anchor="middle">(a,b) = 00 or 11</text>
+  <rect x="335" y="60" width="180" height="100" class="f-keep-soft"/><rect x="335" y="60" width="180" height="100" class="l-keep" stroke-width="1.5"/>
+  <text x="425" y="88" class="t s-muted" font-size="13" text-anchor="middle">x ∧ y = 0</text>
+  <text x="425" y="114" class="t s-keep" font-size="16" font-weight="600" text-anchor="middle">win: a = b</text>
+  <text x="425" y="140" class="t s-muted" font-size="12" text-anchor="middle">(a,b) = 00 or 11</text>
+  <rect x="145" y="168" width="180" height="100" class="f-keep-soft"/><rect x="145" y="168" width="180" height="100" class="l-keep" stroke-width="1.5"/>
+  <text x="235" y="196" class="t s-muted" font-size="13" text-anchor="middle">x ∧ y = 0</text>
+  <text x="235" y="222" class="t s-keep" font-size="16" font-weight="600" text-anchor="middle">win: a = b</text>
+  <text x="235" y="248" class="t s-muted" font-size="12" text-anchor="middle">(a,b) = 00 or 11</text>
+  <rect x="335" y="168" width="180" height="100" class="f-other-soft"/><rect x="335" y="168" width="180" height="100" class="l-other" stroke-width="1.5"/>
+  <text x="425" y="196" class="t s-muted" font-size="13" text-anchor="middle">x ∧ y = ?</text>
+  <text x="425" y="222" class="t s-other" font-size="16" font-weight="600" text-anchor="middle">win: ?</text>
+  <text x="425" y="248" class="t s-muted" font-size="12" text-anchor="middle">(your checkpoint)</text>
+  <text x="530" y="100" class="ts s-muted" font-size="12">each cell</text>
+  <text x="530" y="116" class="ts s-muted" font-size="12">has prob. 1/4</text>
+</svg>
+<figcaption>The four question pairs, each drawn with probability \(1/4\). Teal cells: the rule asks for equal answers. The amber cell \((1,1)\) is left blank for the checkpoint; fill it in from the rule below.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>The <strong>CHSH game</strong> is the nonlocal game with</p>
+<ul>
+  <li>questions and answers all bits: \(x, y, a, b \in \{0,1\}\);</li>
+  <li>uniform questions: \(p(x,y) = 1/4\) for each of \((0,0), (0,1), (1,0), (1,1)\);</li>
+  <li>the rule: \((a,b)\) wins on \((x,y)\) if and only if</li>
+</ul>
+<div class="math-scroll">\[ a \oplus b \;=\; x \wedge y . \]</div>
+<p>Here \(\oplus\) is XOR (addition mod 2): \(a \oplus b = 0\) when \(a = b\), and \(1\) when \(a \ne b\). And \(\wedge\) is AND: \(x \wedge y = 1\) only for \(x = y = 1\). So the left side records whether the answers <em>differ</em>; the right side records whether <em>both</em> questions were 1.</p>
+
+<p class="part">Derivation</p>
+<h3>Turning the rule into a table, one row at a time</h3>
+<ol>
+  <li>\((x,y) = (0,0)\): \(x \wedge y = 0\), so we need \(a \oplus b = 0\), that is \(a = b\). Winning answers: \((0,0)\) and \((1,1)\).</li>
+  <li>\((0,1)\): \(0 \wedge 1 = 0\), so again \(a = b\).</li>
+  <li>\((1,0)\): \(1 \wedge 0 = 0\), so again \(a = b\).</li>
+  <li>\((1,1)\): you work this one out in the checkpoint.</li>
+</ol>
+<p>For each question pair exactly two of the four answer pairs win, so answering at random wins with probability \(2/4 = 1/2\) on every pair; any useful strategy must beat \(1/2\).</p>
+
+<p class="part">Verification</p>
+<p>Count the winning answer pairs over the whole table: \(4\) question pairs \(\times\) \(2\) winners each \(= 8\) of the \(16\) combinations \((x,y,a,b)\). The code lists them all from the rule \(a \oplus b = x \wedge y\) directly, so the table is not hand-copied.</p>
+
+<p class="part">What it means</p>
+<p>Alice knows \(x\) and Bob knows \(y\), but \(x \wedge y\) depends on both. Each player knows only half of what determines whether they should agree. If Alice's question is 0 she can be sure the target is “agree”, but she cannot tell Bob that; and if it is 1 she does not know whether Bob's is 0 or 1.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: CHSH = uniform question bits; win if and only if \(a \oplus b = x \wedge y\); answers must agree on three question pairs and do something different on the fourth.</p>
+
+<div class="checkpoint" data-answer="1" data-tol="0.005" data-alt="differ|theydiffer|a≠b|a!=b|disagree">
+  <h3>Checkpoint</h3>
+  <p>For the questions \((x,y) = (1,1)\), must \(a\) and \(b\) agree or differ to win? Type the value of \(a \oplus b\) that wins (0 = agree, 1 = differ), or type <code>agree</code> / <code>differ</code>.</p>
+  <div class="cp-controls">
+    <label>a ⊕ b = <input class="cp-input" type="text" inputmode="text" autocomplete="off" spellcheck="false" placeholder="0 or 1"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>They must differ: \(a \oplus b = 1\).</strong> Here \(x \wedge y = 1 \wedge 1 = 1\), so the rule needs \(a \oplus b = 1\), which means \(a \ne b\). Winning answers: \((0,1)\) and \((1,0)\). The full table:</p>
+    <div class="math-scroll">\[ \begin{array}{ccc} (x,y) & \text{win} & \text{lose} \\ \hline (0,0) & a = b & a \ne b \\ (0,1) & a = b & a \ne b \\ (1,0) & a = b & a \ne b \\ (1,1) & a \ne b & a = b \end{array} \]</div>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 2</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting5.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 2: The CHSH game&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s5_chsh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="c1"># win iff a XOR b = x AND y</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">((</span><span class="n">a</span> <span class="o">^</span> <span class="n">b</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">x</span> <span class="o">&amp;</span> <span class="n">y</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot; (x,y)  x AND y   winning answers (a,b)     rule&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">s5_bits</span><span class="p">,</span> <span class="n">s5_bits</span><span class="p">):</span>
+    <span class="n">s5_good</span> <span class="o">=</span> <span class="p">[(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">s5_bits</span><span class="p">,</span> <span class="n">s5_bits</span><span class="p">)</span> <span class="k">if</span> <span class="n">s5_chsh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot; (</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">,</span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">)     </span><span class="si">{</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="si">}</span><span class="s2">      </span><span class="si">{</span><span class="n">s5_good</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="s1">&#39;a = b&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;a != b&#39;</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 2: The CHSH game
+============================================================
+ (x,y)  x AND y   winning answers (a,b)     rule
+ (0,0)     0      [(0, 0), (1, 1)]   a = b
+ (0,1)     0      [(0, 0), (1, 1)]   a = b
+ (1,0)     0      [(0, 0), (1, 1)]   a = b
+ (1,1)     1      [(0, 1), (1, 0)]   a != b
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-3" aria-labelledby="h-step-3">
+<div class="progress"><span class="plabel">Step 3 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-3" tabindex="-1">Step 3: Deterministic strategies</h2>
+
+<p class="part">Intuition</p>
+<p>The simplest plan is a fixed rule book: “if asked 0, say this; if asked 1, say that.” Alice writes one, Bob writes one. Can some pair of rule books win every round? Try: to win the three “agree” pairs, the answers must be linked by a chain of equalities that, in the end, also forces \(a(1) = b(1)\), but the fourth pair needs \(a(1) \ne b(1)\). The chain closes on itself with the wrong parity.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Four answers a of 0, b of 0, a of 1, b of 1 on the corners of a square. Three sides demand equality and one side, for questions one one, demands inequality, so the loop cannot be satisfied">
+  <!-- square of constraints -->
+  <line x1="80" y1="70" x2="260" y2="70" class="l-keep" stroke-width="3"/>
+  <line x1="260" y1="70" x2="260" y2="250" class="l-keep" stroke-width="3"/>
+  <line x1="260" y1="250" x2="80" y2="250" class="l-other" stroke-width="3" stroke-dasharray="8 5"/>
+  <line x1="80" y1="250" x2="80" y2="70" class="l-keep" stroke-width="3"/>
+  <circle cx="80" cy="70" r="26" class="f-bg"/><circle cx="80" cy="70" r="26" class="l-ink" stroke-width="1.5"/>
+  <text x="80" y="75" class="t s-ink" font-size="14" text-anchor="middle">a(0)</text>
+  <circle cx="260" cy="70" r="26" class="f-bg"/><circle cx="260" cy="70" r="26" class="l-ink" stroke-width="1.5"/>
+  <text x="260" y="75" class="t s-ink" font-size="14" text-anchor="middle">b(0)</text>
+  <circle cx="260" cy="250" r="26" class="f-bg"/><circle cx="260" cy="250" r="26" class="l-ink" stroke-width="1.5"/>
+  <text x="260" y="255" class="t s-ink" font-size="14" text-anchor="middle">a(1)</text>
+  <circle cx="80" cy="250" r="26" class="f-bg"/><circle cx="80" cy="250" r="26" class="l-ink" stroke-width="1.5"/>
+  <text x="80" y="255" class="t s-ink" font-size="14" text-anchor="middle">b(1)</text>
+  <text x="170" y="60" class="t s-keep" font-size="13" text-anchor="middle">(0,0): =</text>
+  <text x="270" y="165" class="t s-keep" font-size="13">(1,0): =</text>
+  <text x="170" y="275" class="t s-other" font-size="13" text-anchor="middle">(1,1): ≠</text>
+  <text x="10" y="165" class="t s-keep" font-size="13">(0,1): =</text>
+  <text x="170" y="315" class="ts s-muted" font-size="12" text-anchor="middle">one loop, three “=” sides, one “≠” side</text>
+  <!-- build-up -->
+  <text x="360" y="40" class="ts s-ink" font-size="14" font-weight="600">Build-up</text>
+  <text x="360" y="68" class="t s-keep" font-size="13">1. win (0,0) ⇒ a(0) = b(0)</text>
+  <text x="360" y="92" class="t s-keep" font-size="13">2. win (0,1) ⇒ a(0) = b(1)</text>
+  <text x="360" y="116" class="t s-keep" font-size="13">3. win (1,0) ⇒ a(1) = b(0)</text>
+  <text x="360" y="146" class="t s-ink" font-size="13">⇒ b(1) = a(0) = b(0) = a(1)</text>
+  <text x="360" y="176" class="t s-other" font-size="13">4. win (1,1) needs a(1) ≠ b(1)  ✗</text>
+  <line x1="360" y1="196" x2="620" y2="196" class="l-faint" stroke-width="1"/>
+  <text x="360" y="220" class="ts s-muted" font-size="12">XOR all four conditions:</text>
+  <text x="360" y="242" class="t s-ink" font-size="13">left sides:  every answer twice → 0</text>
+  <text x="360" y="264" class="t s-ink" font-size="13">right sides: 0⊕0⊕0⊕1 = 1</text>
+  <text x="360" y="296" class="ts s-ink" font-size="13">strategies that win 3 of 4: <tspan class="s-other" font-weight="600">?</tspan></text>
+</svg>
+<figcaption>Left: each corner is one entry of the two rule books; each side is the condition one question pair imposes. Teal sides demand equality, the amber dashed side demands inequality. Right: the chain of equalities from three wins, then the clash. The count of best strategies is left as “?” for the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>A <strong>deterministic strategy</strong> is a pair of functions \(a:\{0,1\}\to\{0,1\}\) for Alice and \(b:\{0,1\}\to\{0,1\}\) for Bob; on questions \((x,y)\) they answer \(a(x)\) and \(b(y)\). Each is one of the 4 one-bit functions (constant 0, identity, NOT, constant 1), written as \(\big(a(0), a(1)\big)\), so there are \(4 \times 4 = 16\) deterministic strategies. With uniform questions its winning probability is</p>
+<div class="math-scroll">\[ \Pr(\text{win}) = \frac14 \sum_{x,y\in\{0,1\}} \big[\, a(x) \oplus b(y) = x \wedge y \,\big], \]</div>
+<p>where \([\,\cdot\,]\) is 1 if the statement inside is true and 0 otherwise: the fraction of the four question pairs that the strategy wins.</p>
+
+<p class="part">Derivation</p>
+<h3>No deterministic strategy wins all four pairs (the source's argument)</h3>
+<ol>
+  <li>Winning on \((0,0)\) means \(a(0) \oplus b(0) = 0\), i.e. \(a(0) = b(0)\).</li>
+  <li>Winning on \((0,1)\) means \(a(0) = b(1)\). Winning on \((1,0)\) means \(a(1) = b(0)\).</li>
+  <li>If all three hold, chain them: \(b(1) = a(0) = b(0) = a(1)\). So \(a(1) = b(1)\).</li>
+  <li>Winning on \((1,1)\) needs \(a(1) \oplus b(1) = 1\), i.e. \(a(1) \ne b(1)\). That contradicts step 3. So at least one pair is lost.</li>
+</ol>
+<h3>The same fact as a parity count</h3>
+<ol start="5">
+  <li>Write the four winning conditions as equations mod 2:
+  <div class="math-scroll">\[ a(0)\oplus b(0) = 0,\quad a(0)\oplus b(1) = 0,\quad a(1)\oplus b(0) = 0,\quad a(1)\oplus b(1) = 1. \]</div></li>
+  <li>XOR the four left sides: each of \(a(0), a(1), b(0), b(1)\) appears exactly twice, and \(v \oplus v = 0\), so the total is \(0\).</li>
+  <li>XOR the four right sides: \(0 \oplus 0 \oplus 0 \oplus 1 = 1\).</li>
+  <li>Since \(0 \ne 1\), the four equations can never all be true. More: flipping whether one equation holds flips the parity of its side, so the number of <em>false</em> equations is always <strong>odd</strong>: 1 or 3. A deterministic strategy therefore wins exactly \(3\) or exactly \(1\) of the four pairs, never 4, 2 or 0.</li>
+</ol>
+<p>Example reaching 3: \(a(0) = a(1) = b(0) = b(1) = 0\) (“everyone always says 0”) wins the three agree pairs and loses only \((1,1)\). So the best deterministic winning probability is exactly \(3/4\).</p>
+
+<p class="part">Verification</p>
+<p>The code enumerates all 16 strategies, prints which of the four pairs each wins, and asserts that every one loses an odd number of pairs. The only totals that occur are \(1/4\) and \(3/4\), matching step 8.</p>
+
+<p class="part">What it means</p>
+<p>The obstacle is not cleverness but arithmetic: a fixed rule book assigns one bit to each of four corners, and the four conditions on the sides of the loop have the wrong total parity. Whatever Alice and Bob write down in advance, one question pair in four is a guaranteed loss.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: every deterministic strategy wins exactly 3 or exactly 1 of the four question pairs, because the four conditions have left sides that XOR to 0 and right sides that XOR to 1; the best is \(3/4\).</p>
+
+<div class="checkpoint" data-answer="8" data-tol="0.5">
+  <h3>Checkpoint</h3>
+  <p>Of the 16 deterministic strategies, how many achieve the maximum \(3/4\)? (Hint: choose which pair to lose, then count how many ways the remaining three conditions can be met.)</p>
+  <div class="cp-controls">
+    <label>number = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 4"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>8 of the 16</strong> (the other 8 win only \(1/4\)).</p>
+    <ol>
+      <li>Pick the one question pair to lose: 4 choices. On the other three pairs the condition must hold; on the chosen pair it must fail.</li>
+      <li>Choose \(a(0)\) freely: 2 choices. Going round the loop, each side's required relation (“=” or “≠”, after flipping the one you chose to lose) fixes the next corner: \(b(0)\), then \(a(1)\), then \(b(1)\). The last side closes automatically, because flipping one side makes the parities match.</li>
+      <li>Total: \(4 \times 2 = 8\).</li>
+    </ol>
+    <p>Example: lose \((1,1)\) with \(a(0) = 0\) gives all zeros; with \(a(0) = 1\) gives all ones. Lose \((0,0)\) with \(a(0)=0\): \(b(1) = 0\), \(a(1) = 1\) (from \(a(1) \ne b(1)\)), \(b(0) = 1\): Alice uses identity, Bob uses NOT. The code's table shows exactly these 8 rows with total 3/4.</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 3</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting5.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 3: Deterministic strategies&quot;</span><span class="p">)</span>
+<span class="n">s5_table</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="p">(</span><span class="n">s5_an</span><span class="p">,</span> <span class="n">s5_a</span><span class="p">),</span> <span class="p">(</span><span class="n">s5_bn</span><span class="p">,</span> <span class="n">s5_b</span><span class="p">)</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">s5_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span> <span class="n">s5_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+    <span class="n">s5_wins</span> <span class="o">=</span> <span class="p">[</span><span class="n">s5_chsh</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">s5_a</span><span class="p">[</span><span class="n">x</span><span class="p">],</span> <span class="n">s5_b</span><span class="p">[</span><span class="n">y</span><span class="p">])</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">s5_bits</span><span class="p">,</span> <span class="n">s5_bits</span><span class="p">)]</span>
+    <span class="n">s5_table</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">s5_an</span><span class="p">,</span> <span class="n">s5_bn</span><span class="p">,</span> <span class="n">s5_wins</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;a(x)      b(y)      wins on (00,01,10,11)  total&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s5_an</span><span class="p">,</span> <span class="n">s5_bn</span><span class="p">,</span> <span class="n">s5_wins</span> <span class="ow">in</span> <span class="n">s5_table</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s5_an</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s5_bn</span><span class="si">:</span><span class="s2">9s</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">s5_wins</span><span class="si">}</span><span class="s2">           </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">s5_wins</span><span class="p">)</span><span class="si">}</span><span class="s2">/4&quot;</span><span class="p">)</span>
+<span class="n">s5_totals</span> <span class="o">=</span> <span class="p">[</span><span class="nb">sum</span><span class="p">(</span><span class="n">w</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">s5_table</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;number of strategies:&quot;</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">s5_table</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;wins out of 4 that occur:&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">s5_totals</span><span class="p">)))</span>          <span class="c1"># only 1 and 3: the number lost is odd</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;strategies winning 3 of 4:&quot;</span><span class="p">,</span> <span class="n">s5_totals</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">&quot;  winning 1 of 4:&quot;</span><span class="p">,</span> <span class="n">s5_totals</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1"># parity argument: the left sides a(x) XOR b(y) add to 0 mod 2; the right sides x AND y add to 1</span>
+<span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">s5_wins</span> <span class="ow">in</span> <span class="n">s5_table</span><span class="p">:</span>
+    <span class="k">assert</span> <span class="p">(</span><span class="mi">4</span> <span class="o">-</span> <span class="nb">sum</span><span class="p">(</span><span class="n">s5_wins</span><span class="p">))</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">1</span>                                <span class="c1"># odd number of losses, never 0</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 3: Deterministic strategies
+============================================================
+a(x)      b(y)      wins on (00,01,10,11)  total
+const 0   const 0   [1, 1, 1, 0]           3/4
+const 0   identity  [1, 0, 1, 1]           3/4
+const 0   NOT       [0, 1, 0, 0]           1/4
+const 0   const 1   [0, 0, 0, 1]           1/4
+identity  const 0   [1, 1, 0, 1]           3/4
+identity  identity  [1, 0, 0, 0]           1/4
+identity  NOT       [0, 1, 1, 1]           3/4
+identity  const 1   [0, 0, 1, 0]           1/4
+NOT       const 0   [0, 0, 1, 0]           1/4
+NOT       identity  [0, 1, 1, 1]           3/4
+NOT       NOT       [1, 0, 0, 0]           1/4
+NOT       const 1   [1, 1, 0, 1]           3/4
+const 1   const 0   [0, 0, 0, 1]           1/4
+const 1   identity  [0, 1, 0, 0]           1/4
+const 1   NOT       [1, 0, 1, 1]           3/4
+const 1   const 1   [1, 1, 1, 0]           3/4
+number of strategies: 16
+wins out of 4 that occur: [1, 3]
+strategies winning 3 of 4: 8   winning 1 of 4: 8
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-4" aria-labelledby="h-step-4">
+<div class="progress"><span class="plabel">Step 4 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-4" tabindex="-1">Step 4: Probabilistic strategies</h2>
+
+<p class="part">Intuition</p>
+<p>Perhaps randomness helps: flip coins, perhaps <em>shared</em> coins that Alice and Bob tossed together before the game so that their random choices are correlated. But a strategy that uses coins is just a strategy that <em>picks a rule book at random</em> and then follows it. Its winning probability is an average of the rule books' winning probabilities, and an average is never above the largest value being averaged.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="Number line of winning probability from 0 to 1. Eight deterministic strategies sit at one quarter and eight at three quarters; every mixture lies between them. Mixing three quarters and one half gives a question mark">
+  <rect x="180" y="96" width="280" height="28" class="f-keep-soft"/>
+  <line x1="40" y1="110" x2="600" y2="110" class="l-ink" stroke-width="1.5"/>
+  <line x1="460" y1="50" x2="460" y2="122" class="l-other" stroke-width="3"/>
+  <text x="476" y="80" class="ts s-other" font-size="12" font-weight="600">max = 3/4</text>
+  <!-- ticks: 0 at 40, 1 at 600 ; scale 560 -->
+  <line x1="40" y1="104" x2="40" y2="116" class="l-ink"/><text x="40" y="140" class="t s-muted" font-size="12" text-anchor="middle">0</text>
+  <line x1="600" y1="104" x2="600" y2="116" class="l-ink"/><text x="600" y="140" class="t s-muted" font-size="12" text-anchor="middle">1</text>
+  <line x1="320" y1="104" x2="320" y2="116" class="l-ink"/><text x="320" y="140" class="t s-muted" font-size="12" text-anchor="middle">1/2</text>
+  <text x="180" y="140" class="t s-muted" font-size="12" text-anchor="middle">1/4</text>
+  <text x="460" y="140" class="t s-muted" font-size="12" text-anchor="middle">3/4</text>
+  <!-- stacks of 8 dots -->
+  <g class="s-gate">
+    <circle cx="175" cy="90" r="4"/><circle cx="175" cy="80" r="4"/><circle cx="175" cy="70" r="4"/><circle cx="175" cy="60" r="4"/>
+    <circle cx="185" cy="90" r="4"/><circle cx="185" cy="80" r="4"/><circle cx="185" cy="70" r="4"/><circle cx="185" cy="60" r="4"/>
+    <circle cx="465" cy="90" r="4"/><circle cx="465" cy="80" r="4"/><circle cx="465" cy="70" r="4"/><circle cx="465" cy="60" r="4"/>
+    <circle cx="455" cy="90" r="4"/><circle cx="455" cy="80" r="4"/><circle cx="455" cy="70" r="4"/><circle cx="455" cy="60" r="4"/>
+  </g>
+  <text x="180" y="44" class="ts s-gate" font-size="12" text-anchor="middle">8 strategies</text>
+  <text x="460" y="44" class="ts s-gate" font-size="12" text-anchor="middle">8 strategies</text>
+  <text x="320" y="88" class="ts s-keep" font-size="12" text-anchor="middle">every mixture lands in here</text>
+  <!-- checkpoint example -->
+  <circle cx="320" cy="200" r="6" class="s-keep"/>
+  <circle cx="460" cy="200" r="6" class="s-keep"/>
+  <line x1="320" y1="200" x2="460" y2="200" class="l-keep" stroke-width="2"/>
+  <text x="320" y="226" class="t s-keep" font-size="12" text-anchor="middle">random answers 1/2</text>
+  <text x="470" y="226" class="t s-keep" font-size="12" text-anchor="middle">all-zeros 3/4</text>
+  <text x="390" y="190" class="t s-other" font-size="15" font-weight="600" text-anchor="middle">?</text>
+  <text x="40" y="205" class="ts s-muted" font-size="12">checkpoint: 50/50 mix</text>
+</svg>
+<figcaption>Blue dots: the 16 deterministic strategies at their winning probabilities (eight at \(1/4\), eight at \(3/4\)). Teal band: where any weighted average of them can land. The amber line is the ceiling \(3/4\). Bottom: the checkpoint's mixture, its value left as “?”.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>A <strong>probabilistic strategy with shared randomness</strong>: before the game, Alice and Bob draw a random value \(r\) with probability \(q(r)\) (both see the same \(r\)). For each \(r\) they have rule books \(a_r(x)\) and \(b_r(y)\). Private coins add nothing new: a coin Alice flips during the game can be flipped beforehand and folded into \(r\). Let \(W(a_r, b_r)\) be the winning probability of the deterministic strategy \((a_r, b_r)\) from Step 3. Then</p>
+<div class="math-scroll">\[ \Pr(\text{win}) = \sum_r q(r)\, W(a_r, b_r), \qquad q(r) \ge 0,\quad \sum_r q(r) = 1 . \]</div>
+
+<p class="part">Derivation</p>
+<ol>
+  <li>Condition on \(r\): once \(r\) is fixed the play is deterministic, so the winning probability given \(r\) is \(W(a_r, b_r)\).</li>
+  <li>Average over \(r\) (law of total probability): \(\Pr(\text{win}) = \sum_r q(r) W(a_r,b_r)\), a <em>convex combination</em> (non-negative weights summing to 1).</li>
+  <li>Step 3 showed \(W(a_r,b_r) \le 3/4\) for every \(r\). So
+  <div class="math-scroll">\[ \Pr(\text{win}) \le \sum_r q(r)\cdot \tfrac34 = \tfrac34 \sum_r q(r) = \tfrac34 . \]</div></li>
+  <li>Equality needs every \(r\) with \(q(r) > 0\) to use one of the 8 best rule books. Randomness can tie the best deterministic strategy; it can never beat it.</li>
+</ol>
+<p>Worked example: “Alice and Bob each answer with an independent fair coin” is the uniform mixture of all 16 rule books, so it wins \(\tfrac{8\cdot\frac34 + 8\cdot\frac14}{16} = \tfrac12\): matching the fact (Step 2) that random answers win each question pair half the time.</p>
+
+<p class="part">Verification</p>
+<p>The code averages the 16 deterministic values (giving \(0.5\)), then draws 10 000 random weight vectors \(q\) on the 16 strategies and finds that the largest mixture value is \(0.7488\), just under \(3/4\) and never above it. Putting all weight on the 8 best strategies gives exactly \(0.75\).</p>
+
+<p class="part">What it means</p>
+<p>Shared randomness is a powerful classical resource: it lets Alice and Bob coordinate without talking. But for a single game's winning probability it is only a way of choosing which fixed plan to follow. So \(3/4\) is the bound for <em>every</em> classical strategy, deterministic or probabilistic. This mirrors Lesson 01: a probabilistic operation is a random choice of deterministic ones.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: a classical probabilistic strategy is a weighted average of deterministic strategies, and an average never exceeds the maximum, so classical play wins CHSH with probability at most \(3/4\).</p>
+
+<div class="checkpoint" data-answer="0.625" data-tol="0.005" data-alt="5/8">
+  <h3>Checkpoint</h3>
+  <p>With a shared fair coin, Alice and Bob play the all-zeros strategy (wins \(3/4\)) on heads and the random-answer strategy (wins \(1/2\)) on tails. What is their overall winning probability?</p>
+  <div class="cp-controls">
+    <label>Pr(win) = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 0.5"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(5/8 = 0.625\).</strong></p>
+    <div class="math-scroll">\[ \Pr(\text{win}) = \tfrac12\cdot\tfrac34 + \tfrac12\cdot\tfrac12 = \tfrac38 + \tfrac14 = \tfrac58 = 0.625 . \]</div>
+    <p>It lies between the two values, below the better one. Note that “random answers” (\(1/2\)) is itself a probabilistic strategy, not one of the 16 deterministic ones: those win only \(3/4\) or \(1/4\). A mixture of mixtures is still a mixture of deterministic strategies, so the bound \(3/4\) still applies.</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 4</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting5.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 4: Probabilistic strategies&quot;</span><span class="p">)</span>
+<span class="n">s5_rand</span> <span class="o">=</span> <span class="mf">0.5</span>        <span class="c1"># independent fair coins for a and b: every (x,y) is won with prob 1/2</span>
+<span class="n">s5_mix</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="mf">0.75</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">s5_rand</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;50/50 mix of a 3/4 strategy and the random-answer (1/2) strategy:&quot;</span><span class="p">,</span> <span class="n">s5_mix</span><span class="p">)</span>
+<span class="c1"># random answers are themselves a uniform mixture of all 16 deterministic strategies:</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;average over all 16 deterministic strategies:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">s5_totals</span><span class="p">)</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+<span class="c1"># any probability weights q on the 16 strategies give a weighted average &lt;= 3/4</span>
+<span class="n">s5_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">s5_q</span> <span class="o">=</span> <span class="n">s5_rng</span><span class="o">.</span><span class="n">dirichlet</span><span class="p">(</span><span class="mf">0.2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">10000</span><span class="p">)</span>           <span class="c1"># 10 000 random mixtures</span>
+<span class="n">s5_vals</span> <span class="o">=</span> <span class="n">s5_q</span> <span class="o">@</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">s5_totals</span><span class="p">)</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;largest win probability among 10 000 random mixtures:&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s5_vals</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;(never above 0.75)&quot;</span><span class="p">)</span>
+<span class="n">s5_good</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">s5_totals</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;mixture of only the 3/4 strategies:&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span> <span class="o">/</span> <span class="mi">8</span> <span class="o">@</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">s5_totals</span><span class="p">)[</span><span class="n">s5_good</span><span class="p">]</span> <span class="o">/</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot;(equals the max, not more)&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 4: Probabilistic strategies
+============================================================
+50/50 mix of a 3/4 strategy and the random-answer (1/2) strategy: 0.625
+average over all 16 deterministic strategies: 0.5
+largest win probability among 10 000 random mixtures: 0.7488 (never above 0.75)
+mixture of only the 3/4 strategies: 0.75 (equals the max, not more)
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-5" aria-labelledby="h-step-5">
+<div class="progress"><span class="plabel">Step 5 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-5" tabindex="-1">Step 5: What 3/4 means</h2>
+
+<p class="part">Intuition</p>
+<p>Steps 3 and 4 together give a sharp statement: <em>no classical team, however clever or well supplied with shared coins, wins the CHSH game more than 75% of the time on average.</em> That turns the game into a test. If a team plays many rounds and wins clearly more than 75%, something non-classical was shared between them. Sitting 6 shows that an e-bit does exactly that.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 230" role="img" aria-label="Winning probability scale from one half to one: random answers at one half, the classical bound at three quarters marked as a wall, the e-bit strategy at about 0.854 beyond it, and one">
+  <!-- 0.5 at x=60, 1 at x=600: scale 1080 per unit -->
+  <rect x="60" y="86" width="270" height="28" class="f-keep-soft"/>
+  <rect x="330" y="86" width="270" height="28" class="f-gate-soft"/>
+  <line x1="60" y1="100" x2="600" y2="100" class="l-ink" stroke-width="1.5"/>
+  <line x1="330" y1="40" x2="330" y2="150" class="l-other" stroke-width="4"/>
+  <text x="322" y="36" class="ts s-other" font-size="13" font-weight="600" text-anchor="end">classical bound 3/4</text>
+  <line x1="60" y1="94" x2="60" y2="106" class="l-ink"/><text x="60" y="132" class="t s-muted" font-size="12" text-anchor="middle">0.5</text>
+  <line x1="600" y1="94" x2="600" y2="106" class="l-ink"/><text x="600" y="132" class="t s-muted" font-size="12" text-anchor="middle">1</text>
+  <text x="330" y="168" class="t s-other" font-size="12" text-anchor="middle">0.75</text>
+  <circle cx="60" cy="100" r="6" class="s-keep"/>
+  <text x="66" y="76" class="ts s-keep" font-size="12">random answers</text>
+  <circle cx="330" cy="100" r="6" class="s-keep"/>
+  <circle cx="441.9" cy="100" r="6" class="s-gate"/>
+  <text x="441.9" y="76" class="ts s-gate" font-size="12" text-anchor="middle">e-bit, Sitting 6</text>
+  <text x="441.9" y="132" class="t s-gate" font-size="12" text-anchor="middle">cos²(π/8) ≈ 0.854</text>
+  <text x="195" y="190" class="ts s-keep" font-size="12" text-anchor="middle">reachable classically</text>
+  <text x="465" y="190" class="ts s-gate" font-size="12" text-anchor="middle">impossible classically</text>
+  <text x="60" y="220" class="ts s-muted" font-size="12">1000 rounds of all-zeros: expected wins = <tspan class="s-other" font-weight="600">?</tspan></text>
+</svg>
+<figcaption>The scale from \(1/2\) to \(1\). Teal: winning probabilities a classical team can reach (the best sits on the amber wall at \(3/4\)). Blue: the region beyond the wall, where the e-bit strategy of Sitting 6 lands. The expected number of wins in the simulation is left as “?”.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>The <strong>classical value</strong> of the CHSH game is the largest winning probability over all classical strategies:</p>
+<div class="math-scroll">\[ \omega_{\text{classical}}(\text{CHSH}) = \max_{\text{classical strategies}} \Pr(\text{win}) = \tfrac34 . \]</div>
+<p>Over \(n\) independent rounds with winning probability \(p\) each, the number of wins \(N\) is a binomial random variable with mean \(np\) and standard deviation \(\sigma = \sqrt{np(1-p)}\).</p>
+
+<p class="part">Derivation</p>
+<ol>
+  <li>Upper bound: Step 3 (deterministic \(\le 3/4\)) plus Step 4 (mixtures are averages) give \(\Pr(\text{win}) \le 3/4\) for every classical strategy.</li>
+  <li>Achieved: the all-zeros strategy wins with probability exactly \(3/4\). So the maximum is \(3/4\), not merely at most \(3/4\).</li>
+  <li>For \(n = 1000\) rounds of all-zeros: \(\sigma = \sqrt{1000 \cdot \tfrac34 \cdot \tfrac14} = \sqrt{187.5} \approx 13.7\).</li>
+  <li>Preview, without proof: the e-bit strategy of Sitting 6 wins every question pair with probability \(\cos^2(\pi/8) = \tfrac{2+\sqrt2}{4} \approx 0.8536\). Over 1000 rounds that is about 854 wins, roughly \(104\) above the classical mean, more than \(7\sigma\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<p>The code plays 1000 rounds with seeded random questions (<code>np.random.default_rng(2026)</code>) and the all-zeros strategy. In that run the pair \((1,1)\) came up 269 times (expected 250), and every lost round was a \((1,1)\) round, as Step 3 predicts. The number of wins is in the code output; compare it with your checkpoint answer and with \(\sigma \approx 13.7\).</p>
+
+<p class="part">What it means</p>
+<p>\(3/4\) is a statement about <em>every</em> theory in which each player's answer is decided by local information (their own question plus anything shared in advance). An experiment that wins well above \(3/4\), with the players truly unable to signal, rules out all such explanations; this is the content of a Bell inequality test, the experiment Clauser, Horne, Shimony and Holt proposed. Note what the bound does <em>not</em> say: it says nothing about communication. With one message from Alice to Bob the game is easy.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: the classical value of CHSH is exactly \(3/4\); a team that reliably wins more must share something non-classical, and Sitting 6 shows an e-bit reaches \(\cos^2(\pi/8) \approx 0.854\).</p>
+
+<div class="checkpoint" data-answer="750" data-tol="0.5">
+  <h3>Checkpoint</h3>
+  <p>Alice and Bob play 1000 rounds with the best classical strategy (all answers 0). How many wins do you <em>expect</em> on average?</p>
+  <div class="cp-controls">
+    <label>expected wins = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 500"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>750.</strong> Each round is won with probability \(3/4\), independently, so the mean is \(1000 \cdot \tfrac34 = 750\), with standard deviation \(\approx 13.7\).</p>
+    <p>The seeded simulation gave <strong>731</strong> wins: the 269 rounds with questions \((1,1)\) were all lost and the other 731 all won. That is \(19\) below the mean, about \(1.4\sigma\), ordinary scatter. A run of the e-bit strategy would sit near 854, far outside this classical spread.</p>
+  </div>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 5</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting5.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 5: What 3/4 means&quot;</span><span class="p">)</span>
+<span class="n">s5_n</span> <span class="o">=</span> <span class="mi">1000</span>
+<span class="n">s5_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2026</span><span class="p">)</span>
+<span class="n">s5_x</span> <span class="o">=</span> <span class="n">s5_rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">s5_n</span><span class="p">)</span>                       <span class="c1"># referee&#39;s questions, uniform</span>
+<span class="n">s5_y</span> <span class="o">=</span> <span class="n">s5_rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">s5_n</span><span class="p">)</span>
+<span class="n">s5_a</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">s5_n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>                         <span class="c1"># best classical: a(x) = 0</span>
+<span class="n">s5_b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">s5_n</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>                         <span class="c1">#                 b(y) = 0</span>
+<span class="n">s5_won</span> <span class="o">=</span> <span class="p">(</span><span class="n">s5_a</span> <span class="o">^</span> <span class="n">s5_b</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">s5_x</span> <span class="o">&amp;</span> <span class="n">s5_y</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;rounds:&quot;</span><span class="p">,</span> <span class="n">s5_n</span><span class="p">,</span> <span class="s2">&quot;  wins:&quot;</span><span class="p">,</span> <span class="n">s5_won</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s2">&quot;  expected:&quot;</span><span class="p">,</span> <span class="mf">0.75</span> <span class="o">*</span> <span class="n">s5_n</span><span class="p">,</span>
+      <span class="s2">&quot;  std dev:&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s5_n</span> <span class="o">*</span> <span class="mf">0.75</span> <span class="o">*</span> <span class="mf">0.25</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;question pairs of the lost rounds:&quot;</span><span class="p">,</span> <span class="nb">sorted</span><span class="p">({(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">y</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">s5_x</span><span class="p">[</span><span class="o">~</span><span class="n">s5_won</span><span class="p">],</span> <span class="n">s5_y</span><span class="p">[</span><span class="o">~</span><span class="n">s5_won</span><span class="p">])}),</span>
+      <span class="s2">&quot;  (1,1) asked&quot;</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">s5_x</span> <span class="o">&amp;</span> <span class="n">s5_y</span><span class="p">)),</span> <span class="s2">&quot;times&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;classical bound 3/4 =&quot;</span><span class="p">,</span> <span class="mf">0.75</span><span class="p">,</span> <span class="s2">&quot;   e-bit strategy (Sitting 6) cos²(π/8) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 5: What 3/4 means
+============================================================
+rounds: 1000   wins: 731   expected: 750.0   std dev: 13.7
+question pairs of the lost rounds: [(1, 1)]   (1,1) asked 269 times
+classical bound 3/4 = 0.75    e-bit strategy (Sitting 6) cos²(π/8) = 0.8536
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="consolidation" aria-labelledby="h-consolidation">
+<div class="progress"><span class="plabel">Consolidation</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-consolidation" tabindex="-1">Consolidation</h2>
+
+<h3>Digest of the sitting</h3>
+<ul>
+  <li><strong>Nonlocal game:</strong> referee draws \((x,y)\) with known \(p(x,y)\); Alice answers \(a\) from \(x\), Bob answers \(b\) from \(y\), with no communication; a known rule \(V(x,y,a,b)\) decides win or lose.</li>
+  <li><strong>CHSH:</strong> uniform question bits; win if and only if \(a \oplus b = x \wedge y\): agree on \((0,0),(0,1),(1,0)\), differ on \((1,1)\).</li>
+  <li><strong>Deterministic strategies:</strong> 16 pairs of one-bit functions. The four conditions XOR to \(0\) on the left and \(1\) on the right, so each strategy loses an odd number of pairs: 8 strategies win \(3/4\), 8 win \(1/4\).</li>
+  <li><strong>Probabilistic strategies:</strong> a weighted average of deterministic ones, so \(\Pr(\text{win}) \le 3/4\) even with shared randomness.</li>
+  <li><strong>Classical value \(3/4\):</strong> 1000 rounds give about 750 wins (\(\sigma \approx 13.7\)); the e-bit strategy (Sitting 6) gives \(\cos^2(\pi/8) \approx 0.854\).</li>
+</ul>
+<p><strong>The distinction to keep:</strong> the bound \(3/4\) limits <em>correlation without communication</em> using classical resources. It does not limit what a message could do, and it is the number that entanglement will break without any message being sent.</p>
+
+<h3>Check questions</h3>
+<p>Work them by hand first. The code box below has matching fill-in variables (<code>my_5a</code>, <code>my_5b</code>, <code>my_5c</code>).</p>
+<ol type="a">
+  <li>Alice answers her own question and Bob answers his: \(a(x) = x\), \(b(y) = y\). What is their winning probability in the CHSH game?</li>
+  <li>A biased referee asks \((1,1)\) with probability \(1/2\) and each of the other three pairs with probability \(1/6\) (same winning rule). What is the best winning probability of a deterministic strategy?</li>
+  <li>With a shared coin, Alice and Bob play all-zeros with probability \(0.7\) and the strategy from (a) with probability \(0.3\). What is their winning probability?</li>
+</ol>
+
+<details>
+  <summary>Answer key (open after trying)</summary>
+  <h3>(a) \(1/4\)</h3>
+  <p>The answers are \((a,b) = (x,y)\). On \((0,0)\): \(a = b = 0\), win. On \((0,1)\) and \((1,0)\): \(a \ne b\) but the rule wants \(a = b\), lose. On \((1,1)\): \(a = b = 1\) but the rule wants \(a \ne b\), lose. One pair of four: \(1/4\). This is one of the 8 “worst” deterministic strategies.</p>
+
+  <h3>(b) \(5/6 \approx 0.8333\)</h3>
+  <p>The parity argument does not depend on the probabilities: every deterministic strategy still loses at least one question pair, and some lose exactly one, any one we like (Step 3 checkpoint). So the best is to lose the cheapest pair, one with probability \(1/6\), and win the rest: \(1 - \tfrac16 = \tfrac56\). Example: \(a(x) = x\), \(b(y) = \text{NOT } y\) loses only \((0,0)\). All-zeros would lose \((1,1)\) and win only \(1/2\) here.</p>
+
+  <h3>(c) \(0.6\)</h3>
+  <div class="math-scroll">\[ 0.7\cdot\tfrac34 + 0.3\cdot\tfrac14 = 0.525 + 0.075 = 0.6 . \]</div>
+  <p>A mixture, so it lies between \(1/4\) and \(3/4\), as Step 4 requires.</p>
+</details>
+
+<details class="codeblock" open><summary><span class="code-tag">Python</span> Check questions in code (fill in your answers, then run)</summary><p class="code-note">Replace each <code>None</code> with your answer (fractions such as <code>5/6</code> are fine) and run. Set the <code>SHOW_ANSWERS_5</code> switch to <code>True</code> to print the key.</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># Check questions for sitting 5: replace None with your answers</span>
+<span class="c1"># ============================================================</span>
+<span class="n">my_5a</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># (a) Pr(win) for a(x) = x, b(y) = y</span>
+<span class="n">my_5b</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># (b) best classical Pr(win) when p(1,1) = 1/2 and the other pairs have 1/6 each</span>
+<span class="n">my_5c</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># (c) Pr(win): shared coin, 0.7 -&gt; all answers 0, 0.3 -&gt; a(x) = x, b(y) = y</span>
+<span class="n">SHOW_ANSWERS_5</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Checking your sitting 5 answers&quot;</span><span class="p">)</span>
+<span class="n">s5_key</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;a&quot;</span><span class="p">:</span> <span class="mf">0.25</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="s2">&quot;c&quot;</span><span class="p">:</span> <span class="mf">0.6</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">s5_lab</span><span class="p">,</span> <span class="n">s5_ans</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="n">my_5a</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="n">my_5b</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="n">my_5c</span><span class="p">)):</span>
+    <span class="k">if</span> <span class="n">s5_ans</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">s5_lab</span><span class="si">}</span><span class="s2">) not answered&quot;</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">s5_ans</span><span class="p">)</span> <span class="o">-</span> <span class="n">s5_key</span><span class="p">[</span><span class="n">s5_lab</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mf">1e-3</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">s5_lab</span><span class="si">}</span><span class="s2">) correct&quot;</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">s5_lab</span><span class="si">}</span><span class="s2">) not yet, try again&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">SHOW_ANSWERS_5</span><span class="p">:</span>
+    <span class="n">s5_p</span> <span class="o">=</span> <span class="p">{(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">6</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="mi">1</span> <span class="o">/</span> <span class="mi">2</span><span class="p">}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a)&quot;</span><span class="p">,</span> <span class="n">s5_win_prob</span><span class="p">(</span><span class="n">s5_chsh</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="s2">&quot; wins only (0,0): a = b = 0&quot;</span><span class="p">)</span>
+    <span class="n">s5_best_b</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">s5_win_prob</span><span class="p">(</span><span class="n">s5_chsh</span><span class="p">,</span> <span class="n">s5_a2</span><span class="p">,</span> <span class="n">s5_b2</span><span class="p">,</span> <span class="n">s5_p</span><span class="p">)</span>
+                    <span class="k">for</span> <span class="n">s5_a2</span><span class="p">,</span> <span class="n">s5_b2</span> <span class="ow">in</span> <span class="n">product</span><span class="p">(</span><span class="n">s5_funcs</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">s5_funcs</span><span class="o">.</span><span class="n">values</span><span class="p">()))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b)&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s5_best_b</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; = 5/6: lose only one 1/6 pair, e.g. a(x) = x, b(y) = NOT y loses only (0,0)&quot;</span><span class="p">)</span>
+    <span class="n">s5_c</span> <span class="o">=</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">s5_win_prob</span><span class="p">(</span><span class="n">s5_chsh</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">s5_win_prob</span><span class="p">(</span><span class="n">s5_chsh</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c)&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s5_c</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; = 0.7*(3/4) + 0.3*(1/4)&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Checking your sitting 5 answers
+============================================================
+(a) not answered
+(b) not answered
+(c) not answered
+</pre></details></details>
+
+<h3>Next</h3>
+<p><strong>Next: <a href="sitting6_chsh_quantum.html">Sitting 6: The quantum strategy</a>.</strong> Alice and Bob share an e-bit \(|\phi^+\rangle\) before the game. Each rotates their own qubit by an angle that depends on their question and measures it. We will compute, for each question pair, the probability that the answers satisfy \(a \oplus b = x \wedge y\), and find \(\cos^2(\pi/8) \approx 0.854\) every time, beating the \(3/4\) proved here, with no communication at all.</p>
+</section>
+
+<p class="sub" style="margin-top:40px">Source: John Watrous, <em>Basics of quantum information</em>, Lesson 4 “Entanglement in action” (section “CHSH game”: “Nonlocal games”, “CHSH game description”, “Limitation of classical strategies”), IBM Quantum Learning. Explanations, diagrams, worked numbers and code on this page are written for this course. Back to the <a href="index.html">Lesson 04 contents</a>.</p>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.step'));
+    if (panels.length < 2) return;
+    var LAST = panels.length - 1;            /* the consolidation panel */
+    var KEY = 'lesson04-sitting5-progress-v1';
+    var unlocked = 0, current = 0;           /* unlocked = highest panel index the learner may open */
+
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.u === 'number' && typeof saved.c === 'number') {
+        unlocked = Math.max(0, Math.min(LAST, Math.floor(saved.u)));
+        current = Math.max(0, Math.min(unlocked, Math.floor(saved.c)));
+      }
+    } catch (e) {}
+    function save() {
+      try { window.localStorage.setItem(KEY, JSON.stringify({ u: unlocked, c: current })); } catch (e) {}
+    }
+
+    /* small arithmetic parser: numbers, + - * /, parentheses, √ or sqrt */
+    function evaluate(raw) {
+      var s = String(raw).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*')
+                         .replace(/sqrt/g, '√').replace(/\s+/g, '').replace(/°$/, '');
+      if (!s) return null;
+      var i = 0;
+      function peek() { return s.charAt(i); }
+      function num() {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error('bad');
+        i += m[0].length; return parseFloat(m[0]);
+      }
+      function factor() {
+        var c = peek();
+        if (c === '+') { i++; return factor(); }
+        if (c === '-') { i++; return -factor(); }
+        if (c === '√') { i++; return Math.sqrt(factor()); }
+        if (c === '(') { i++; var v = expr(); if (peek() !== ')') throw new Error('bad'); i++; return v; }
+        return num();
+      }
+      function term() {
+        var v = factor();
+        for (;;) {
+          var c = peek();
+          if (c === '*' || c === '/') { i++; var w = factor(); v = (c === '*') ? v * w : v / w; }
+          else if (c === '√' || c === '(') { v = v * factor(); }
+          else return v;
+        }
+      }
+      function expr() {
+        var v = term();
+        for (;;) {
+          var c = peek();
+          if (c === '+' || c === '-') { i++; var w = term(); v = (c === '+') ? v + w : v - w; }
+          else return v;
+        }
+      }
+      try { var v = expr(); return (i === s.length && isFinite(v)) ? v : null; } catch (e) { return null; }
+    }
+
+    /* progress dots and Back / Next controls in every panel */
+    panels.forEach(function (panel, idx) {
+      var dots = panel.querySelector('.dots');
+      if (dots) {
+        panels.forEach(function (_, j) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (j === LAST ? ' final' : '');
+          b.setAttribute('data-go', String(j));
+          b.setAttribute('aria-label', j === LAST ? 'Consolidation' : 'Step ' + (j + 1));
+          b.addEventListener('click', function () { go(j, true); });
+          dots.appendChild(b);
+        });
+      }
+      var nav = document.createElement('div');
+      nav.className = 'stepnav';
+      nav.innerHTML = '<button type="button" class="btn quiet nav-back">← Back</button>' +
+                      '<span class="nav-status" aria-live="polite"></span>' +
+                      (idx < LAST ? '<button type="button" class="btn nav-next">' +
+                        (idx === LAST - 1 ? 'Go to consolidation →' : 'Next step →') + '</button>' : '');
+      panel.appendChild(nav);
+      nav.querySelector('.nav-back').addEventListener('click', function () { go(idx - 1, true); });
+      var nx = nav.querySelector('.nav-next');
+      if (nx) nx.addEventListener('click', function () { go(idx + 1, true); });
+    });
+
+    /* checkpoints: committing (a typed answer or "I've tried it") unlocks the next panel */
+    Array.prototype.slice.call(document.querySelectorAll('.checkpoint')).forEach(function (cp) {
+      var panel = cp.closest('section.step');
+      var idx = panels.indexOf(panel);
+      var input = cp.querySelector('.cp-input');
+      var fb = cp.querySelector('.cp-feedback');
+      var target = parseFloat(cp.getAttribute('data-answer'));
+      var tol = parseFloat(cp.getAttribute('data-tol') || '0.005');
+      var alts = (cp.getAttribute('data-alt') || '').split('|').filter(Boolean).map(function (a) {
+        return a.toLowerCase().replace(/\s+/g, '');
+      });
+      function say(text, cls) { fb.textContent = text; fb.className = 'cp-feedback' + (cls ? ' ' + cls : ''); }
+      cp.querySelector('.cp-check').addEventListener('click', function () {
+        var raw = input.value;
+        var key = raw.toLowerCase().replace(/\s+/g, '').replace(/−/g, '-');
+        var ok;
+        if (alts.indexOf(key) !== -1) { ok = true; }
+        else {
+          var v = evaluate(raw);
+          if (v === null) {
+            say('Type a number (for example 0.5, 1/2, -1 or (2+√3)/4), or press “I’ve tried it”.', '');
+            return;
+          }
+          ok = Math.abs(v - target) <= tol;
+        }
+        if (ok) say('Correct. Open the working below to compare your reasoning; the next step is now open.', 'ok');
+        else say('Not yet. Your answer is recorded and the next step is open, but first open the working below to see where it differs.', 'no');
+        commit(idx);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cp.querySelector('.cp-check').click(); }
+      });
+      cp.querySelector('.cp-tried').addEventListener('click', function () {
+        say('Noted. Open the working below and compare it with what you wrote; the next step is now open.', '');
+        commit(idx);
+      });
+    });
+
+    function commit(idx) {
+      if (unlocked < idx + 1) unlocked = Math.min(LAST, idx + 1);
+      save(); render();
+    }
+
+    function go(j, user) {
+      if (j < 0 || j > unlocked || j > LAST) return;
+      current = j; save(); render();
+      if (user) {
+        var top = panels[j].getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo(0, Math.max(0, top));
+        var h = panels[j].querySelector('h2');
+        if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+
+    function render() {
+      panels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-current', idx === current);
+        Array.prototype.slice.call(panel.querySelectorAll('.dot')).forEach(function (d) {
+          var j = parseInt(d.getAttribute('data-go'), 10);
+          d.classList.toggle('is-here', j === current);
+          d.classList.toggle('is-open', j <= unlocked);
+          d.disabled = j > unlocked;
+          if (j === current) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        var back = panel.querySelector('.nav-back');
+        if (back) back.disabled = idx === 0;
+        var nx = panel.querySelector('.nav-next');
+        if (nx) nx.disabled = idx >= unlocked;
+        var st = panel.querySelector('.nav-status');
+        if (st) {
+          st.textContent = (idx < LAST && idx >= unlocked)
+            ? 'Answer the checkpoint, or press “I’ve tried it”, to open the next step.'
+            : (idx === LAST ? 'All five steps done.' : '');
+        }
+      });
+    }
+
+    render();
+    root.classList.add('paced');
+  } catch (err) {
+    root.classList.remove('paced');   /* fall back to showing every step */
+  }
+})();
+</script>
+
+<script id="code-copy">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.copy-code'); if (!b) return;
+  var t = b.parentNode.querySelector('pre.hl').innerText;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
+});
+</script>
+</body>
+</html>

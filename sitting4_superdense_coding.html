@@ -1,0 +1,1420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 04 · Sitting 4</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb;      /* teal: outcome 0 / kept part / Π0 */
+    --other: #b45309; --other-soft: #f8e5cf;    /* amber: outcome 1 / Π1 */
+    --gate: #2557c7; --gate-soft: #e3eafb;      /* blue: gates and given state */
+    --faint: #b8b4aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 600 1.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 6px; }
+  h2 { font: 600 1.35rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 44px 0 10px;
+       padding-top: 14px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1.08rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 26px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  p, li { overflow-wrap: anywhere; }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel);
+         padding: 1px 4px; border-radius: 4px; }
+  .box { background: var(--panel); border-left: 4px solid var(--gate); padding: 10px 14px; margin: 16px 0;
+         border-radius: 0 6px 6px 0; }
+  .box.keep { border-left-color: var(--keep); }
+  .box.other { border-left-color: var(--other); }
+  .takeaway { font-style: italic; }
+  .math-scroll { overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 20px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl { overflow-x: auto; }
+  details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-top: 14px; }
+  summary { cursor: pointer; font: 600 1rem system-ui, -apple-system, sans-serif; }
+  ol.steps li, ul li { margin: 4px 0; }
+  /* SVG classes: colours come from the tokens above */
+  .s-ink { fill: var(--ink); } .s-muted { fill: var(--muted); }
+  .s-keep { fill: var(--keep); } .s-other { fill: var(--other); } .s-gate { fill: var(--gate); }
+  .f-bg { fill: var(--bg); } .f-panel { fill: var(--panel); }
+  .f-keep-soft { fill: var(--keep-soft); } .f-other-soft { fill: var(--other-soft); } .f-gate-soft { fill: var(--gate-soft); }
+  .l-ink { stroke: var(--ink); fill: none; } .l-faint { stroke: var(--faint); fill: none; }
+  .l-keep { stroke: var(--keep); fill: none; } .l-other { stroke: var(--other); fill: none; }
+  .l-gate { stroke: var(--gate); fill: none; } .l-muted { stroke: var(--muted); fill: none; }
+  .t { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .ts { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* ---------- paced steps ---------- */
+  section.step { margin-top: 44px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  section.step > h2 { border-top: 0; margin-top: 4px; padding-top: 0; }
+  .part { font: 600 0.78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.06em;
+          text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+              font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .dots { display: none; flex-wrap: wrap; gap: 2px; }
+  .dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+                 border: 2px solid var(--faint); background: transparent; }
+  .dot.final::before { border-radius: 3px; }
+  .dot.is-open::before { border-color: var(--keep); background: var(--keep-soft); }
+  .dot.is-here::before { border-color: var(--keep); background: var(--keep); }
+  .dot:disabled { cursor: default; }
+  .dot:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; border-radius: 4px; }
+  .checkpoint { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--other);
+                border-radius: 0 8px 8px 0; padding: 4px 16px 14px; margin: 30px 0 10px; }
+  .checkpoint > h3 { margin-top: 14px; }
+  .checkpoint details { background: var(--bg); }
+  .cp-controls { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px;
+                 font: 0.95rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-controls label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input { width: 9.5em; font: 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 5px 8px;
+              background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 6px; }
+  .btn { font: 600 0.92rem system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 12px; border-radius: 6px;
+         border: 1px solid var(--gate); background: var(--gate-soft); color: var(--ink); cursor: pointer; }
+  .btn.quiet { background: transparent; border-color: var(--faint); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible, .cp-input:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; }
+  .cp-feedback { min-height: 1.2em; margin: 6px 0 0; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-feedback.ok { color: var(--keep); } .cp-feedback.no { color: var(--other); }
+  .stepnav { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+             margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .nav-status { flex: 1 1 200px; color: var(--muted); font: 0.9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .paced-only { display: none; }
+  .paced .paced-only { display: block; }
+  .paced .dots { display: inline-flex; }
+  .paced .cp-controls, .paced .stepnav { display: flex; }
+  .paced section.step { display: none; border-top: 0; margin-top: 28px; }
+  .paced section.step.is-current { display: block; }
+</style>
+<style>mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}mjx-assistive-mml{max-width:100%!important}</style>
+
+<style id="code-blocks">
+details.codeblock { margin: 18px 0 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+details.codeblock > summary { cursor: pointer; padding: 10px 14px; font: 600 0.92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-tag { display: inline-block; font-size: 0.72rem; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  background: var(--gate-soft); color: var(--gate); }
+.code-note { margin: 0 14px 8px; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-wrap { position: relative; margin: 0 10px 10px; }
+pre.hl { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%;
+  font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff; border: 1px solid var(--rule); }
+pre.hl code { font: inherit; background: none; border: 0; padding: 0; }
+.copy-code { position: absolute; top: 6px; right: 6px; font: 0.75rem -apple-system, sans-serif; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+details.code-out { margin: 0 10px 12px; }
+details.code-out > summary { cursor: pointer; font: 0.85rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); padding: 4px 2px; }
+pre.out { margin: 6px 0; padding: 10px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; border-radius: 0; }
+div.out-math { margin: 6px 0; padding: 4px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f8f8f8; }
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+.hl { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .hl .hll { background-color: #49483e }
+:root:not([data-theme="light"]) .hl { background: #272822; color: #F8F8F2 }
+:root:not([data-theme="light"]) .hl .c { color: #959077 } /* Comment */
+:root:not([data-theme="light"]) .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root:not([data-theme="light"]) .hl .esc { color: #F8F8F2 } /* Escape */
+:root:not([data-theme="light"]) .hl .g { color: #F8F8F2 } /* Generic */
+:root:not([data-theme="light"]) .hl .k { color: #66D9EF } /* Keyword */
+:root:not([data-theme="light"]) .hl .l { color: #AE81FF } /* Literal */
+:root:not([data-theme="light"]) .hl .n { color: #F8F8F2 } /* Name */
+:root:not([data-theme="light"]) .hl .o { color: #FF4689 } /* Operator */
+:root:not([data-theme="light"]) .hl .x { color: #F8F8F2 } /* Other */
+:root:not([data-theme="light"]) .hl .p { color: #F8F8F2 } /* Punctuation */
+:root:not([data-theme="light"]) .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .hl .cm { color: #959077 } /* Comment.Multiline */
+:root:not([data-theme="light"]) .hl .cp { color: #959077 } /* Comment.Preproc */
+:root:not([data-theme="light"]) .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .hl .c1 { color: #959077 } /* Comment.Single */
+:root:not([data-theme="light"]) .hl .cs { color: #959077 } /* Comment.Special */
+:root:not([data-theme="light"]) .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root:not([data-theme="light"]) .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root:not([data-theme="light"]) .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root:not([data-theme="light"]) .hl .go { color: #66D9EF } /* Generic.Output */
+:root:not([data-theme="light"]) .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root:not([data-theme="light"]) .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .hl .gu { color: #959077 } /* Generic.Subheading */
+:root:not([data-theme="light"]) .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root:not([data-theme="light"]) .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root:not([data-theme="light"]) .hl .m { color: #AE81FF } /* Literal.Number */
+:root:not([data-theme="light"]) .hl .s { color: #E6DB74 } /* Literal.String */
+:root:not([data-theme="light"]) .hl .na { color: #A6E22E } /* Name.Attribute */
+:root:not([data-theme="light"]) .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root:not([data-theme="light"]) .hl .nc { color: #A6E22E } /* Name.Class */
+:root:not([data-theme="light"]) .hl .no { color: #66D9EF } /* Name.Constant */
+:root:not([data-theme="light"]) .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root:not([data-theme="light"]) .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root:not([data-theme="light"]) .hl .ne { color: #A6E22E } /* Name.Exception */
+:root:not([data-theme="light"]) .hl .nf { color: #A6E22E } /* Name.Function */
+:root:not([data-theme="light"]) .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root:not([data-theme="light"]) .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root:not([data-theme="light"]) .hl .nx { color: #A6E22E } /* Name.Other */
+:root:not([data-theme="light"]) .hl .py { color: #F8F8F2 } /* Name.Property */
+:root:not([data-theme="light"]) .hl .nt { color: #FF4689 } /* Name.Tag */
+:root:not([data-theme="light"]) .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root:not([data-theme="light"]) .hl .ow { color: #FF4689 } /* Operator.Word */
+:root:not([data-theme="light"]) .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root:not([data-theme="light"]) .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root:not([data-theme="light"]) .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root:not([data-theme="light"]) .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root:not([data-theme="light"]) .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .hl .hll { background-color: #49483e }
+:root[data-theme="dark"] .hl { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .hl .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .hl .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .hl .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .hl .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .hl .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .hl .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .hl .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .hl .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .hl .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .hl .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .hl .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .hl .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .hl .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root[data-theme="dark"] .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .hl .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .hl .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root[data-theme="dark"] .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .hl .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .hl .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .hl .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root[data-theme="dark"] .hl .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .hl .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .hl .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .hl .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .hl .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .hl .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .hl .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .hl .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<main>
+
+<p class="sub" style="margin:0 0 14px;font-size:0.92rem"><a href="index.html">← Lesson 04 course</a> · <a href="sitting3_teleportation_qiskit.html">← Sitting 3: Teleportation in Qiskit</a></p>
+
+<h1>Sitting 4: Superdense coding</h1>
+<p class="sub">Lesson 04 (Watrous), section “Superdense coding” (protocol and analysis), plus the Qiskit section “Superdense coding” (the implementation and the random-bits test with a <code>coin</code> qubit). The source's circuit figure is redrawn in Step 1; every other diagram is new and checked against the code.</p>
+
+<div class="box">
+  <strong>Where we stopped.</strong> Teleportation (Sittings 2 and 3) moved one qubit from Alice to Bob using one shared e-bit and two classical bits, and we checked in Qiskit that Bob's qubit always ends in Alice's original state. This sitting runs the trade the other way round: one e-bit plus <em>one qubit</em> of communication delivers <em>two classical bits</em>.
+</div>
+
+<h3>Where we are going</h3>
+<p>One question runs through the sitting: <em>Alice and Bob share an e-bit. Alice wants to tell Bob two classical bits \(c\) and \(d\), but she may send him only one qubit. How can one qubit carry two bits, and what is the e-bit's role?</em> Five steps, one idea each:</p>
+<ol class="steps">
+  <li><strong>The task and the protocol.</strong> Alice applies \(Z\) if \(d=1\), then \(X\) if \(c=1\), and sends \(\mathsf{A}\); Bob applies a CNOT and an \(H\) and measures both qubits.</li>
+  <li><strong>Alice's encoding.</strong> Her four choices turn \(|\phi^+\rangle\) into the four Bell states, which are perfectly distinguishable.</li>
+  <li><strong>Bob's decoding.</strong> CNOT then \(H\) turn each Bell state into the standard basis state \(|cd\rangle\) (once with a harmless minus sign).</li>
+  <li><strong>Qiskit implementation.</strong> Four circuits, each giving its \(cd\) in all 1024 shots, and how to read the printed key.</li>
+  <li><strong>The random-bits test and the duality with teleportation.</strong> A <code>coin</code> qubit picks \(c,d\) at random; Alice's and Bob's bits always agree. Resource accounting and Holevo's limit.</li>
+</ol>
+
+<h3>What we need from earlier sittings</h3>
+<ul>
+  <li>Ordering: \(|x\,y\rangle = |x\rangle\otimes|y\rangle\); applying \(U\) then \(V\) is the matrix \(VU\) (last gate leftmost).</li>
+  <li>The e-bit \(|\phi^+\rangle = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)\), with \(\mathsf{A}\) held by Alice and \(\mathsf{B}\) by Bob.</li>
+  <li>The four Bell states: \(|\phi^\pm\rangle = \tfrac{1}{\sqrt2}(|00\rangle \pm |11\rangle)\), \(|\psi^\pm\rangle = \tfrac{1}{\sqrt2}(|01\rangle \pm |10\rangle)\). They form an orthonormal basis of two qubits.</li>
+  <li>The gates \(X = \begin{pmatrix}0&1\\1&0\end{pmatrix}\), \(Z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}\), \(H = \tfrac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), and the CNOT, which flips the target when the control is 1.</li>
+  <li>\(H|0\rangle = |+\rangle\), \(H|1\rangle = |-\rangle\), and back again: \(H|+\rangle = |0\rangle\), \(H|-\rangle = |1\rangle\).</li>
+</ul>
+
+<div class="box keep paced-only">
+  <strong>How this page works.</strong> You see one step at a time. Each step ends with a checkpoint: predict the answer, then type it and press <em>Check</em> (or work it on paper and press <em>I've tried it</em>). That opens the next step. The working stays folded until you open it. You can go back to any earlier step with <em>Back</em> or the dots.
+</div>
+
+<!-- ======================================================= -->
+<section class="step" id="step-1" aria-labelledby="h-step-1">
+<div class="progress"><span class="plabel">Step 1 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-1" tabindex="-1">Step 1: The task and the protocol</h2>
+
+<p class="part">Intuition</p>
+<p>A qubit measured on its own gives one bit, so it seems one qubit can carry at most one bit. The trick is that Bob does not measure Alice's qubit on its own. He already holds the other half \(\mathsf{B}\) of an e-bit. Alice's local gate on \(\mathsf{A}\) changes the <em>joint</em> state of the pair, and the joint state of two qubits has four perfectly distinguishable options. Once \(\mathsf{A}\) arrives, Bob has both qubits and can ask which of the four it is: two bits.</p>
+
+<p class="part">The concrete case</p>
+<p>Alice holds \(\mathsf{A}\), Bob holds \(\mathsf{B}\), and the pair starts in \(|\phi^+\rangle\). Alice's two bits are \(c\) and \(d\). The circuit below is the whole protocol; time runs left to right.</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Superdense coding circuit. Wires A and B start in the e-bit phi plus. In Alice's region, a Z gate on A controlled by the classical bit d, then an X gate on A controlled by c. A is then sent to Bob. In Bob's region, a CNOT with control A and target B, then H on A, then both qubits are measured: B gives c and A gives d.">
+  <rect x="100" y="22" width="190" height="130" rx="8" class="f-other-soft"/>
+  <text x="195" y="40" class="ts s-other" font-size="14" font-weight="600" text-anchor="middle">Alice</text>
+  <rect x="370" y="22" width="250" height="258" rx="8" class="f-gate-soft"/>
+  <text x="495" y="40" class="ts s-gate" font-size="14" font-weight="600" text-anchor="middle">Bob</text>
+  <text x="18" y="115" class="t s-ink" font-size="16">A</text>
+  <text x="18" y="215" class="t s-ink" font-size="16">B</text>
+  <line x1="40" y1="110" x2="530" y2="110" class="l-ink" stroke-width="1.6"/>
+  <line x1="40" y1="210" x2="530" y2="210" class="l-ink" stroke-width="1.6"/>
+  <path d="M 60 110 C 45 140, 75 180, 60 210" class="l-keep" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="70" y="165" class="t s-keep" font-size="13">|φ+⟩</text>
+  <!-- classical inputs -->
+  <text x="140" y="62" class="t s-other" font-size="14" text-anchor="middle">d</text>
+  <line x1="138" y1="68" x2="138" y2="94" class="l-other" stroke-width="1.4"/>
+  <line x1="142" y1="68" x2="142" y2="94" class="l-other" stroke-width="1.4"/>
+  <text x="230" y="62" class="t s-other" font-size="14" text-anchor="middle">c</text>
+  <line x1="228" y1="68" x2="228" y2="94" class="l-other" stroke-width="1.4"/>
+  <line x1="232" y1="68" x2="232" y2="94" class="l-other" stroke-width="1.4"/>
+  <rect x="122" y="94" width="36" height="32" rx="4" class="f-bg l-other" stroke-width="2"/>
+  <text x="140" y="116" class="t s-other" font-size="16" text-anchor="middle">Z</text>
+  <rect x="212" y="94" width="36" height="32" rx="4" class="f-bg l-other" stroke-width="2"/>
+  <text x="230" y="116" class="t s-other" font-size="16" text-anchor="middle">X</text>
+  <text x="140" y="144" class="ts s-muted" font-size="11" text-anchor="middle">if d = 1</text>
+  <text x="230" y="144" class="ts s-muted" font-size="11" text-anchor="middle">if c = 1</text>
+  <!-- sending -->
+  <path d="M 292 88 L 362 88" class="l-gate" stroke-width="2"/>
+  <path d="M 354 82 L 364 88 L 354 94" class="l-gate" stroke-width="2"/>
+  <text x="328" y="76" class="ts s-gate" font-size="12" text-anchor="middle">A sent</text>
+  <!-- Bob -->
+  <circle cx="400" cy="110" r="5" class="s-gate"/>
+  <line x1="400" y1="110" x2="400" y2="222" class="l-gate" stroke-width="2"/>
+  <circle cx="400" cy="210" r="12" class="f-bg l-gate" stroke-width="2"/>
+  <text x="400" y="250" class="ts s-muted" font-size="11" text-anchor="middle">CNOT</text>
+  <text x="400" y="264" class="ts s-muted" font-size="11" text-anchor="middle">control A, target B</text>
+  <rect x="442" y="94" width="36" height="32" rx="4" class="f-bg l-gate" stroke-width="2"/>
+  <text x="460" y="116" class="t s-gate" font-size="16" text-anchor="middle">H</text>
+  <rect x="512" y="94" width="36" height="32" rx="4" class="f-bg l-ink" stroke-width="1.6"/>
+  <path d="M 518 118 A 12 12 0 0 1 542 118" class="l-ink" stroke-width="1.4"/>
+  <line x1="530" y1="118" x2="540" y2="102" class="l-ink" stroke-width="1.4"/>
+  <rect x="512" y="194" width="36" height="32" rx="4" class="f-bg l-ink" stroke-width="1.6"/>
+  <path d="M 518 218 A 12 12 0 0 1 542 218" class="l-ink" stroke-width="1.4"/>
+  <line x1="530" y1="218" x2="540" y2="202" class="l-ink" stroke-width="1.4"/>
+  <line x1="548" y1="108" x2="586" y2="108" class="l-ink" stroke-width="1.3"/>
+  <line x1="548" y1="112" x2="586" y2="112" class="l-ink" stroke-width="1.3"/>
+  <line x1="548" y1="208" x2="586" y2="208" class="l-ink" stroke-width="1.3"/>
+  <line x1="548" y1="212" x2="586" y2="212" class="l-ink" stroke-width="1.3"/>
+  <text x="596" y="116" class="t s-other" font-size="16">d</text>
+  <text x="596" y="216" class="t s-other" font-size="16">c</text>
+</svg>
+<figcaption>Amber: Alice's classical bits and the gates they switch on. Blue: the one qubit that travels, and Bob's decoding gates. Teal dashes: the e-bit shared before the protocol starts. Note the read-out: <strong>\(\mathsf{B}\) gives \(c\)</strong> and <strong>\(\mathsf{A}\) gives \(d\)</strong>.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p><strong>Superdense coding</strong> (the source's convention, kept exactly):</p>
+<ol>
+  <li>If \(d = 1\), Alice applies \(Z\) to \(\mathsf{A}\); if \(d = 0\) she does nothing.</li>
+  <li>Then, if \(c = 1\), Alice applies \(X\) to \(\mathsf{A}\); if \(c = 0\) she does nothing.</li>
+  <li>Alice sends \(\mathsf{A}\) to Bob.</li>
+  <li>Bob applies a CNOT with \(\mathsf{A}\) as control and \(\mathsf{B}\) as target, then \(H\) to \(\mathsf{A}\).</li>
+  <li>Bob measures \(\mathsf{B}\) in the standard basis to get \(c\), and \(\mathsf{A}\) to get \(d\).</li>
+</ol>
+<p>Here \(c, d \in \{0,1\}\) are classical bits known only to Alice at the start, \(\mathsf{A}\) and \(\mathsf{B}\) are qubits, and “standard basis measurement” is the measurement of Lesson 01. Alice's whole action is the single gate \(X^c Z^d\) on \(\mathsf{A}\) (with \(X^0 = Z^0 = \mathbb{I}\)); \(Z^d\) is written on the right because it acts first.</p>
+
+<p class="part">Derivation</p>
+<h3>Counting what is spent and what is delivered</h3>
+<ol>
+  <li><strong>Before the protocol:</strong> one e-bit is shared. It was created earlier (for example, by Alice and sent to Bob in advance), and it carries no information about \(c, d\), which may not even have been chosen yet.</li>
+  <li><strong>Alice's turn:</strong> she touches only \(\mathsf{A}\). Four choices of \((c,d)\) mean four possible gates: \(\mathbb{I}\), \(Z\), \(X\), \(XZ\).</li>
+  <li><strong>Communication:</strong> exactly one qubit, \(\mathsf{A}\), crosses from Alice to Bob. No classical message is sent.</li>
+  <li><strong>Bob's turn:</strong> he now holds both qubits, applies two gates and measures two qubits, getting a two-bit string.</li>
+</ol>
+<p>The claim to be proved in Steps 2 and 3 is that this two-bit string is exactly \(cd\), with probability 1.</p>
+
+<p class="part">Verification</p>
+<ul>
+  <li>Only local operations by Alice: every gate she applies acts on \(\mathsf{A}\) alone, so she never needs \(\mathsf{B}\). ✓</li>
+  <li>The order “\(Z\) first, then \(X\)” matters only up to a sign, since \(XZ = -ZX\); a sign multiplying the whole state cannot be seen (check question (a) makes this precise). ✓</li>
+  <li>The four gate choices are distinct for the four values of \(cd\), so nothing is lost in the encoding. ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>The communication channel carries one qubit, yet Bob ends with two bits. The extra bit was in a sense “pre-paid”: the e-bit was delivered beforehand, when nobody knew what the message would be. Superdense coding converts that stored entanglement into classical capacity at the moment the message is sent.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: with one shared e-bit, Alice encodes \(cd\) by applying \(X^cZ^d\) to her half, sends that one qubit, and Bob decodes with CNOT then \(H\), reading \(c\) from \(\mathsf{B}\) and \(d\) from \(\mathsf{A}\).</p>
+
+<div class="checkpoint" data-answer="2" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>In one run of the protocol, how many qubits travel from Alice to Bob, and how many classical bits does Bob learn? Type the number of <strong>classical bits Bob learns per qubit sent</strong>.</p>
+  <div class="cp-controls">
+    <label>bits per qubit sent = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>One qubit travels; two classical bits arrive: 2 bits per qubit sent.</strong></p>
+    <p>Only \(\mathsf{A}\) crosses (the blue arrow). Bob measures two qubits, \(\mathsf{B}\) and \(\mathsf{A}\), so he reads a two-bit string, and Steps 2 and 3 show it equals \(cd\) every time. The cost not shown in the count is the e-bit, consumed by the protocol: afterwards Alice and Bob no longer share \(|\phi^+\rangle\).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 1</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting4.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 4: Superdense coding</span>
+<span class="c1"># (runs after setup.py; every helper here is prefixed s4_)</span>
+<span class="c1"># Order: |x y&gt; = |x&gt; ⊗ |y&gt;; in Qiskit the RIGHT-most factor is qubit 0.</span>
+<span class="c1"># As in the source, qubit 0 = A (Alice) and qubit 1 = B (Bob), so a</span>
+<span class="c1"># Qiskit ket |q1 q0&gt; reads |B A&gt;: the source&#39;s (B,A) order.</span>
+<span class="c1"># ============================================================</span>
+<span class="n">s4_I</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s4_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="n">s4_Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="n">s4_H</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s4_ket</span> <span class="o">=</span> <span class="p">{</span><span class="n">b</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)[</span><span class="nb">int</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span> <span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">&quot;00&quot;</span><span class="p">,</span> <span class="s2">&quot;01&quot;</span><span class="p">,</span> <span class="s2">&quot;10&quot;</span><span class="p">,</span> <span class="s2">&quot;11&quot;</span><span class="p">]}</span>   <span class="c1"># |B A&gt;</span>
+<span class="n">s4_bell</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;phi+&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;00&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;11&quot;</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+    <span class="s2">&quot;phi-&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;00&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;11&quot;</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+    <span class="s2">&quot;psi+&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;01&quot;</span><span class="p">]</span> <span class="o">+</span> <span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;10&quot;</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+    <span class="s2">&quot;psi-&quot;</span><span class="p">:</span> <span class="p">(</span><span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;01&quot;</span><span class="p">]</span> <span class="o">-</span> <span class="n">s4_ket</span><span class="p">[</span><span class="s2">&quot;10&quot;</span><span class="p">])</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s4_alice</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="c1"># Z on A if d = 1, THEN X on A if c = 1: matrix X^c Z^d (last gate leftmost)</span>
+    <span class="n">U</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">s4_X</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">s4_Z</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">s4_I</span><span class="p">,</span> <span class="n">U</span><span class="p">)</span>            <span class="c1"># I on B (left factor), U on A (right factor)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s4_name</span><span class="p">(</span><span class="n">v</span><span class="p">):</span>
+    <span class="c1"># which Bell state is v, and with which sign?</span>
+    <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s4_bell</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">ip</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">1e-9</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="s2">&quot;+&quot;</span> <span class="k">if</span> <span class="n">ip</span><span class="o">.</span><span class="n">real</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">&quot;-&quot;</span><span class="p">)</span> <span class="o">+</span> <span class="s2">&quot;|&quot;</span> <span class="o">+</span> <span class="n">k</span> <span class="o">+</span> <span class="s2">&quot;&gt;&quot;</span>
+    <span class="k">return</span> <span class="s2">&quot;not a Bell state&quot;</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 1: The task and the protocol&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(B,A) starts in |phi+&gt; =&quot;</span><span class="p">,</span> <span class="n">s4_bell</span><span class="p">[</span><span class="s2">&quot;phi+&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="s2">&quot; (entries for |00&gt;,|01&gt;,|10&gt;,|11&gt;)&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">gates</span> <span class="o">=</span> <span class="p">([</span><span class="s2">&quot;Z&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">d</span> <span class="k">else</span> <span class="p">[])</span> <span class="o">+</span> <span class="p">([</span><span class="s2">&quot;X&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span> <span class="k">else</span> <span class="p">[])</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;cd = </span><span class="si">{</span><span class="n">c</span><span class="si">}{</span><span class="n">d</span><span class="si">}</span><span class="s2">: Alice applies </span><span class="si">{</span><span class="s1">&#39; then &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">gates</span><span class="p">)</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">&#39;nothing&#39;</span><span class="si">}</span><span class="s2"> to A, then sends A&quot;</span><span class="p">)</span>
+<span class="n">s4_qubits_sent</span><span class="p">,</span> <span class="n">s4_bits_learned</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;qubits that travel:&quot;</span><span class="p">,</span> <span class="n">s4_qubits_sent</span><span class="p">,</span> <span class="s2">&quot;   classical bits Bob learns:&quot;</span><span class="p">,</span> <span class="n">s4_bits_learned</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 1: The task and the protocol
+============================================================
+(B,A) starts in |phi+&gt; = [0.7071 0.     0.     0.7071]  (entries for |00&gt;,|01&gt;,|10&gt;,|11&gt;)
+cd = 00: Alice applies nothing to A, then sends A
+cd = 01: Alice applies Z to A, then sends A
+cd = 10: Alice applies X to A, then sends A
+cd = 11: Alice applies Z then X to A, then sends A
+qubits that travel: 1    classical bits Bob learns: 2
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-2" aria-labelledby="h-step-2">
+<div class="progress"><span class="plabel">Step 2 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-2" tabindex="-1">Step 2: Alice's four operations make the four Bell states</h2>
+
+<p class="part">Intuition</p>
+<p>Alice cannot change what Bob's qubit looks like on its own: any local action on \(\mathsf{A}\) leaves \(\mathsf{B}\)'s own statistics untouched. But she can change the <em>correlation</em> between \(\mathsf{A}\) and \(\mathsf{B}\). \(Z\) puts a minus sign on the “both 1” part; \(X\) flips her bit so the pair becomes anti-correlated. Two independent switches, sign and parity, give four joint states, and they turn out to be exactly the four Bell states.</p>
+
+<p class="part">The concrete case</p>
+<p>Write states in the source's order \((\mathsf{B},\mathsf{A})\): the <strong>left</strong> digit is \(\mathsf{B}\), the <strong>right</strong> digit is \(\mathsf{A}\), so Alice's gate acts on the right tensor factor, \(\mathbb{I}\otimes U\). The e-bit reads the same in either order: \(|\phi^+\rangle = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)\).</p>
+
+<figure>
+<svg viewBox="0 0 640 330" role="img" aria-label="Map from phi plus to four Bell states. cd equals 00 applies I and gives phi plus with amplitudes 1, 0, 0, 1 over root 2. cd equals 01 applies Z and gives phi minus, 1, 0, 0, minus 1. cd equals 10 applies X and gives psi plus, 0, 1, 1, 0. cd equals 11 applies X Z and gives psi minus, 0, 1, question mark, 0.">
+  <rect x="14" y="135" width="150" height="62" rx="8" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="89" y="160" class="t s-keep" font-size="15" text-anchor="middle">|φ+⟩</text>
+  <text x="89" y="182" class="t s-keep" font-size="12" text-anchor="middle">(1, 0, 0, 1)/√2</text>
+  <text x="440" y="20" class="ts s-muted" font-size="12" text-anchor="middle">amplitudes on |00⟩, |01⟩, |10⟩, |11⟩  (left digit = B, right digit = A)</text>
+  <g class="ts" font-size="13">
+    <path d="M 166 160 L 300 56" class="l-muted" stroke-width="1.4"/>
+    <path d="M 166 163 L 300 136" class="l-muted" stroke-width="1.4"/>
+    <path d="M 166 169 L 300 216" class="l-muted" stroke-width="1.4"/>
+    <path d="M 166 172 L 300 296" class="l-muted" stroke-width="1.4"/>
+    <text x="232" y="90" class="t s-other" font-size="13">I</text>
+    <text x="232" y="141" class="t s-other" font-size="13">Z</text>
+    <text x="236" y="180" class="t s-other" font-size="13">X</text>
+    <text x="206" y="246" class="t s-other" font-size="13">XZ</text>
+  </g>
+  <g>
+    <rect x="302" y="34" width="320" height="44" rx="6" class="f-panel l-faint"/>
+    <text x="312" y="61" class="t s-muted" font-size="12">cd=00</text>
+    <text x="366" y="61" class="t s-ink" font-size="14">|φ+⟩</text>
+    <text x="420" y="61" class="t s-ink" font-size="14">( 1, 0, 0, 1)/√2</text>
+    <rect x="302" y="114" width="320" height="44" rx="6" class="f-panel l-faint"/>
+    <text x="312" y="141" class="t s-muted" font-size="12">cd=01</text>
+    <text x="366" y="141" class="t s-ink" font-size="14">|φ−⟩</text>
+    <text x="420" y="141" class="t s-ink" font-size="14">( 1, 0, 0, <tspan class="s-other" font-weight="700">−1</tspan>)/√2</text>
+    <rect x="302" y="194" width="320" height="44" rx="6" class="f-panel l-faint"/>
+    <text x="312" y="221" class="t s-muted" font-size="12">cd=10</text>
+    <text x="366" y="221" class="t s-ink" font-size="14">|ψ+⟩</text>
+    <text x="420" y="221" class="t s-ink" font-size="14">( 0, 1, 1, 0)/√2</text>
+    <rect x="302" y="274" width="320" height="44" rx="6" class="f-panel l-faint"/>
+    <text x="312" y="301" class="t s-muted" font-size="12">cd=11</text>
+    <text x="366" y="301" class="t s-ink" font-size="14">|ψ−⟩</text>
+    <text x="420" y="301" class="t s-ink" font-size="14">( 0, 1, <tspan class="s-other" font-weight="700">?</tspan>, 0)/√2</text>
+  </g>
+</svg>
+<figcaption>Teal: the shared e-bit. Amber: Alice's gate on \(\mathsf{A}\) and the signs it creates. The amplitude of \(|10\rangle\) in the last row is the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>Alice's gate is \(U_{cd} = X^c Z^d\), acting on \(\mathsf{A}\) (the right factor), so the pair's state becomes</p>
+<div class="math-scroll">\[ |\gamma_{cd}\rangle = (\mathbb{I}\otimes X^cZ^d)\,|\phi^+\rangle . \]</div>
+<p>The four Bell states, in \((\mathsf{B},\mathsf{A})\) order, are \(|\phi^\pm\rangle = \tfrac{1}{\sqrt2}(|00\rangle \pm |11\rangle)\) and \(|\psi^\pm\rangle = \tfrac{1}{\sqrt2}(|01\rangle \pm |10\rangle)\). The source's claim:</p>
+<div class="math-scroll">\[ (\mathbb{I}\otimes\mathbb{I})|\phi^+\rangle = |\phi^+\rangle,\quad (\mathbb{I}\otimes Z)|\phi^+\rangle = |\phi^-\rangle,\quad (\mathbb{I}\otimes X)|\phi^+\rangle = |\psi^+\rangle,\quad (\mathbb{I}\otimes XZ)|\phi^+\rangle = \;? \]</div>
+<p>The fourth line, with its sign, is the checkpoint.</p>
+
+<p class="part">Derivation</p>
+<p>Use the single-qubit rules \(Z|0\rangle = |0\rangle\), \(Z|1\rangle = -|1\rangle\), \(X|0\rangle = |1\rangle\), \(X|1\rangle = |0\rangle\), applied to the <strong>right</strong> digit only.</p>
+<ol>
+  <li><strong>\(cd = 00\):</strong> nothing happens: \(|\phi^+\rangle\).</li>
+  <li><strong>\(cd = 01\) (gate \(Z\)):</strong> \(|00\rangle \mapsto |00\rangle\) (A is 0, no sign) and \(|11\rangle \mapsto -|11\rangle\) (A is 1, sign). Result \(\tfrac{1}{\sqrt2}(|00\rangle - |11\rangle) = |\phi^-\rangle\).</li>
+  <li><strong>\(cd = 10\) (gate \(X\)):</strong> flip the right digit: \(|00\rangle \mapsto |01\rangle\), \(|11\rangle \mapsto |10\rangle\). Result \(\tfrac{1}{\sqrt2}(|01\rangle + |10\rangle) = |\psi^+\rangle\).</li>
+  <li><strong>\(cd = 11\) (gate \(Z\) first, then \(X\)):</strong> start from the \(Z\) result \(\tfrac{1}{\sqrt2}(|00\rangle - |11\rangle)\) and flip the right digit of each term, keeping its coefficient: \(+|00\rangle \mapsto +|01\rangle\) and \(-|11\rangle \mapsto -|1\,?\rangle\). Finish this line yourself; it is the checkpoint.</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li><strong>Distinguishable:</strong> the four results are orthonormal (the code computes the \(4\times4\) table of inner products and gets the identity). Orthogonal states can be told apart with certainty by some measurement, which is what Bob will build in Step 3. ✓</li>
+  <li><strong>Normalised:</strong> each result has two entries \(\pm\tfrac{1}{\sqrt2}\), so squared length \(\tfrac12 + \tfrac12 = 1\). ✓</li>
+  <li><strong>The order trap:</strong> had we put \(\mathsf{A}\) on the left, the \(cd = 11\) result \((XZ\otimes\mathbb{I})|\phi^+\rangle\) would come out as the \((\mathsf{B},\mathsf{A})\) result times \(-1\) (the code prints both): the same state up to a global sign. This is why the source's switch from \((\mathsf{A},\mathsf{B})\) to \((\mathsf{B},\mathsf{A})\) is harmless, but you must keep one convention inside a calculation.</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>Alice has a four-way switch that lives in the <em>pair</em>, not in her qubit: \(c\) sets whether \(\mathsf{A}\) and \(\mathsf{B}\) agree (\(\phi\)) or disagree (\(\psi\)) in the standard basis, and \(d\) sets the relative sign (\(+\) or \(-\)). Neither property can be read from \(\mathsf{A}\) alone.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: \(X^c Z^d\) on Alice's half sends \(|\phi^+\rangle\) to \(|\phi^+\rangle, |\phi^-\rangle, |\psi^+\rangle, |\psi^-\rangle\) for \(cd = 00, 01, 10, 11\): \(c\) picks parity, \(d\) picks sign, and the four results are orthonormal.</p>
+
+<div class="checkpoint" data-answer="-0.70710678" data-tol="0.005" data-alt="-1/√2|-1/sqrt2|-1/sqrt(2)|-√2/2|-0.707">
+  <h3>Checkpoint</h3>
+  <p>For \(cd = 11\), what is the amplitude of \(|10\rangle\) (that is, \(\mathsf{B} = 1\), \(\mathsf{A} = 0\)) in \((\mathbb{I}\otimes XZ)|\phi^+\rangle\)? Watch the sign.</p>
+  <div class="cp-controls">
+    <label>amplitude of |10⟩ = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 1/√2"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(-\tfrac{1}{\sqrt2} \approx -0.7071\): the state is \(|\psi^-\rangle\).</strong></p>
+    <div class="math-scroll">\[ \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle) \;\xrightarrow{\;Z \text{ on } \mathsf{A}\;}\; \tfrac{1}{\sqrt2}(|00\rangle - |11\rangle) \;\xrightarrow{\;X \text{ on } \mathsf{A}\;}\; \tfrac{1}{\sqrt2}(|01\rangle - |10\rangle) = |\psi^-\rangle . \]</div>
+    <p>The minus sign was attached to \(|11\rangle\) by \(Z\); \(X\) then flips the right digit of that term, \(|11\rangle \to |10\rangle\), and the sign travels with it. So the completed last row of the figure is \((0, 1, -1, 0)/\sqrt2\).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 2</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting4.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 2: Alice&#39;s four operations make the four Bell states&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">v</span> <span class="o">=</span> <span class="n">s4_alice</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">@</span> <span class="n">s4_bell</span><span class="p">[</span><span class="s2">&quot;phi+&quot;</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;cd = </span><span class="si">{</span><span class="n">c</span><span class="si">}{</span><span class="n">d</span><span class="si">}</span><span class="s2">: (I ⊗ X^</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> Z^</span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">)|phi+&gt; = </span><span class="si">{</span><span class="n">v</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">s4_name</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">s4_v11</span> <span class="o">=</span> <span class="n">s4_alice</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">@</span> <span class="n">s4_bell</span><span class="p">[</span><span class="s2">&quot;phi+&quot;</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;cd = 11: amplitude of |10&gt; (B = 1, A = 0) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s4_v11</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>      <span class="c1"># -1/√2</span>
+<span class="n">s4_four</span> <span class="o">=</span> <span class="p">[</span><span class="n">s4_alice</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span> <span class="o">@</span> <span class="n">s4_bell</span><span class="p">[</span><span class="s2">&quot;phi+&quot;</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="n">s4_gram</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">s4_four</span><span class="p">]</span> <span class="k">for</span> <span class="n">u</span> <span class="ow">in</span> <span class="n">s4_four</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;the four states are orthonormal (Gram matrix = I)?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s4_gram</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)))</span>
+<span class="c1"># ordering trap: X Z on the LEFT factor instead gives the same state up to a sign</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(XZ ⊗ I)|phi+&gt; =&quot;</span><span class="p">,</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">s4_X</span> <span class="o">@</span> <span class="n">s4_Z</span><span class="p">,</span> <span class="n">s4_I</span><span class="p">)</span> <span class="o">@</span> <span class="n">s4_bell</span><span class="p">[</span><span class="s2">&quot;phi+&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 2: Alice's four operations make the four Bell states
+============================================================
+cd = 00: (I ⊗ X^0 Z^0)|phi+&gt; = [0.7071 0.     0.     0.7071] = +|phi+&gt;
+cd = 01: (I ⊗ X^0 Z^1)|phi+&gt; = [ 0.7071  0.      0.     -0.7071] = +|phi-&gt;
+cd = 10: (I ⊗ X^1 Z^0)|phi+&gt; = [0.     0.7071 0.7071 0.    ] = +|psi+&gt;
+cd = 11: (I ⊗ X^1 Z^1)|phi+&gt; = [ 0.      0.7071 -0.7071  0.    ] = +|psi-&gt;
+cd = 11: amplitude of |10&gt; (B = 1, A = 0) = -0.7071
+the four states are orthonormal (Gram matrix = I)? True
+(XZ ⊗ I)|phi+&gt; = [ 0.     -0.7071  0.7071  0.    ]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-3" aria-labelledby="h-step-3">
+<div class="progress"><span class="plabel">Step 3 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-3" tabindex="-1">Step 3: Bob's decoding: CNOT, then H</h2>
+
+<p class="part">Intuition</p>
+<p>Bob needs to learn two things about the pair: the parity (do \(\mathsf{A}\) and \(\mathsf{B}\) agree?) and the sign. The CNOT copies the parity into \(\mathsf{B}\): it replaces \(\mathsf{B}\)'s value by \(\mathsf{B}\oplus\mathsf{A}\), which is 0 for \(\phi\) states and 1 for \(\psi\) states, and leaves \(\mathsf{A}\) in \(|+\rangle\) or \(|-\rangle\) according to the sign. Then \(H\) turns \(|\pm\rangle\) into \(|0\rangle\) or \(|1\rangle\), so the sign becomes a readable bit too. Bob's circuit is simply the circuit that creates Bell states, run backwards.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 640 290" role="img" aria-label="Build-up of Bob's decoding for each Bell state. phi plus: after CNOT zero times plus, after H zero zero, reads 00. phi minus: after CNOT zero times minus, after H zero one, reads 01. psi plus: after CNOT one times plus, after H question mark, reads question mark. psi minus: after CNOT minus one times minus, after H minus one one, reads 11.">
+  <text x="14" y="26" class="ts s-muted" font-size="12">Bell state (B,A)</text>
+  <text x="214" y="26" class="ts s-gate" font-size="12">after CNOT (A → B)</text>
+  <text x="446" y="26" class="ts s-gate" font-size="12">after H on A</text>
+  <text x="566" y="26" class="ts s-other" font-size="12">Bob reads cd</text>
+  <line x1="10" y1="36" x2="630" y2="36" class="l-faint" stroke-width="1"/>
+  <g class="t" font-size="13">
+    <text x="14" y="76" class="s-ink">(|00⟩+|11⟩)/√2</text>
+    <text x="214" y="76" class="s-ink">(|00⟩+|01⟩)/√2 = |0⟩|+⟩</text>
+    <text x="446" y="76" class="s-ink">|0⟩|0⟩</text>
+    <text x="580" y="76" class="s-other" font-size="16" font-weight="700">00</text>
+    <text x="14" y="140" class="s-ink">(|00⟩−|11⟩)/√2</text>
+    <text x="214" y="140" class="s-ink">(|00⟩−|01⟩)/√2 = |0⟩|−⟩</text>
+    <text x="446" y="140" class="s-ink">|0⟩|1⟩</text>
+    <text x="580" y="140" class="s-other" font-size="16" font-weight="700">01</text>
+    <text x="14" y="204" class="s-ink">(|01⟩+|10⟩)/√2</text>
+    <text x="214" y="204" class="s-ink">(|11⟩+|10⟩)/√2 = |1⟩|+⟩</text>
+    <text x="446" y="204" class="s-other" font-weight="700">?</text>
+    <text x="580" y="204" class="s-other" font-size="16" font-weight="700">?</text>
+    <text x="14" y="268" class="s-ink">(|01⟩−|10⟩)/√2</text>
+    <text x="214" y="268" class="s-ink">(|11⟩−|10⟩)/√2 = −|1⟩|−⟩</text>
+    <text x="446" y="268" class="s-ink">−|1⟩|1⟩</text>
+    <text x="580" y="268" class="s-other" font-size="16" font-weight="700">11</text>
+  </g>
+  <g class="ts" font-size="11">
+    <text x="14" y="56" class="s-keep">|φ+⟩</text><text x="14" y="120" class="s-keep">|φ−⟩</text>
+    <text x="14" y="184" class="s-keep">|ψ+⟩</text><text x="14" y="248" class="s-keep">|ψ−⟩</text>
+  </g>
+  <line x1="10" y1="100" x2="630" y2="100" class="l-faint" stroke-width="0.6"/>
+  <line x1="10" y1="164" x2="630" y2="164" class="l-faint" stroke-width="0.6"/>
+  <line x1="10" y1="228" x2="630" y2="228" class="l-faint" stroke-width="0.6"/>
+</svg>
+<figcaption>Read each row left to right. Blue columns: Bob's two gates. The CNOT leaves a product state whose left factor (\(\mathsf{B}\)) is the parity bit \(c\) and whose right factor (\(\mathsf{A}\)) is \(|+\rangle\) or \(|-\rangle\); \(H\) then turns the sign into the bit \(d\). The \(|\psi^+\rangle\) row is the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>In \((\mathsf{B},\mathsf{A})\) order, with control \(\mathsf{A}\) (right digit) and target \(\mathsf{B}\) (left digit), the CNOT acts on basis states as</p>
+<div class="math-scroll">\[ \mathrm{CNOT}\,|b\,a\rangle = |b\oplus a,\; a\rangle , \]</div>
+<p>where \(\oplus\) is addition mod 2. So \(|00\rangle\mapsto|00\rangle\), \(|01\rangle\mapsto|11\rangle\), \(|10\rangle\mapsto|10\rangle\), \(|11\rangle\mapsto|01\rangle\). Then \(H\) acts on \(\mathsf{A}\): the full decoding unitary is \(D = (\mathbb{I}\otimes H)\,\mathrm{CNOT}\) (CNOT first, so it sits on the right). The source's claim:</p>
+<div class="math-scroll">\[ D|\phi^+\rangle = |00\rangle,\quad D|\phi^-\rangle = |01\rangle,\quad D|\psi^+\rangle = \;?,\quad D|\psi^-\rangle = -|11\rangle . \]</div>
+<p>(The \(|\psi^+\rangle\) entry is left for the checkpoint.)</p>
+
+<p class="part">Derivation</p>
+<ol>
+  <li><strong>\(|\phi^+\rangle\):</strong> CNOT sends \(|00\rangle\to|00\rangle\), \(|11\rangle\to|01\rangle\), giving \(\tfrac{1}{\sqrt2}(|00\rangle+|01\rangle) = |0\rangle\otimes\tfrac{1}{\sqrt2}(|0\rangle+|1\rangle) = |0\rangle|+\rangle\). Then \(H|+\rangle = |0\rangle\): result \(|00\rangle\).</li>
+  <li><strong>\(|\phi^-\rangle\):</strong> same CNOT moves, the minus sign rides along: \(\tfrac{1}{\sqrt2}(|00\rangle-|01\rangle) = |0\rangle|-\rangle\). Then \(H|-\rangle = |1\rangle\): result \(|01\rangle\).</li>
+  <li><strong>\(|\psi^-\rangle\):</strong> CNOT sends \(|01\rangle\to|11\rangle\), \(|10\rangle\to|10\rangle\), giving \(\tfrac{1}{\sqrt2}(|11\rangle-|10\rangle) = |1\rangle\otimes\tfrac{1}{\sqrt2}(|1\rangle-|0\rangle) = |1\rangle\otimes(-|-\rangle) = -|1\rangle|-\rangle\). Then \(H\): \(-|1\rangle|1\rangle = -|11\rangle\).</li>
+  <li><strong>\(|\psi^+\rangle\):</strong> CNOT gives \(\tfrac{1}{\sqrt2}(|11\rangle+|10\rangle) = |1\rangle|+\rangle\). Apply \(H\) to the right factor and read off \(cd\): the checkpoint.</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li><strong>Matches Qiskit:</strong> the code builds this CNOT matrix from \(|b\,a\rangle\mapsto|b\oplus a, a\rangle\) and confirms it equals <code>Operator</code> of Qiskit's <code>cx(0, 1)</code> with qubit 0 = \(\mathsf{A}\). ✓</li>
+  <li><strong>Probabilities:</strong> each output is \(\pm\) one standard basis state, so the measurement gives that state with probability \(|\pm1|^2 = 1\). The \(-1\) on \(|11\rangle\) is a global phase: it changes nothing observable. ✓</li>
+  <li><strong>Reversal check:</strong> \(D\) undoes the Bell-state preparation “\(H\) on \(\mathsf{A}\), then CNOT”: \(D\cdot\mathrm{CNOT}\,(\mathbb{I}\otimes H) = (\mathbb{I}\otimes H)\,\mathrm{CNOT}\,\mathrm{CNOT}\,(\mathbb{I}\otimes H) = \mathbb{I}\), because CNOT and \(H\) are each their own inverse. ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>Bob does not need to know anything Alice did; he runs the same decoder every time. The decoder rotates the Bell basis onto the standard basis, so an ordinary two-qubit measurement becomes a <em>Bell measurement</em>. In each case the outcome is \(c\) on \(\mathsf{B}\) and \(d\) on \(\mathsf{A}\), deterministically.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: CNOT (A → B) writes the parity \(c\) into \(\mathsf{B}\) and leaves the sign in \(\mathsf{A}\) as \(|\pm\rangle\); \(H\) converts that sign into \(d\). Every Bell state becomes \(\pm|cd\rangle\), so Bob reads \(cd\) with certainty.</p>
+
+<div class="checkpoint" data-answer="10" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>Alice sent \(|\psi^+\rangle\). What two-bit string \(cd\) does Bob read (\(c\) from \(\mathsf{B}\), \(d\) from \(\mathsf{A}\))? Type the two digits, for example <code>01</code>.</p>
+  <div class="cp-controls">
+    <label>cd = <input class="cp-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 01"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(cd = 10\).</strong></p>
+    <div class="math-scroll">\[ \tfrac{1}{\sqrt2}(|01\rangle+|10\rangle) \xrightarrow{\text{CNOT}} \tfrac{1}{\sqrt2}(|11\rangle+|10\rangle) = |1\rangle|+\rangle \xrightarrow{H \text{ on } \mathsf{A}} |1\rangle|0\rangle = |10\rangle . \]</div>
+    <p>\(\mathsf{B}\) holds 1, so \(c = 1\); \(\mathsf{A}\) holds 0, so \(d = 0\). That is exactly what Alice encoded: \(|\psi^+\rangle\) came from \(cd = 10\) (gate \(X\) only).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 3</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting4.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 3: Bob&#39;s decoding: CNOT, then H&quot;</span><span class="p">)</span>
+<span class="c1"># CNOT, control A (right factor), target B (left factor): |b a&gt; -&gt; |b⊕a, a&gt;</span>
+<span class="n">s4_CX</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">b</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">s4_CX</span><span class="p">[</span><span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">^</span> <span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="n">a</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">b</span> <span class="o">+</span> <span class="n">a</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="n">s4_qc_cx</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s4_qc_cx</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                                   <span class="c1"># control q0 = A, target q1 = B</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;matches Qiskit cx(0, 1)?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s4_CX</span><span class="p">,</span> <span class="n">Operator</span><span class="p">(</span><span class="n">s4_qc_cx</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">))</span>
+<span class="n">s4_bob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">s4_I</span><span class="p">,</span> <span class="n">s4_H</span><span class="p">)</span> <span class="o">@</span> <span class="n">s4_CX</span>                 <span class="c1"># CNOT first, then H on A</span>
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">s4_bell</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">mid</span><span class="p">,</span> <span class="n">out</span> <span class="o">=</span> <span class="n">s4_CX</span> <span class="o">@</span> <span class="n">b</span><span class="p">,</span> <span class="n">s4_bob</span> <span class="o">@</span> <span class="n">b</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">out</span><span class="p">)))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;|</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">&gt;: after CNOT </span><span class="si">{</span><span class="n">mid</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2">   after H </span><span class="si">{</span><span class="n">out</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="s1">&#39;+&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;-&#39;</span><span class="si">}</span><span class="s2">|</span><span class="si">{</span><span class="n">i</span><span class="si">:</span><span class="s2">02b</span><span class="si">}</span><span class="s2">&gt;&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 3: Bob's decoding: CNOT, then H
+============================================================
+matches Qiskit cx(0, 1)? True
+|phi+&gt;: after CNOT [0.7071 0.7071 0.     0.    ]   after H [1. 0. 0. 0.] = +|00&gt;
+|phi-&gt;: after CNOT [ 0.7071 -0.7071  0.      0.    ]   after H [0. 1. 0. 0.] = +|01&gt;
+|psi+&gt;: after CNOT [0.     0.     0.7071 0.7071]   after H [0. 0. 1. 0.] = +|10&gt;
+|psi-&gt;: after CNOT [ 0.      0.     -0.7071  0.7071]   after H [ 0.  0.  0. -1.] = -|11&gt;
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-4" aria-labelledby="h-step-4">
+<div class="progress"><span class="plabel">Step 4 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-4" tabindex="-1">Step 4: Qiskit implementation and verification</h2>
+
+<p class="part">Intuition</p>
+<p>The source builds the protocol for a fixed choice of \(c, d\): the Python <code>if</code> decides, while the circuit is being written, whether the \(Z\) and \(X\) gates appear at all. A simulator then measures both qubits many times. If the protocol works, every shot shows the same string. The only thing to be careful about is how Qiskit <em>prints</em> that string.</p>
+
+<p class="part">The concrete case</p>
+<p>As in the source, Qiskit's default names are used: <code>q_0</code> (top wire) is \(\mathsf{A}\) and <code>q_1</code> (bottom wire) is \(\mathsf{B}\). <code>measure_all()</code> adds a two-bit register <code>meas</code> with <code>meas[0]</code> ← <code>q_0</code> and <code>meas[1]</code> ← <code>q_1</code>.</p>
+
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-label="Qiskit wire map. q0 is A and is measured into meas bit 0, which holds d. q1 is B and is measured into meas bit 1, which holds c. The printed key puts meas bit 1 on the left and meas bit 0 on the right; for c equal 1 and d equal 0 the key is shown as two question marks.">
+  <text x="20" y="64" class="t s-ink" font-size="15">q_0 = A</text>
+  <text x="20" y="144" class="t s-ink" font-size="15">q_1 = B</text>
+  <line x1="100" y1="60" x2="300" y2="60" class="l-ink" stroke-width="1.5"/>
+  <line x1="100" y1="140" x2="300" y2="140" class="l-ink" stroke-width="1.5"/>
+  <rect x="300" y="44" width="34" height="32" rx="4" class="f-bg l-ink" stroke-width="1.5"/>
+  <path d="M 305 68 A 12 12 0 0 1 329 68" class="l-ink" stroke-width="1.3"/>
+  <line x1="317" y1="68" x2="326" y2="52" class="l-ink" stroke-width="1.3"/>
+  <rect x="300" y="124" width="34" height="32" rx="4" class="f-bg l-ink" stroke-width="1.5"/>
+  <path d="M 305 148 A 12 12 0 0 1 329 148" class="l-ink" stroke-width="1.3"/>
+  <line x1="317" y1="148" x2="326" y2="132" class="l-ink" stroke-width="1.3"/>
+  <text x="120" y="48" class="ts s-muted" font-size="12">… Alice's gates, CNOT, H …</text>
+  <path d="M 334 60 L 400 60" class="l-keep" stroke-width="2"/>
+  <path d="M 334 140 L 400 140" class="l-other" stroke-width="2"/>
+  <text x="406" y="64" class="t s-keep" font-size="13">meas[0] = d</text>
+  <text x="406" y="144" class="t s-other" font-size="13">meas[1] = c</text>
+  <text x="20" y="196" class="ts s-ink" font-size="14">printed key  =</text>
+  <rect x="126" y="174" width="60" height="36" rx="5" class="f-other-soft l-other" stroke-width="1.5"/>
+  <rect x="190" y="174" width="60" height="36" rx="5" class="f-keep-soft l-keep" stroke-width="1.5"/>
+  <text x="156" y="199" class="t s-other" font-size="18" text-anchor="middle">?</text>
+  <text x="220" y="199" class="t s-keep" font-size="18" text-anchor="middle">?</text>
+  <text x="156" y="230" class="t s-other" font-size="11" text-anchor="middle">meas[1]</text>
+  <text x="220" y="230" class="t s-keep" font-size="11" text-anchor="middle">meas[0]</text>
+  <text x="272" y="186" class="ts s-muted" font-size="13">for c = 1, d = 0.  Qiskit writes bit 0 on the</text>
+  <text x="272" y="204" class="ts s-muted" font-size="13">RIGHT, like the right-most tensor factor.</text>
+</svg>
+<figcaption>Teal: \(\mathsf{A}\) and its bit \(d\). Amber: \(\mathsf{B}\) and its bit \(c\). The key's two boxes are left blank for the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><code>QuantumCircuit(2)</code>: two qubits <code>q_0</code>, <code>q_1</code>. <code>h(0)</code>, <code>cx(0, 1)</code>: the e-bit on \((\mathsf{A},\mathsf{B})\). <code>barrier()</code>: a visual separator with no effect on the state.</li>
+  <li>Alice: <code>z(0)</code> if <code>d == "1"</code>, then <code>x(0)</code> if <code>c == "1"</code>. Bob: <code>cx(0, 1)</code>, then <code>h(0)</code>.</li>
+  <li><code>AerSimulator(seed_simulator=2026).run(qc, shots=1024)</code>: 1024 simulated runs with a fixed random seed (for reproducible output); <code>get_counts()</code> returns a dictionary {key: number of shots}.</li>
+  <li><strong>Key order:</strong> the key lists classical bits from highest index on the left to index 0 on the right: here <code>meas[1] meas[0]</code>.</li>
+</ul>
+
+<p class="part">Derivation</p>
+<ol>
+  <li>Qiskit's ket \(|q_1\,q_0\rangle\) is \(|\mathsf{B}\,\mathsf{A}\rangle\): exactly the source's \((\mathsf{B},\mathsf{A})\) order. So Step 3's result \(\pm|cd\rangle\) is, in Qiskit, the basis state with \(q_1 = c\) and \(q_0 = d\).</li>
+  <li><code>meas[1]</code> records \(q_1 = \mathsf{B}\), which holds \(c\); <code>meas[0]</code> records \(q_0 = \mathsf{A}\), which holds \(d\).</li>
+  <li>The key prints <code>meas[1]</code> then <code>meas[0]</code>, i.e. \(c\) then \(d\). Because the source chose the \((\mathsf{B},\mathsf{A})\) order to match Qiskit, the printed key reads \(cd\) directly.</li>
+  <li>Before measuring, <code>Statevector</code> shows the state \(\pm|cd\rangle\) as a vector over \(|00\rangle,|01\rangle,|10\rangle,|11\rangle\) (Qiskit order \(|q_1q_0\rangle\)): a single \(\pm1\) entry, \(-1\) only for \(cd = 11\), as Step 3 predicted.</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>All four circuits: each gives a single key in all 1024 shots (see the output). ✓</li>
+  <li>The statevector for \(cd = 11\) has entry \(-1\) on \(|11\rangle\), matching \(D|\psi^-\rangle = -|11\rangle\); the counts are unaffected by the sign. ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>On an ideal simulator superdense coding is deterministic: no statistics are needed to read the message. On real hardware, noise would put a few shots on wrong keys, and the fraction of correct shots would measure how well the e-bit and gates were made.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: with <code>q_0</code> = \(\mathsf{A}\) and <code>q_1</code> = \(\mathsf{B}\), <code>measure_all()</code> prints <code>meas[1] meas[0]</code> = \(\mathsf{B}\,\mathsf{A}\) = \(c\,d\), and every shot shows Alice's message.</p>
+
+<div class="checkpoint" data-answer="10" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>The source runs \(c = 1\), \(d = 0\). Which key does <code>get_counts()</code> print, in all 1024 shots? (Watch which bit Qiskit writes on the left.)</p>
+  <div class="cp-controls">
+    <label>key = <input class="cp-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="e.g. 01"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong><code>'10'</code>, in all 1024 shots.</strong></p>
+    <p>Alice applies only \(X\), the pair is \(|\psi^+\rangle\), Bob's decoder gives \(|10\rangle\) in \((\mathsf{B},\mathsf{A})\) order: \(\mathsf{B} = q_1 = 1\), \(\mathsf{A} = q_0 = 0\). The key is <code>meas[1] meas[0]</code> = <code>1 0</code> → <code>'10'</code>, which is \(cd\) read left to right. (The source's own run reports “Measured 10 with frequency 1024”.) Had you written \(q_0\) first you would have predicted <code>'01'</code>: the classic Qiskit ordering slip.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 4</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting4.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 4: Qiskit implementation and verification&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s4_protocol</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">):</span>
+    <span class="c1"># the source&#39;s circuit: q0 = A, q1 = B</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                  <span class="c1"># e-bit |phi+&gt; on (A, B)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                  <span class="c1"># Alice: Z if d = 1</span>
+    <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                  <span class="c1"># Alice: X if c = 1</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                  <span class="c1"># Bob: CNOT (control A, target B)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                      <span class="c1"># Bob: H on A</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="n">s4_sim</span> <span class="o">=</span> <span class="n">AerSimulator</span><span class="p">(</span><span class="n">seed_simulator</span><span class="o">=</span><span class="mi">2026</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s4_protocol</span><span class="p">(</span><span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">measure_all</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s2">&quot;01&quot;</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="s2">&quot;01&quot;</span><span class="p">:</span>
+        <span class="n">qc</span> <span class="o">=</span> <span class="n">s4_protocol</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span>
+        <span class="n">sv</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">(</span><span class="n">qc</span><span class="p">)</span>                       <span class="c1"># state just before measuring</span>
+        <span class="n">counts</span> <span class="o">=</span> <span class="n">s4_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">qc</span><span class="o">.</span><span class="n">measure_all</span><span class="p">(</span><span class="n">inplace</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span> <span class="n">shots</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;c = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">, d = </span><span class="si">{</span><span class="n">d</span><span class="si">}</span><span class="s2">: state before measuring </span><span class="si">{</span><span class="n">sv</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.0</span><span class="si">}</span><span class="s2">   counts </span><span class="si">{</span><span class="n">counts</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;key = meas[1] meas[0] = B A = c d, so c = 1, d = 0 prints &#39;10&#39;&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 4: Qiskit implementation and verification
+============================================================
+        ┌───┐      ░ ┌───┐ ░      ┌───┐ ░ ┌─┐   
+   q_0: ┤ H ├──■───░─┤ X ├─░───■──┤ H ├─░─┤M├───
+        └───┘┌─┴─┐ ░ └───┘ ░ ┌─┴─┐└───┘ ░ └╥┘┌─┐
+   q_1: ─────┤ X ├─░───────░─┤ X ├──────░──╫─┤M├
+             └───┘ ░       ░ └───┘      ░  ║ └╥┘
+meas: 2/═══════════════════════════════════╩══╩═
+                                           0  1 
+c = 0, d = 0: state before measuring [1. 0. 0. 0.]   counts {'00': 1024}
+c = 0, d = 1: state before measuring [0. 1. 0. 0.]   counts {'01': 1024}
+c = 1, d = 0: state before measuring [0. 0. 1. 0.]   counts {'10': 1024}
+c = 1, d = 1: state before measuring [ 0.  0.  0. -1.]   counts {'11': 1024}
+key = meas[1] meas[0] = B A = c d, so c = 1, d = 0 prints '10'
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-5" aria-labelledby="h-step-5">
+<div class="progress"><span class="plabel">Step 5 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-5" tabindex="-1">Step 5: The random-bits test and the duality with teleportation</h2>
+
+<p class="part">Intuition</p>
+<p>Step 4 tested the four messages one at a time, with the message hard-wired into the circuit. A fairer test lets chance choose the message <em>inside</em> the circuit, so Alice's gates really are switched by measured bits, and checks that Bob's bits always match. Once that works, it is worth stepping back: superdense coding and teleportation use the same ingredient, one e-bit, to trade quantum and classical communication in opposite directions.</p>
+
+<p class="part">The concrete case</p>
+<p>The source adds a third qubit, <code>coin</code>. Applying \(H\) to it and measuring gives a fair random bit; it is done twice, first into <code>Alice c</code>, then (after another \(H\)) into <code>Alice d</code>. Alice's gates become classically controlled: <code>with test.if_test((Alice_d, 1)): test.z(ebit0)</code> and likewise \(X\) on <code>Alice c</code>. Bob's results go into registers <code>Bob d</code> (from \(\mathsf{A}\)) and <code>Bob c</code> (from \(\mathsf{B}\)).</p>
+
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-label="Duality of teleportation and superdense coding. Left panel teleportation: one e-bit plus two classical bits sent from Alice to Bob deliver one qubit. Right panel superdense coding: one e-bit plus one qubit sent deliver two classical bits. Bottom: without an e-bit, one qubit carries at most a question mark number of bits.">
+  <rect x="10" y="10" width="300" height="200" rx="10" class="f-panel"/>
+  <rect x="330" y="10" width="300" height="200" rx="10" class="f-panel"/>
+  <text x="160" y="36" class="ts s-ink" font-size="15" font-weight="600" text-anchor="middle">Teleportation</text>
+  <text x="480" y="36" class="ts s-ink" font-size="15" font-weight="600" text-anchor="middle">Superdense coding</text>
+  <!-- teleportation -->
+  <text x="40" y="70" class="ts s-muted" font-size="13">Alice</text><text x="250" y="70" class="ts s-muted" font-size="13">Bob</text>
+  <path d="M 60 84 C 110 74, 210 94, 262 84" class="l-keep" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="160" y="104" class="t s-keep" font-size="12" text-anchor="middle">1 e-bit</text>
+  <line x1="60" y1="134" x2="256" y2="134" class="l-other" stroke-width="2.5"/>
+  <line x1="60" y1="140" x2="256" y2="140" class="l-other" stroke-width="2.5"/>
+  <path d="M 248 128 L 262 137 L 248 146" class="l-other" stroke-width="2"/>
+  <text x="160" y="126" class="t s-other" font-size="12" text-anchor="middle">2 classical bits</text>
+  <text x="160" y="186" class="ts s-gate" font-size="14" text-anchor="middle">delivers 1 qubit</text>
+  <!-- superdense -->
+  <text x="360" y="70" class="ts s-muted" font-size="13">Alice</text><text x="570" y="70" class="ts s-muted" font-size="13">Bob</text>
+  <path d="M 380 84 C 430 74, 530 94, 582 84" class="l-keep" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text x="480" y="104" class="t s-keep" font-size="12" text-anchor="middle">1 e-bit</text>
+  <line x1="380" y1="137" x2="576" y2="137" class="l-gate" stroke-width="3"/>
+  <path d="M 568 128 L 582 137 L 568 146" class="l-gate" stroke-width="2"/>
+  <text x="480" y="126" class="t s-gate" font-size="12" text-anchor="middle">1 qubit</text>
+  <text x="480" y="186" class="ts s-other" font-size="14" text-anchor="middle">delivers 2 classical bits</text>
+  <!-- no e-bit -->
+  <rect x="120" y="230" width="400" height="56" rx="10" class="f-bg l-faint" stroke-width="1"/>
+  <text x="320" y="254" class="ts s-ink" font-size="14" text-anchor="middle">No e-bit: 1 qubit sent</text>
+  <text x="320" y="275" class="ts s-ink" font-size="14" text-anchor="middle">delivers at most <tspan class="s-other" font-weight="700">?</tspan> classical bit(s) (Holevo)</text>
+</svg>
+<figcaption>Teal dashes: the e-bit, consumed in both protocols. Amber double line: classical bits. Blue: a qubit. The two panels are the same resources with the arrow of “send” and “deliver” swapped. The bottom box is the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<div class="tbl"><table>
+  <thead><tr><th>Protocol</th><th>Shared beforehand</th><th>Sent Alice → Bob</th><th>Delivered</th></tr></thead>
+  <tbody>
+    <tr><td>Teleportation</td><td>1 e-bit</td><td>2 classical bits</td><td>1 qubit (its state)</td></tr>
+    <tr><td>Superdense coding</td><td>1 e-bit</td><td>1 qubit</td><td>2 classical bits</td></tr>
+    <tr><td>Plain qubit, no e-bit</td><td>nothing</td><td>1 qubit</td><td>at most <strong>?</strong> classical bit(s)</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Holevo's theorem</strong> (stated, not proved here, as in the source) has as one consequence a hard cap on how many classical bits one transmitted qubit can carry when the parties share no entanglement. We only state it, as the source does; the full theorem is more general and technical. The value of the cap is the checkpoint.</p>
+
+<p class="part">Derivation</p>
+<h3>Why Alice's and Bob's bits must agree in the coin test</h3>
+<ol>
+  <li>\(H|0\rangle = |+\rangle\), so measuring the coin gives 0 or 1 with probability \(\tfrac12\) each, and it collapses to \(|0\rangle\) or \(|1\rangle\). Applying \(H\) again gives \(|\pm\rangle\), so the second measurement is again a fair, independent bit. Each of the four \(cd\) has probability \(\tfrac14\).</li>
+  <li>Given the measured \(c, d\), the classically controlled gates apply exactly \(X^cZ^d\) to \(\mathsf{A}\), the same as the hard-wired circuit of Step 4 for that message.</li>
+  <li>Steps 2 and 3 then give Bob \(\pm|cd\rangle\) on \((\mathsf{B},\mathsf{A})\), so <code>Bob c</code> \(= c\) and <code>Bob d</code> \(= d\) with probability 1.</li>
+  <li><strong>Reading the key:</strong> the registers were added in the order <code>Alice d</code>, <code>Alice c</code>, <code>Bob d</code>, <code>Bob c</code>. Qiskit prints registers separated by spaces with the <em>last-added</em> on the left: <code>"Bob c  Bob d  Alice c  Alice d"</code>. So a correct shot always looks like <code>"x y x y"</code>: Bob's pair equals Alice's pair.</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>The seeded run (1024 shots) shows only the four keys <code>0 0 0 0</code>, <code>0 1 0 1</code>, <code>1 0 1 0</code>, <code>1 1 1 1</code>, with counts 272, 245, 246, 261 (each near \(1024/4 = 256\)), and the code confirms Bob always agrees with Alice. ✓</li>
+  <li>Spread: for 1024 fair draws with \(p = \tfrac14\), the typical deviation is \(\sqrt{1024\cdot\tfrac14\cdot\tfrac34}\approx 13.9\); all four counts are within \(16\) of 256. ✓</li>
+  <li>Resources: one e-bit is used up in each run (afterwards \(\mathsf{A}\) and \(\mathsf{B}\) are in a standard basis state, no longer entangled). ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>Teleportation and superdense coding are two halves of one exchange rate: with an e-bit in hand, “1 qubit” and “2 classical bits” of communication can each stand in for the other. Practically, sending qubits is far harder than sending bits, so superdense coding is not a cheap way to send data. Its importance is conceptual: it shows entanglement doing something that is provably impossible without it, beyond what a single transmitted qubit can carry on its own.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: with random \(c,d\) chosen inside the circuit, Bob's bits match Alice's in every shot. One e-bit lets 1 qubit carry 2 bits (superdense coding) or 2 bits carry 1 qubit (teleportation); without the e-bit, Holevo caps a qubit at a smaller number of bits.</p>
+
+<div class="checkpoint" data-answer="1" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>How many classical bits can one transmitted qubit carry <strong>with</strong> a pre-shared e-bit (superdense coding), and how many at most <strong>without</strong> any shared entanglement (Holevo)? Type the number <strong>without</strong> an e-bit.</p>
+  <div class="cp-controls">
+    <label>bits per qubit, no e-bit = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 3"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>With an e-bit: 2 bits per qubit. Without: at most 1 bit per qubit.</strong></p>
+    <p>Superdense coding achieves 2 (Steps 2 to 4). Holevo's theorem implies that, with no entanglement shared in advance, a single qubit cannot convey more than 1 bit (and 1 is easy: send \(|0\rangle\) or \(|1\rangle\)). So the e-bit exactly <em>doubles</em> the classical capacity of a qubit. The missing table entry and the bottom box of the figure are both “1”.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 5</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting4.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 5: The random-bits test and the duality with teleportation&quot;</span><span class="p">)</span>
+<span class="n">rbg</span> <span class="o">=</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;coin&quot;</span><span class="p">)</span>
+<span class="n">ebit0</span> <span class="o">=</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">)</span>
+<span class="n">ebit1</span> <span class="o">=</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">)</span>
+<span class="n">Alice_c</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Alice c&quot;</span><span class="p">)</span>
+<span class="n">Alice_d</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Alice d&quot;</span><span class="p">)</span>
+<span class="n">test</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">rbg</span><span class="p">,</span> <span class="n">ebit0</span><span class="p">,</span> <span class="n">ebit1</span><span class="p">,</span> <span class="n">Alice_d</span><span class="p">,</span> <span class="n">Alice_c</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">ebit0</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">ebit0</span><span class="p">,</span> <span class="n">ebit1</span><span class="p">)</span>                    <span class="c1"># e-bit on (A, B)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+<span class="n">test</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">rbg</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">rbg</span><span class="p">,</span> <span class="n">Alice_c</span><span class="p">)</span>               <span class="c1"># coin flip 1 -&gt; c</span>
+<span class="n">test</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">rbg</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">rbg</span><span class="p">,</span> <span class="n">Alice_d</span><span class="p">)</span>               <span class="c1"># coin flip 2 -&gt; d</span>
+<span class="n">test</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">test</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">Alice_d</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Z&quot;</span><span class="p">):</span>
+    <span class="n">test</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">ebit0</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">test</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">Alice_c</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;X&quot;</span><span class="p">):</span>
+    <span class="n">test</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="n">ebit0</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+<span class="n">test</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">ebit0</span><span class="p">,</span> <span class="n">ebit1</span><span class="p">)</span>                    <span class="c1"># Bob&#39;s decoding</span>
+<span class="n">test</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">ebit0</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+<span class="n">Bob_c</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Bob c&quot;</span><span class="p">)</span>
+<span class="n">Bob_d</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Bob d&quot;</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">add_register</span><span class="p">(</span><span class="n">Bob_d</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">add_register</span><span class="p">(</span><span class="n">Bob_c</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">ebit0</span><span class="p">,</span> <span class="n">Bob_d</span><span class="p">)</span>
+<span class="n">test</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">ebit1</span><span class="p">,</span> <span class="n">Bob_c</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="n">s4_counts</span> <span class="o">=</span> <span class="n">s4_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">shots</span><span class="o">=</span><span class="mi">1024</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;key = &#39;Bob c, Bob d, Alice c, Alice d&#39; (last register added is leftmost)&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">s4_counts</span><span class="p">):</span>
+    <span class="n">bc</span><span class="p">,</span> <span class="n">bd</span><span class="p">,</span> <span class="n">ac</span><span class="p">,</span> <span class="n">ad</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s4_counts</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="si">:</span><span class="s2">4d</span><span class="si">}</span><span class="s2"> shots   Alice sent cd = </span><span class="si">{</span><span class="n">ac</span><span class="si">}{</span><span class="n">ad</span><span class="si">}</span><span class="s2">, Bob read cd = </span><span class="si">{</span><span class="n">bc</span><span class="si">}{</span><span class="n">bd</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Bob always agrees with Alice?&quot;</span><span class="p">,</span> <span class="nb">all</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">split</span><span class="p">()[:</span><span class="mi">2</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">2</span><span class="p">:]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">s4_counts</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;resources: teleportation  1 e-bit + 2 bits  -&gt; 1 qubit&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;           superdense     1 e-bit + 1 qubit -&gt; 2 bits&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;bits per qubit sent: with an e-bit&quot;</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">&quot;  without (Holevo bound)&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 5: The random-bits test and the duality with teleportation
+============================================================
+                      ░ ┌───┐┌─┐┌───┐┌─┐ ░                                     »
+     coin: ───────────░─┤ H ├┤M├┤ H ├┤M├─░─────────────────────────────────────»
+           ┌───┐      ░ └───┘└╥┘└───┘└╥┘ ░ ┌────── ┌───┐ ───────┐ ┌────── ┌───┐»
+        A: ┤ H ├──■───░───────╫───────╫──░─┤ If-0  ┤ Z ├  End-0 ├─┤ If-0  ┤ X ├»
+           └───┘┌─┴─┐ ░       ║       ║  ░ └──╥─── └───┘ ───────┘ └──╥─── └───┘»
+        B: ─────┤ X ├─░───────╫───────╫──░────╫──────────────────────╫─────────»
+                └───┘ ░       ║       ║  ░ ┌──╨──┐                   ║         »
+Alice d: 1/═══════════════════╬═══════╩════╡ 0x1 ╞═══════════════════╬═════════»
+                              ║       0    └─────┘                ┌──╨──┐      »
+Alice c: 1/═══════════════════╩═══════════════════════════════════╡ 0x1 ╞══════»
+                              0                                   └─────┘      »
+  Bob d: 1/════════════════════════════════════════════════════════════════════»
+                                                                               »
+  Bob c: 1/════════════════════════════════════════════════════════════════════»
+                                                                               »
+«                      ░            ░       
+«     coin: ───────────░────────────░───────
+«            ───────┐  ░      ┌───┐ ░ ┌─┐   
+«        A:   End-0 ├──░───■──┤ H ├─░─┤M├───
+«            ───────┘  ░ ┌─┴─┐└───┘ ░ └╥┘┌─┐
+«        B: ───────────░─┤ X ├──────░──╫─┤M├
+«                      ░ └───┘      ░  ║ └╥┘
+«Alice d: 1/═══════════════════════════╬══╬═
+«                                      ║  ║ 
+«Alice c: 1/═══════════════════════════╬══╬═
+«                                      ║  ║ 
+«  Bob d: 1/═══════════════════════════╩══╬═
+«                                      0  ║ 
+«  Bob c: 1/══════════════════════════════╩═
+«                                         0 
+key = 'Bob c, Bob d, Alice c, Alice d' (last register added is leftmost)
+0 0 0 0:  272 shots   Alice sent cd = 00, Bob read cd = 00
+0 1 0 1:  245 shots   Alice sent cd = 01, Bob read cd = 01
+1 0 1 0:  246 shots   Alice sent cd = 10, Bob read cd = 10
+1 1 1 1:  261 shots   Alice sent cd = 11, Bob read cd = 11
+Bob always agrees with Alice? True
+resources: teleportation  1 e-bit + 2 bits  -&gt; 1 qubit
+           superdense     1 e-bit + 1 qubit -&gt; 2 bits
+bits per qubit sent: with an e-bit 2   without (Holevo bound) 1
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="consolidation" aria-labelledby="h-consolidation">
+<div class="progress"><span class="plabel">Consolidation</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-consolidation" tabindex="-1">Consolidation</h2>
+
+<h3>Digest of the sitting</h3>
+<ul>
+  <li><strong>The protocol:</strong> sharing \(|\phi^+\rangle\), Alice applies \(Z\) if \(d=1\), then \(X\) if \(c=1\), to \(\mathsf{A}\) and sends \(\mathsf{A}\); Bob applies CNOT (control \(\mathsf{A}\), target \(\mathsf{B}\)), then \(H\) on \(\mathsf{A}\), and measures \(\mathsf{B}\to c\), \(\mathsf{A}\to d\).</li>
+  <li><strong>Encoding:</strong> \((\mathbb{I}\otimes X^cZ^d)|\phi^+\rangle\) = \(|\phi^+\rangle, |\phi^-\rangle, |\psi^+\rangle, |\psi^-\rangle\) for \(cd = 00, 01, 10, 11\) (\((\mathsf{B},\mathsf{A})\) order): \(c\) sets parity, \(d\) sets sign; orthonormal, hence distinguishable.</li>
+  <li><strong>Decoding:</strong> CNOT then \(H\) map the Bell states to \(|00\rangle, |01\rangle, |10\rangle, -|11\rangle\); the sign is a global phase.</li>
+  <li><strong>Qiskit:</strong> <code>q_0</code> = \(\mathsf{A}\), <code>q_1</code> = \(\mathsf{B}\); the printed key <code>meas[1] meas[0]</code> reads \(cd\); with named registers the last-added register is printed leftmost.</li>
+  <li><strong>Resources:</strong> 1 e-bit + 1 qubit → 2 bits (superdense) versus 1 e-bit + 2 bits → 1 qubit (teleportation); without an e-bit a qubit carries at most 1 bit.</li>
+</ul>
+<p><strong>The distinction to keep:</strong> Alice's gate changes nothing that can be seen in \(\mathsf{A}\) alone; it changes the <em>correlation</em> between \(\mathsf{A}\) and \(\mathsf{B}\). The message only becomes readable when both halves are in Bob's hands.</p>
+
+<h3>Check questions</h3>
+<p>Work them by hand first. The code box below has matching fill-in variables (<code>my_4a</code>, <code>my_4b</code>, <code>my_4c</code>).</p>
+<ol type="a">
+  <li>For \(cd = 11\) Alice slips and applies \(X\) <em>first</em>, then \(Z\) (so her gate is \(ZX\) instead of \(XZ\)). With what probability does Bob still read \(cd = 11\)?</li>
+  <li>Eve intercepts qubit \(\mathsf{A}\) on its way to Bob (she never has \(\mathsf{B}\)) and measures it in the standard basis. What is the probability that she sees 1? Does it depend on \(cd\)?</li>
+  <li>In the coin test of Step 5, one shot had \(c = 0\), \(d = 1\). Which key string does Qiskit print for that shot?</li>
+</ol>
+
+<details>
+  <summary>Answer key (open after trying)</summary>
+  <h3>(a) Probability 1</h3>
+  <p>\(ZX = -XZ\) (check on \(|0\rangle\): \(ZX|0\rangle = Z|1\rangle = -|1\rangle\), while \(XZ|0\rangle = X|0\rangle = |1\rangle\)). So the pair is \((\mathbb{I}\otimes ZX)|\phi^+\rangle = -|\psi^-\rangle\), and Bob's decoder gives \(-(-|11\rangle) = |11\rangle\). The overall sign is a global phase: Bob reads 11 with probability \(|1|^2 = 1\). The order of Alice's two gates does not matter.</p>
+
+  <h3>(b) \(\tfrac12\), for every \(cd\)</h3>
+  <p>Each Bell state has two terms of amplitude \(\pm\tfrac{1}{\sqrt2}\), one with \(\mathsf{A} = 0\) and one with \(\mathsf{A} = 1\). E.g. \(|\psi^-\rangle = \tfrac{1}{\sqrt2}(|01\rangle - |10\rangle)\): \(\Pr(\mathsf{A} = 1) = |\tfrac{1}{\sqrt2}|^2 = \tfrac12\). The same \(\tfrac12\) appears for all four states, so Eve's outcome is a fair coin that tells her nothing about \(cd\). The information is only in the pair.</p>
+
+  <h3>(c) <code>"0 1 0 1"</code></h3>
+  <p>The key order is <code>Bob c, Bob d, Alice c, Alice d</code> (registers added as <code>Alice d</code>, <code>Alice c</code>, <code>Bob d</code>, <code>Bob c</code>; the last one prints leftmost). Bob's bits equal Alice's, so \(c = 0, d = 1\) gives <code>0 1 0 1</code>. It appears 245 times in the seeded run. Reading the registers in the order they were added would give the wrong guess <code>1 0 1 0</code>.</p>
+</details>
+
+<details class="codeblock" open><summary><span class="code-tag">Python</span> Check questions in code (fill in your answers, then run)</summary><p class="code-note">Replace each <code>None</code> with your answer (numbers such as <code>1/2</code> are fine; the key in (c) is a string) and run. Set the <code>SHOW_ANSWERS_4</code> switch to <code>True</code> to print the key.</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 4 CHECK QUESTIONS</span>
+<span class="c1">#   (a) For cd = 11 Alice slips and applies X FIRST, then Z (matrix Z X).</span>
+<span class="c1">#       Probability that Bob still reads cd = 11 = ?</span>
+<span class="c1">#   (b) Eve grabs qubit A on its way to Bob (she never has B) and</span>
+<span class="c1">#       measures it in the standard basis. Probability she sees 1 = ?</span>
+<span class="c1">#       (Does it depend on cd?)</span>
+<span class="c1">#   (c) In the coin test, one shot had c = 0, d = 1. Which key string</span>
+<span class="c1">#       does Qiskit print for that shot? (a string such as &quot;1 1 0 0&quot;)</span>
+<span class="c1"># ============================================================</span>
+<span class="n">my_4a</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">my_4b</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">my_4c</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">SHOW_ANSWERS_4</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s4_check</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">mine</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">0.005</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mine</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">) not answered&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">right</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="n">right</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span> <span class="o">-</span> <span class="n">right</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">) &quot;</span> <span class="o">+</span> <span class="p">(</span><span class="s2">&quot;correct&quot;</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">))</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Checking your sitting 4 answers&quot;</span><span class="p">)</span>
+<span class="c1"># (a) Bob&#39;s circuit on (I ⊗ Z X)|phi+&gt;</span>
+<span class="n">s4_qa</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">s4_qa</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">s4_qa</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">s4_qa</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">s4_qa</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                               <span class="c1"># the slip: X first, then Z</span>
+<span class="n">s4_qa</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="n">s4_qa</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s4_sva</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">(</span><span class="n">s4_qa</span><span class="p">)</span>
+<span class="n">s4_check</span><span class="p">(</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="n">my_4a</span><span class="p">,</span> <span class="n">s4_sva</span><span class="o">.</span><span class="n">probabilities_dict</span><span class="p">()[</span><span class="s2">&quot;11&quot;</span><span class="p">])</span>
+<span class="c1"># (b) probability that a measurement of A alone (qubit 0) gives 1, for each cd</span>
+<span class="n">s4_pb</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="s2">&quot;01&quot;</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="s2">&quot;01&quot;</span><span class="p">:</span>
+        <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span> <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">d</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="n">qc</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="o">==</span> <span class="s2">&quot;1&quot;</span><span class="p">:</span> <span class="n">qc</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">s4_pb</span><span class="p">[</span><span class="n">c</span> <span class="o">+</span> <span class="n">d</span><span class="p">]</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">(</span><span class="n">qc</span><span class="p">)</span><span class="o">.</span><span class="n">probabilities</span><span class="p">([</span><span class="mi">0</span><span class="p">])[</span><span class="mi">1</span><span class="p">]</span>   <span class="c1"># A only, before Bob acts</span>
+<span class="n">s4_check</span><span class="p">(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="n">my_4b</span><span class="p">,</span> <span class="n">s4_pb</span><span class="p">[</span><span class="s2">&quot;11&quot;</span><span class="p">])</span>
+<span class="c1"># (c) Qiskit key order for the coin test: Bob c, Bob d, Alice c, Alice d</span>
+<span class="n">s4_check</span><span class="p">(</span><span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="n">my_4c</span><span class="p">,</span> <span class="s2">&quot;0 1 0 1&quot;</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">SHOW_ANSWERS_4</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Answer key&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a) Z X = -X Z, so the state is -|psi-&gt;; Bob&#39;s circuit gives -(-|11&gt;) = |11&gt;,&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    state&quot;</span><span class="p">,</span> <span class="n">s4_sva</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="s2">&quot; Pr(11) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s4_sva</span><span class="o">.</span><span class="n">probabilities_dict</span><span class="p">()[</span><span class="s2">&quot;11&quot;</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span>
+          <span class="s2">&quot; (a global sign changes nothing)&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b) Pr(A = 1) for cd = 00, 01, 10, 11:&quot;</span><span class="p">,</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">s4_pb</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">s4_pb</span><span class="p">)],</span>
+          <span class="s2">&quot;-&gt; always 1/2; A alone carries no information about cd&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c) registers were added as Alice d, Alice c, Bob d, Bob c; Qiskit prints the last&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    one leftmost: &#39;Bob c  Bob d  Alice c  Alice d&#39; = &#39;0 1 0 1&#39;;&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;seen in step 5 run?&quot;</span><span class="p">,</span> <span class="s2">&quot;0 1 0 1&quot;</span> <span class="ow">in</span> <span class="n">s4_counts</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Checking your sitting 4 answers
+============================================================
+(a) not answered
+(b) not answered
+(c) not answered
+</pre></details></details>
+
+<h3>Next</h3>
+<p><strong>Next: <a href="sitting5_chsh_classical.html">Sitting 5: The CHSH game and classical strategies</a>.</strong> Teleportation and superdense coding used entanglement to <em>communicate</em>. The CHSH game asks what entanglement can do when Alice and Bob may not communicate at all. We start with the best that classical strategies can achieve.</p>
+</section>
+
+<p class="sub" style="margin-top:40px">Source: John Watrous, <em>Basics of quantum information</em>, Lesson 4 “Entanglement in action” (“Superdense coding”; Qiskit implementation: “Superdense coding”), IBM Quantum Learning. Explanations, diagrams, worked numbers and code on this page are written for this course. Back to the <a href="index.html">Lesson 04 contents</a>.</p>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.step'));
+    if (panels.length < 2) return;
+    var LAST = panels.length - 1;            /* the consolidation panel */
+    var KEY = 'lesson04-sitting4-progress-v1';
+    var unlocked = 0, current = 0;           /* unlocked = highest panel index the learner may open */
+
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.u === 'number' && typeof saved.c === 'number') {
+        unlocked = Math.max(0, Math.min(LAST, Math.floor(saved.u)));
+        current = Math.max(0, Math.min(unlocked, Math.floor(saved.c)));
+      }
+    } catch (e) {}
+    function save() {
+      try { window.localStorage.setItem(KEY, JSON.stringify({ u: unlocked, c: current })); } catch (e) {}
+    }
+
+    /* small arithmetic parser: numbers, + - * /, parentheses, √ or sqrt */
+    function evaluate(raw) {
+      var s = String(raw).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*')
+                         .replace(/sqrt/g, '√').replace(/\s+/g, '').replace(/°$/, '');
+      if (!s) return null;
+      var i = 0;
+      function peek() { return s.charAt(i); }
+      function num() {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error('bad');
+        i += m[0].length; return parseFloat(m[0]);
+      }
+      function factor() {
+        var c = peek();
+        if (c === '+') { i++; return factor(); }
+        if (c === '-') { i++; return -factor(); }
+        if (c === '√') { i++; return Math.sqrt(factor()); }
+        if (c === '(') { i++; var v = expr(); if (peek() !== ')') throw new Error('bad'); i++; return v; }
+        return num();
+      }
+      function term() {
+        var v = factor();
+        for (;;) {
+          var c = peek();
+          if (c === '*' || c === '/') { i++; var w = factor(); v = (c === '*') ? v * w : v / w; }
+          else if (c === '√' || c === '(') { v = v * factor(); }
+          else return v;
+        }
+      }
+      function expr() {
+        var v = term();
+        for (;;) {
+          var c = peek();
+          if (c === '+' || c === '-') { i++; var w = term(); v = (c === '+') ? v + w : v - w; }
+          else return v;
+        }
+      }
+      try { var v = expr(); return (i === s.length && isFinite(v)) ? v : null; } catch (e) { return null; }
+    }
+
+    /* progress dots and Back / Next controls in every panel */
+    panels.forEach(function (panel, idx) {
+      var dots = panel.querySelector('.dots');
+      if (dots) {
+        panels.forEach(function (_, j) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (j === LAST ? ' final' : '');
+          b.setAttribute('data-go', String(j));
+          b.setAttribute('aria-label', j === LAST ? 'Consolidation' : 'Step ' + (j + 1));
+          b.addEventListener('click', function () { go(j, true); });
+          dots.appendChild(b);
+        });
+      }
+      var nav = document.createElement('div');
+      nav.className = 'stepnav';
+      nav.innerHTML = '<button type="button" class="btn quiet nav-back">← Back</button>' +
+                      '<span class="nav-status" aria-live="polite"></span>' +
+                      (idx < LAST ? '<button type="button" class="btn nav-next">' +
+                        (idx === LAST - 1 ? 'Go to consolidation →' : 'Next step →') + '</button>' : '');
+      panel.appendChild(nav);
+      nav.querySelector('.nav-back').addEventListener('click', function () { go(idx - 1, true); });
+      var nx = nav.querySelector('.nav-next');
+      if (nx) nx.addEventListener('click', function () { go(idx + 1, true); });
+    });
+
+    /* checkpoints: committing (a typed answer or "I've tried it") unlocks the next panel */
+    Array.prototype.slice.call(document.querySelectorAll('.checkpoint')).forEach(function (cp) {
+      var panel = cp.closest('section.step');
+      var idx = panels.indexOf(panel);
+      var input = cp.querySelector('.cp-input');
+      var fb = cp.querySelector('.cp-feedback');
+      var target = parseFloat(cp.getAttribute('data-answer'));
+      var tol = parseFloat(cp.getAttribute('data-tol') || '0.005');
+      var alts = (cp.getAttribute('data-alt') || '').split('|').filter(Boolean).map(function (a) {
+        return a.toLowerCase().replace(/\s+/g, '');
+      });
+      function say(text, cls) { fb.textContent = text; fb.className = 'cp-feedback' + (cls ? ' ' + cls : ''); }
+      cp.querySelector('.cp-check').addEventListener('click', function () {
+        var raw = input.value;
+        var key = raw.toLowerCase().replace(/\s+/g, '').replace(/−/g, '-');
+        var ok;
+        if (alts.indexOf(key) !== -1) { ok = true; }
+        else {
+          var v = evaluate(raw);
+          if (v === null) {
+            say('Type a number (for example 0.5, 1/2, -1 or (2+√3)/4), or press “I’ve tried it”.', '');
+            return;
+          }
+          ok = Math.abs(v - target) <= tol;
+        }
+        if (ok) say('Correct. Open the working below to compare your reasoning; the next step is now open.', 'ok');
+        else say('Not yet. Your answer is recorded and the next step is open, but first open the working below to see where it differs.', 'no');
+        commit(idx);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cp.querySelector('.cp-check').click(); }
+      });
+      cp.querySelector('.cp-tried').addEventListener('click', function () {
+        say('Noted. Open the working below and compare it with what you wrote; the next step is now open.', '');
+        commit(idx);
+      });
+    });
+
+    function commit(idx) {
+      if (unlocked < idx + 1) unlocked = Math.min(LAST, idx + 1);
+      save(); render();
+    }
+
+    function go(j, user) {
+      if (j < 0 || j > unlocked || j > LAST) return;
+      current = j; save(); render();
+      if (user) {
+        var top = panels[j].getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo(0, Math.max(0, top));
+        var h = panels[j].querySelector('h2');
+        if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+
+    function render() {
+      panels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-current', idx === current);
+        Array.prototype.slice.call(panel.querySelectorAll('.dot')).forEach(function (d) {
+          var j = parseInt(d.getAttribute('data-go'), 10);
+          d.classList.toggle('is-here', j === current);
+          d.classList.toggle('is-open', j <= unlocked);
+          d.disabled = j > unlocked;
+          if (j === current) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        var back = panel.querySelector('.nav-back');
+        if (back) back.disabled = idx === 0;
+        var nx = panel.querySelector('.nav-next');
+        if (nx) nx.disabled = idx >= unlocked;
+        var st = panel.querySelector('.nav-status');
+        if (st) {
+          st.textContent = (idx < LAST && idx >= unlocked)
+            ? 'Answer the checkpoint, or press “I’ve tried it”, to open the next step.'
+            : (idx === LAST ? 'All five steps done.' : '');
+        }
+      });
+    }
+
+    render();
+    root.classList.add('paced');
+  } catch (err) {
+    root.classList.remove('paced');   /* fall back to showing every step */
+  }
+})();
+</script>
+
+<script id="code-copy">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.copy-code'); if (!b) return;
+  var t = b.parentNode.querySelector('pre.hl').innerText;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
+});
+</script>
+</body>
+</html>

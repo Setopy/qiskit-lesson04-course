@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 04 Course</title>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb; --other: #b45309; --other-soft: #f8e5cf;
+    --gate: #2557c7; --gate-soft: #e3eafb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 Georgia, "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.15rem; margin: 36px 0 10px; }
+  p.lead { color: var(--muted); margin: 0 0 20px; }
+  .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  ol.path { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.path li { border: 1px solid var(--rule); background: var(--panel); border-radius: 10px;
+    margin: 0 0 10px; }
+  ol.path a { display: grid; grid-template-columns: 54px 1fr; gap: 12px; padding: 14px 16px;
+    color: inherit; text-decoration: none; }
+  ol.path a:hover { border-color: var(--gate); background: var(--gate-soft); border-radius: 10px; }
+  .num { font: 600 0.95rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--gate); background: var(--gate-soft); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; height: 40px; }
+  .t { font-weight: 600; }
+  .d { color: var(--muted); font-size: 0.93rem; }
+  .meta { font: 0.8rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); margin-top: 4px; }
+  .box { border-left: 4px solid var(--keep); background: var(--keep-soft); padding: 12px 16px;
+    border-radius: 0; margin: 16px 0; }
+  code { font: 0.88em/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 4px; }
+  ul.how { padding-left: 20px; }
+  .foot { color: var(--muted); font-size: 0.85rem; margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Lesson 04: Entanglement in action</h1>
+  <p class="lead">A slow, step-by-step course in six sittings, following Watrous, <em>Basics of Quantum Information</em>, Lesson 4 "Entanglement in action" (IBM Quantum Learning). Work through the sittings in order. Earlier lessons: <a href="https://setopy.github.io/qiskit-lesson01-course/">Lesson 01</a>, <a href="https://setopy.github.io/qiskit-lesson02-course/">Lesson 02</a>, <a href="https://setopy.github.io/qiskit-lesson03-course/">Lesson 03</a>.</p>
+
+  <p>Watrous's own lecture for this lesson: <a href="https://youtu.be/GSsElSQgMbU?list=PLOFEBzvs-VvqKKMXX4vbi4EB1uaErFMSO">video on YouTube</a> and <a href="https://ibm.box.com/public/static/9a7pjqxfa2d5uucdlhgid625reuw0b2n.pdf">lecture slides (PDF)</a>.</p>
+
+  <div class="box">
+    <strong>How each sitting works.</strong> Each page opens on step 1 only. Every step teaches one idea and ends with a checkpoint question. Type your answer (or press "I've tried it") and the next step unlocks. The answers stay hidden until you open them. Each page ends with a summary and three main check questions.
+  </div>
+
+  <h2>The sittings</h2>
+  <ol class="path">
+    <li><a href="sitting1_ebits_resource.html"><span class="num">1</span><span><span class="t">Alice, Bob and the e-bit</span><br><span class="d">Who can do what, the shared e-bit, entanglement as a resource, why an e-bit alone sends no message.</span></span></a></li>
+    <li><a href="sitting2_teleportation_protocol.html"><span class="num">2</span><span><span class="t">Teleportation: the protocol and its analysis</span><br><span class="d">The circuit, the state after each gate, Alice's four outcomes and Bob's corrections.</span></span></a></li>
+    <li><a href="sitting3_teleportation_qiskit.html"><span class="num">3</span><span><span class="t">Teleportation in Qiskit</span><br><span class="d">Classically controlled gates, a random-unitary test, uniform outcomes, what teleportation means.</span></span></a></li>
+    <li><a href="sitting4_superdense_coding.html"><span class="num">4</span><span><span class="t">Superdense coding</span><br><span class="d">Two classical bits in one qubit with an e-bit: Bell states, Bob's decoding, the Qiskit test.</span></span></a></li>
+    <li><a href="sitting5_chsh_classical.html"><span class="num">5</span><span><span class="t">The CHSH game and classical strategies</span><br><span class="d">Nonlocal games, the winning rule, why no classical strategy beats 3/4.</span></span></a></li>
+    <li><a href="sitting6_chsh_quantum.html"><span class="num">6</span><span><span class="t">The quantum strategy for CHSH</span><br><span class="d">Rotated measurements on an e-bit win with probability cos²(π/8) ≈ 0.854; the geometric picture, Bell tests, a recap.</span></span></a></li>
+  </ol>
+
+  <h2>The code</h2>
+  <p>Each step's Python code is on the page, inside that step, in a coloured <strong>Code for step k</strong> box with a Copy button and its printed output folded underneath. Open it after you have answered the step's checkpoint, because the comments and output show the answer. The end of each sitting has a <strong>Check questions in code</strong> box.</p>
+  <p>To run the code yourself, use <code>qiskit_lesson04_colab.py</code> (in this folder), which holds all six sittings in order:</p>
+  <ul class="how">
+    <li>Paste the whole file into <strong>one</strong> Google Colab or Jupyter cell and run it. The first line installs Qiskit and the Aer simulator.</li>
+    <li>Each sitting's check questions are variables such as <code>my_3a = None</code>. Replace <code>None</code> with your answer and run again; each prints "correct", "not yet, try again" or "not answered".</li>
+    <li>Each answer key is hidden behind a switch such as <code>SHOW_ANSWERS_3 = False</code>. Set it to <code>True</code> after you have tried.</li>
+  </ul>
+
+  <p class="foot">Source: J. Watrous, <em>Basics of Quantum Information</em>, Lesson 4 "Entanglement in action" (IBM Quantum Learning). These are personal study notes written in our own words. Conventions: |x y⟩ = |x⟩⊗|y⟩ with the right-hand factor as Qiskit qubit 0; the e-bit is |φ<sup>+</sup>⟩ = (|00⟩ + |11⟩)/√2.</p>
+</main>
+</body>
+</html>

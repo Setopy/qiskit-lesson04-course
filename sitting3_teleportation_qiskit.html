@@ -1,0 +1,1494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 04 · Sitting 3</title>
+<script>
+  window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] } };
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #f1efe9; --ink: #1c1d21; --muted: #5d6068; --rule: #d9d5cc;
+    --keep: #0f766e; --keep-soft: #d5efeb;      /* teal: outcome 0 / kept part / Π0 */
+    --other: #b45309; --other-soft: #f8e5cf;    /* amber: outcome 1 / Π1 */
+    --gate: #2557c7; --gate-soft: #e3eafb;      /* blue: gates and given state */
+    --faint: #b8b4aa;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+      --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+      --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #16171a; --panel: #212328; --ink: #e8e6e1; --muted: #a2a5ad; --rule: #383a41;
+    --keep: #4fd1c0; --keep-soft: #173a37; --other: #f3a65a; --other-soft: #3e2a17;
+    --gate: #8eaefc; --gate-soft: #1f2a45; --faint: #5b5e66;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 17px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+  h1 { font: 600 1.9rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 0 6px; }
+  h2 { font: 600 1.35rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 44px 0 10px;
+       padding-top: 14px; border-top: 1px solid var(--rule); }
+  h3 { font: 600 1.08rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 26px 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  p, li { overflow-wrap: anywhere; }
+  code { font: 0.9em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--panel);
+         padding: 1px 4px; border-radius: 4px; }
+  .box { background: var(--panel); border-left: 4px solid var(--gate); padding: 10px 14px; margin: 16px 0;
+         border-radius: 0 6px 6px 0; }
+  .box.keep { border-left-color: var(--keep); }
+  .box.other { border-left-color: var(--other); }
+  .takeaway { font-style: italic; }
+  .math-scroll { overflow-x: auto; overflow-y: hidden; }
+  figure { margin: 20px 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { border-bottom: 1px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .tbl { overflow-x: auto; }
+  details { background: var(--panel); border-radius: 6px; padding: 10px 14px; margin-top: 14px; }
+  summary { cursor: pointer; font: 600 1rem system-ui, -apple-system, sans-serif; }
+  ol.steps li, ul li { margin: 4px 0; }
+  /* SVG classes: colours come from the tokens above */
+  .s-ink { fill: var(--ink); } .s-muted { fill: var(--muted); }
+  .s-keep { fill: var(--keep); } .s-other { fill: var(--other); } .s-gate { fill: var(--gate); }
+  .f-bg { fill: var(--bg); } .f-panel { fill: var(--panel); }
+  .f-keep-soft { fill: var(--keep-soft); } .f-other-soft { fill: var(--other-soft); } .f-gate-soft { fill: var(--gate-soft); }
+  .l-ink { stroke: var(--ink); fill: none; } .l-faint { stroke: var(--faint); fill: none; }
+  .l-keep { stroke: var(--keep); fill: none; } .l-other { stroke: var(--other); fill: none; }
+  .l-gate { stroke: var(--gate); fill: none; } .l-muted { stroke: var(--muted); fill: none; }
+  .t { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  .ts { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+
+  /* ---------- paced steps ---------- */
+  section.step { margin-top: 44px; padding-top: 10px; border-top: 2px solid var(--rule); }
+  section.step > h2 { border-top: 0; margin-top: 4px; padding-top: 0; }
+  .part { font: 600 0.78rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0.06em;
+          text-transform: uppercase; color: var(--muted); margin: 28px 0 4px; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+              font: 600 0.9rem/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--muted); }
+  .dots { display: none; flex-wrap: wrap; gap: 2px; }
+  .dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; }
+  .dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+                 border: 2px solid var(--faint); background: transparent; }
+  .dot.final::before { border-radius: 3px; }
+  .dot.is-open::before { border-color: var(--keep); background: var(--keep-soft); }
+  .dot.is-here::before { border-color: var(--keep); background: var(--keep); }
+  .dot:disabled { cursor: default; }
+  .dot:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; border-radius: 4px; }
+  .checkpoint { background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--other);
+                border-radius: 0 8px 8px 0; padding: 4px 16px 14px; margin: 30px 0 10px; }
+  .checkpoint > h3 { margin-top: 14px; }
+  .checkpoint details { background: var(--bg); }
+  .cp-controls { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px;
+                 font: 0.95rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-controls label { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cp-input { width: 9.5em; font: 1rem ui-monospace, "SF Mono", Menlo, Consolas, monospace; padding: 5px 8px;
+              background: var(--bg); color: var(--ink); border: 1px solid var(--faint); border-radius: 6px; }
+  .btn { font: 600 0.92rem system-ui, -apple-system, "Segoe UI", sans-serif; padding: 6px 12px; border-radius: 6px;
+         border: 1px solid var(--gate); background: var(--gate-soft); color: var(--ink); cursor: pointer; }
+  .btn.quiet { background: transparent; border-color: var(--faint); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn:focus-visible, .cp-input:focus-visible { outline: 2px solid var(--gate); outline-offset: 1px; }
+  .cp-feedback { min-height: 1.2em; margin: 6px 0 0; font: 0.95rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .cp-feedback.ok { color: var(--keep); } .cp-feedback.no { color: var(--other); }
+  .stepnav { display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+             margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+  .nav-status { flex: 1 1 200px; color: var(--muted); font: 0.9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .paced-only { display: none; }
+  .paced .paced-only { display: block; }
+  .paced .dots { display: inline-flex; }
+  .paced .cp-controls, .paced .stepnav { display: flex; }
+  .paced section.step { display: none; border-top: 0; margin-top: 28px; }
+  .paced section.step.is-current { display: block; }
+</style>
+<style>mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}mjx-container:not([display="true"]){display:inline-block;vertical-align:middle}mjx-assistive-mml{max-width:100%!important}</style>
+
+<style id="code-blocks">
+details.codeblock { margin: 18px 0 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+details.codeblock > summary { cursor: pointer; padding: 10px 14px; font: 600 0.92rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-tag { display: inline-block; font-size: 0.72rem; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; margin-right: 6px;
+  background: var(--gate-soft); color: var(--gate); }
+.code-note { margin: 0 14px 8px; font-size: 0.85rem; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.code-wrap { position: relative; margin: 0 10px 10px; }
+pre.hl { margin: 0; padding: 12px 14px; border-radius: 8px; overflow-x: auto; max-width: 100%;
+  font: 0.82rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: #ffffff; border: 1px solid var(--rule); }
+pre.hl code { font: inherit; background: none; border: 0; padding: 0; }
+.copy-code { position: absolute; top: 6px; right: 6px; font: 0.75rem -apple-system, sans-serif; padding: 3px 8px; border-radius: 6px;
+  border: 1px solid var(--rule); background: var(--panel); color: var(--ink); cursor: pointer; }
+details.code-out { margin: 0 10px 12px; }
+details.code-out > summary { cursor: pointer; font: 0.85rem -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--muted); padding: 4px 2px; }
+pre.out { margin: 6px 0; padding: 10px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto;
+  font: 0.8rem/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; border-radius: 0; }
+div.out-math { margin: 6px 0; padding: 4px 12px; border-left: 3px solid var(--keep); background: var(--keep-soft); overflow-x: auto; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hl .hll { background-color: #ffffcc }
+.hl { background: #f8f8f8; }
+.hl .c { color: #3D7B7B; font-style: italic } /* Comment */
+.hl .err { border: 1px solid #F00 } /* Error */
+.hl .k { color: #008000; font-weight: bold } /* Keyword */
+.hl .o { color: #666 } /* Operator */
+.hl .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.hl .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.hl .cp { color: #9C6500 } /* Comment.Preproc */
+.hl .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.hl .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.hl .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.hl .gd { color: #A00000 } /* Generic.Deleted */
+.hl .ge { font-style: italic } /* Generic.Emph */
+.hl .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.hl .gr { color: #E40000 } /* Generic.Error */
+.hl .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.hl .gi { color: #008400 } /* Generic.Inserted */
+.hl .go { color: #717171 } /* Generic.Output */
+.hl .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.hl .gs { font-weight: bold } /* Generic.Strong */
+.hl .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.hl .gt { color: #04D } /* Generic.Traceback */
+.hl .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.hl .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.hl .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.hl .kp { color: #008000 } /* Keyword.Pseudo */
+.hl .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.hl .kt { color: #B00040 } /* Keyword.Type */
+.hl .m { color: #666 } /* Literal.Number */
+.hl .s { color: #BA2121 } /* Literal.String */
+.hl .na { color: #687822 } /* Name.Attribute */
+.hl .nb { color: #008000 } /* Name.Builtin */
+.hl .nc { color: #00F; font-weight: bold } /* Name.Class */
+.hl .no { color: #800 } /* Name.Constant */
+.hl .nd { color: #A2F } /* Name.Decorator */
+.hl .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.hl .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.hl .nf { color: #00F } /* Name.Function */
+.hl .nl { color: #767600 } /* Name.Label */
+.hl .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.hl .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.hl .nv { color: #19177C } /* Name.Variable */
+.hl .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.hl .w { color: #BBB } /* Text.Whitespace */
+.hl .mb { color: #666 } /* Literal.Number.Bin */
+.hl .mf { color: #666 } /* Literal.Number.Float */
+.hl .mh { color: #666 } /* Literal.Number.Hex */
+.hl .mi { color: #666 } /* Literal.Number.Integer */
+.hl .mo { color: #666 } /* Literal.Number.Oct */
+.hl .sa { color: #BA2121 } /* Literal.String.Affix */
+.hl .sb { color: #BA2121 } /* Literal.String.Backtick */
+.hl .sc { color: #BA2121 } /* Literal.String.Char */
+.hl .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.hl .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.hl .s2 { color: #BA2121 } /* Literal.String.Double */
+.hl .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.hl .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.hl .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.hl .sx { color: #008000 } /* Literal.String.Other */
+.hl .sr { color: #A45A77 } /* Literal.String.Regex */
+.hl .s1 { color: #BA2121 } /* Literal.String.Single */
+.hl .ss { color: #19177C } /* Literal.String.Symbol */
+.hl .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.hl .fm { color: #00F } /* Name.Function.Magic */
+.hl .vc { color: #19177C } /* Name.Variable.Class */
+.hl .vg { color: #19177C } /* Name.Variable.Global */
+.hl .vi { color: #19177C } /* Name.Variable.Instance */
+.hl .vm { color: #19177C } /* Name.Variable.Magic */
+.hl .il { color: #666 } /* Literal.Number.Integer.Long */
+.hl { background: transparent; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .hl .hll { background-color: #49483e }
+:root:not([data-theme="light"]) .hl { background: #272822; color: #F8F8F2 }
+:root:not([data-theme="light"]) .hl .c { color: #959077 } /* Comment */
+:root:not([data-theme="light"]) .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root:not([data-theme="light"]) .hl .esc { color: #F8F8F2 } /* Escape */
+:root:not([data-theme="light"]) .hl .g { color: #F8F8F2 } /* Generic */
+:root:not([data-theme="light"]) .hl .k { color: #66D9EF } /* Keyword */
+:root:not([data-theme="light"]) .hl .l { color: #AE81FF } /* Literal */
+:root:not([data-theme="light"]) .hl .n { color: #F8F8F2 } /* Name */
+:root:not([data-theme="light"]) .hl .o { color: #FF4689 } /* Operator */
+:root:not([data-theme="light"]) .hl .x { color: #F8F8F2 } /* Other */
+:root:not([data-theme="light"]) .hl .p { color: #F8F8F2 } /* Punctuation */
+:root:not([data-theme="light"]) .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .hl .cm { color: #959077 } /* Comment.Multiline */
+:root:not([data-theme="light"]) .hl .cp { color: #959077 } /* Comment.Preproc */
+:root:not([data-theme="light"]) .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .hl .c1 { color: #959077 } /* Comment.Single */
+:root:not([data-theme="light"]) .hl .cs { color: #959077 } /* Comment.Special */
+:root:not([data-theme="light"]) .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root:not([data-theme="light"]) .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root:not([data-theme="light"]) .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root:not([data-theme="light"]) .hl .go { color: #66D9EF } /* Generic.Output */
+:root:not([data-theme="light"]) .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root:not([data-theme="light"]) .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .hl .gu { color: #959077 } /* Generic.Subheading */
+:root:not([data-theme="light"]) .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root:not([data-theme="light"]) .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root:not([data-theme="light"]) .hl .m { color: #AE81FF } /* Literal.Number */
+:root:not([data-theme="light"]) .hl .s { color: #E6DB74 } /* Literal.String */
+:root:not([data-theme="light"]) .hl .na { color: #A6E22E } /* Name.Attribute */
+:root:not([data-theme="light"]) .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root:not([data-theme="light"]) .hl .nc { color: #A6E22E } /* Name.Class */
+:root:not([data-theme="light"]) .hl .no { color: #66D9EF } /* Name.Constant */
+:root:not([data-theme="light"]) .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root:not([data-theme="light"]) .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root:not([data-theme="light"]) .hl .ne { color: #A6E22E } /* Name.Exception */
+:root:not([data-theme="light"]) .hl .nf { color: #A6E22E } /* Name.Function */
+:root:not([data-theme="light"]) .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root:not([data-theme="light"]) .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root:not([data-theme="light"]) .hl .nx { color: #A6E22E } /* Name.Other */
+:root:not([data-theme="light"]) .hl .py { color: #F8F8F2 } /* Name.Property */
+:root:not([data-theme="light"]) .hl .nt { color: #FF4689 } /* Name.Tag */
+:root:not([data-theme="light"]) .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root:not([data-theme="light"]) .hl .ow { color: #FF4689 } /* Operator.Word */
+:root:not([data-theme="light"]) .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root:not([data-theme="light"]) .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root:not([data-theme="light"]) .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root:not([data-theme="light"]) .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root:not([data-theme="light"]) .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre.hl { background: #272822; }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .hl .hll { background-color: #49483e }
+:root[data-theme="dark"] .hl { background: #272822; color: #F8F8F2 }
+:root[data-theme="dark"] .hl .c { color: #959077 } /* Comment */
+:root[data-theme="dark"] .hl .err { color: #ED007E; background-color: #1E0010 } /* Error */
+:root[data-theme="dark"] .hl .esc { color: #F8F8F2 } /* Escape */
+:root[data-theme="dark"] .hl .g { color: #F8F8F2 } /* Generic */
+:root[data-theme="dark"] .hl .k { color: #66D9EF } /* Keyword */
+:root[data-theme="dark"] .hl .l { color: #AE81FF } /* Literal */
+:root[data-theme="dark"] .hl .n { color: #F8F8F2 } /* Name */
+:root[data-theme="dark"] .hl .o { color: #FF4689 } /* Operator */
+:root[data-theme="dark"] .hl .x { color: #F8F8F2 } /* Other */
+:root[data-theme="dark"] .hl .p { color: #F8F8F2 } /* Punctuation */
+:root[data-theme="dark"] .hl .ch { color: #959077 } /* Comment.Hashbang */
+:root[data-theme="dark"] .hl .cm { color: #959077 } /* Comment.Multiline */
+:root[data-theme="dark"] .hl .cp { color: #959077 } /* Comment.Preproc */
+:root[data-theme="dark"] .hl .cpf { color: #959077 } /* Comment.PreprocFile */
+:root[data-theme="dark"] .hl .c1 { color: #959077 } /* Comment.Single */
+:root[data-theme="dark"] .hl .cs { color: #959077 } /* Comment.Special */
+:root[data-theme="dark"] .hl .gd { color: #FF4689 } /* Generic.Deleted */
+:root[data-theme="dark"] .hl .ge { color: #F8F8F2; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .hl .ges { color: #F8F8F2; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .hl .gr { color: #F8F8F2 } /* Generic.Error */
+:root[data-theme="dark"] .hl .gh { color: #F8F8F2 } /* Generic.Heading */
+:root[data-theme="dark"] .hl .gi { color: #A6E22E } /* Generic.Inserted */
+:root[data-theme="dark"] .hl .go { color: #66D9EF } /* Generic.Output */
+:root[data-theme="dark"] .hl .gp { color: #FF4689; font-weight: bold } /* Generic.Prompt */
+:root[data-theme="dark"] .hl .gs { color: #F8F8F2; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .hl .gu { color: #959077 } /* Generic.Subheading */
+:root[data-theme="dark"] .hl .gt { color: #F8F8F2 } /* Generic.Traceback */
+:root[data-theme="dark"] .hl .kc { color: #66D9EF } /* Keyword.Constant */
+:root[data-theme="dark"] .hl .kd { color: #66D9EF } /* Keyword.Declaration */
+:root[data-theme="dark"] .hl .kn { color: #FF4689 } /* Keyword.Namespace */
+:root[data-theme="dark"] .hl .kp { color: #66D9EF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .hl .kr { color: #66D9EF } /* Keyword.Reserved */
+:root[data-theme="dark"] .hl .kt { color: #66D9EF } /* Keyword.Type */
+:root[data-theme="dark"] .hl .ld { color: #E6DB74 } /* Literal.Date */
+:root[data-theme="dark"] .hl .m { color: #AE81FF } /* Literal.Number */
+:root[data-theme="dark"] .hl .s { color: #E6DB74 } /* Literal.String */
+:root[data-theme="dark"] .hl .na { color: #A6E22E } /* Name.Attribute */
+:root[data-theme="dark"] .hl .nb { color: #F8F8F2 } /* Name.Builtin */
+:root[data-theme="dark"] .hl .nc { color: #A6E22E } /* Name.Class */
+:root[data-theme="dark"] .hl .no { color: #66D9EF } /* Name.Constant */
+:root[data-theme="dark"] .hl .nd { color: #A6E22E } /* Name.Decorator */
+:root[data-theme="dark"] .hl .ni { color: #F8F8F2 } /* Name.Entity */
+:root[data-theme="dark"] .hl .ne { color: #A6E22E } /* Name.Exception */
+:root[data-theme="dark"] .hl .nf { color: #A6E22E } /* Name.Function */
+:root[data-theme="dark"] .hl .nl { color: #F8F8F2 } /* Name.Label */
+:root[data-theme="dark"] .hl .nn { color: #F8F8F2 } /* Name.Namespace */
+:root[data-theme="dark"] .hl .nx { color: #A6E22E } /* Name.Other */
+:root[data-theme="dark"] .hl .py { color: #F8F8F2 } /* Name.Property */
+:root[data-theme="dark"] .hl .nt { color: #FF4689 } /* Name.Tag */
+:root[data-theme="dark"] .hl .nv { color: #F8F8F2 } /* Name.Variable */
+:root[data-theme="dark"] .hl .ow { color: #FF4689 } /* Operator.Word */
+:root[data-theme="dark"] .hl .pm { color: #F8F8F2 } /* Punctuation.Marker */
+:root[data-theme="dark"] .hl .w { color: #F8F8F2 } /* Text.Whitespace */
+:root[data-theme="dark"] .hl .mb { color: #AE81FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .hl .mf { color: #AE81FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .hl .mh { color: #AE81FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .hl .mi { color: #AE81FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .hl .mo { color: #AE81FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .hl .sa { color: #E6DB74 } /* Literal.String.Affix */
+:root[data-theme="dark"] .hl .sb { color: #E6DB74 } /* Literal.String.Backtick */
+:root[data-theme="dark"] .hl .sc { color: #E6DB74 } /* Literal.String.Char */
+:root[data-theme="dark"] .hl .dl { color: #E6DB74 } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .hl .sd { color: #E6DB74 } /* Literal.String.Doc */
+:root[data-theme="dark"] .hl .s2 { color: #E6DB74 } /* Literal.String.Double */
+:root[data-theme="dark"] .hl .se { color: #AE81FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .hl .sh { color: #E6DB74 } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .hl .si { color: #E6DB74 } /* Literal.String.Interpol */
+:root[data-theme="dark"] .hl .sx { color: #E6DB74 } /* Literal.String.Other */
+:root[data-theme="dark"] .hl .sr { color: #E6DB74 } /* Literal.String.Regex */
+:root[data-theme="dark"] .hl .s1 { color: #E6DB74 } /* Literal.String.Single */
+:root[data-theme="dark"] .hl .ss { color: #E6DB74 } /* Literal.String.Symbol */
+:root[data-theme="dark"] .hl .bp { color: #F8F8F2 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .hl .fm { color: #A6E22E } /* Name.Function.Magic */
+:root[data-theme="dark"] .hl .vc { color: #F8F8F2 } /* Name.Variable.Class */
+:root[data-theme="dark"] .hl .vg { color: #F8F8F2 } /* Name.Variable.Global */
+:root[data-theme="dark"] .hl .vi { color: #F8F8F2 } /* Name.Variable.Instance */
+:root[data-theme="dark"] .hl .vm { color: #F8F8F2 } /* Name.Variable.Magic */
+:root[data-theme="dark"] .hl .il { color: #AE81FF } /* Literal.Number.Integer.Long */
+</style>
+</head>
+<body>
+<main>
+
+<p class="sub" style="margin:0 0 14px;font-size:0.92rem"><a href="index.html">← Lesson 04 course</a> · <a href="sitting2_teleportation_protocol.html">← Sitting 2: The teleportation protocol</a></p>
+
+<h1>Sitting 3: Teleportation in Qiskit, and what it means</h1>
+<p class="sub">Lesson 04 (Watrous), “Quantum teleportation”, section “Further discussion”, plus the Qiskit section from its start up to the teleportation test (before “Superdense coding”). The source's Qiskit figures are a drawn circuit and two histograms. Here the circuits are printed as text from our own code, the histogram is redrawn in Step 4 from a seeded run, and every other diagram is new and checked against the code.</p>
+
+<div class="box">
+  <strong>Where we stopped.</strong> Sitting 2 set out the teleportation protocol and worked through it on paper. Alice holds a qubit \(\mathsf{Q}\) in the state \(\alpha|0\rangle + \beta|1\rangle\) and one half \(\mathsf{A}\) of an e-bit \(|\phi^+\rangle\). Bob holds the other half, \(\mathsf{B}\). Alice applies a CNOT (control \(\mathsf{Q}\), target \(\mathsf{A}\)) and then \(H\) to \(\mathsf{Q}\), measures \(\mathsf{A}\) to get the bit \(a\) and \(\mathsf{Q}\) to get the bit \(b\), and sends both bits to Bob. Each of the four outcomes \(ab\) has probability \(\tfrac14\). Bob then applies \(X\) if \(a = 1\) and \(Z\) if \(b = 1\), and \(\mathsf{B}\) ends up in \(\alpha|0\rangle + \beta|1\rangle\). This sitting builds that circuit in Qiskit, tests it on a random state, and then asks what teleportation is good for.
+</div>
+
+<h3>Where we are going</h3>
+<p>One question runs through the sitting: <em>the algebra says teleportation works for every input state. How do we check that on a simulator when we cannot look at the state directly, and what does the protocol actually give us?</em> Five steps, one idea each:</p>
+<ol class="steps">
+  <li><strong>Building the circuit.</strong> Registers \(\mathsf{Q}\), \(\mathsf{A}\), \(\mathsf{B}\) and bits \(a\), \(b\); which Qiskit index each one gets; the drawn circuit.</li>
+  <li><strong>Classically controlled gates.</strong> <code>if_test</code>: Bob's gates depend on bits that are only known mid-circuit (a dynamic circuit).</li>
+  <li><strong>Testing with a random unitary.</strong> Prepare \(U|0\rangle\), teleport, undo \(U\) on \(\mathsf{B}\), measure: the result should always be 0.</li>
+  <li><strong>Alice's outcomes are uniform.</strong> The four values of \((a, b)\) each turn up about a quarter of the time, whatever the input state.</li>
+  <li><strong>Further discussion.</strong> Teleportation is a protocol for sending quantum information, not an application. Entanglement distillation, and the idea of gate teleportation.</li>
+</ol>
+
+<h3>What we need from earlier sittings</h3>
+<ul>
+  <li>The e-bit \(|\phi^+\rangle = \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle)\), with \(\mathsf{A}\) held by Alice and \(\mathsf{B}\) by Bob. In a circuit it is made from \(|00\rangle\) by \(H\) on \(\mathsf{A}\) and then a CNOT from \(\mathsf{A}\) to \(\mathsf{B}\).</li>
+  <li>The state just before Alice measures, written in the order \((\mathsf{B},\mathsf{A},\mathsf{Q})\) (Sitting 2):
+  <div class="math-scroll">\[ |\pi_2\rangle = \tfrac12(\alpha|0\rangle + \beta|1\rangle)|00\rangle + \tfrac12(\alpha|0\rangle - \beta|1\rangle)|01\rangle + \tfrac12(\alpha|1\rangle + \beta|0\rangle)|10\rangle + \tfrac12(\alpha|1\rangle - \beta|0\rangle)|11\rangle , \]</div>
+  where the last two labels are \(|a\,b\rangle\), the states of \(\mathsf{A}\) and \(\mathsf{Q}\).</li>
+  <li>Conventions: \(|x\,y\rangle = |x\rangle\otimes|y\rangle\). In Qiskit the <strong>right-most</strong> tensor factor is qubit 0. Applying \(U\) then \(V\) is the matrix \(VU\).</li>
+  <li>\(X = \begin{pmatrix}0&1\\1&0\end{pmatrix}\) swaps the two entries; \(Z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}\) flips the sign of the second entry.</li>
+</ul>
+
+<div class="box keep paced-only">
+  <strong>How this page works.</strong> You see one step at a time. Each step ends with a checkpoint: predict the answer, then type it and press <em>Check</em> (or work it on paper and press <em>I've tried it</em>). That opens the next step. The working stays folded until you open it. You can go back to any earlier step with <em>Back</em> or the dots.
+</div>
+
+<!-- ======================================================= -->
+<section class="step" id="step-1" aria-labelledby="h-step-1">
+<div class="progress"><span class="plabel">Step 1 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-1" tabindex="-1">Step 1: Building the circuit</h2>
+
+<p class="part">Intuition</p>
+<p>A quantum circuit in Qiskit is a list of wires and a list of operations on them. To write teleportation down we need three quantum wires (Alice's \(\mathsf{Q}\) and \(\mathsf{A}\), Bob's \(\mathsf{B}\)) and two classical wires to catch Alice's measurement results \(a\) and \(b\). Giving each wire its own named register lets the code say <code>qc.cx(Q, A)</code> instead of <code>qc.cx(0, 1)</code>, so it reads like the protocol. Behind the names, though, Qiskit still numbers every wire, and those numbers decide how states and counts are printed. We need both views.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 680 330" role="img" aria-label="Teleportation circuit with wires Q, A, B, a, b and their Qiskit indices; e-bit preparation, Alice's CNOT and H, two measurements, and Bob's corrections shown faded">
+  <text x="160" y="22" class="ts s-muted" font-size="12" text-anchor="middle">e-bit preparation</text>
+  <text x="330" y="22" class="ts s-gate" font-size="12" text-anchor="middle">Alice</text>
+  <text x="590" y="22" class="ts s-muted" font-size="12" text-anchor="middle">Bob (Step 2)</text>
+  <!-- labels -->
+  <text x="10" y="64" class="t s-ink" font-size="14">Q</text><text x="28" y="64" class="t s-muted" font-size="11">q0</text>
+  <text x="10" y="124" class="t s-ink" font-size="14">A</text><text x="28" y="124" class="t s-muted" font-size="11">q1</text>
+  <text x="10" y="184" class="t s-ink" font-size="14">B</text><text x="28" y="184" class="t s-muted" font-size="11">q2</text>
+  <text x="10" y="244" class="t s-other" font-size="14">a</text><text x="28" y="244" class="t s-muted" font-size="11">c0</text>
+  <text x="10" y="294" class="t s-other" font-size="14">b</text><text x="28" y="294" class="t s-muted" font-size="11">c1</text>
+  <!-- quantum wires -->
+  <line x1="56" y1="60" x2="460" y2="60" class="l-ink" stroke-width="1.5"/>
+  <line x1="56" y1="120" x2="420" y2="120" class="l-ink" stroke-width="1.5"/>
+  <line x1="56" y1="180" x2="670" y2="180" class="l-ink" stroke-width="1.5"/>
+  <!-- classical wires -->
+  <line x1="56" y1="238" x2="670" y2="238" class="l-other" stroke-width="1"/>
+  <line x1="56" y1="242" x2="670" y2="242" class="l-other" stroke-width="1"/>
+  <line x1="56" y1="288" x2="670" y2="288" class="l-other" stroke-width="1"/>
+  <line x1="56" y1="292" x2="670" y2="292" class="l-other" stroke-width="1"/>
+  <!-- H on A -->
+  <rect x="100" y="104" width="32" height="32" class="f-gate-soft"/><rect x="100" y="104" width="32" height="32" class="l-gate" stroke-width="1.5"/>
+  <text x="116" y="126" class="t s-gate" font-size="15" text-anchor="middle">H</text>
+  <!-- CNOT A->B -->
+  <line x1="190" y1="120" x2="190" y2="192" class="l-gate" stroke-width="1.5"/>
+  <circle cx="190" cy="120" r="5" class="s-gate"/>
+  <circle cx="190" cy="180" r="12" class="l-gate" stroke-width="1.5"/>
+  <!-- barrier -->
+  <line x1="232" y1="40" x2="232" y2="200" class="l-faint" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- CNOT Q->A -->
+  <line x1="280" y1="60" x2="280" y2="132" class="l-gate" stroke-width="1.5"/>
+  <circle cx="280" cy="60" r="5" class="s-gate"/>
+  <circle cx="280" cy="120" r="12" class="l-gate" stroke-width="1.5"/>
+  <!-- H on Q -->
+  <rect x="322" y="44" width="32" height="32" class="f-gate-soft"/><rect x="322" y="44" width="32" height="32" class="l-gate" stroke-width="1.5"/>
+  <text x="338" y="66" class="t s-gate" font-size="15" text-anchor="middle">H</text>
+  <line x1="378" y1="40" x2="378" y2="200" class="l-faint" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- measure A -> a -->
+  <rect x="404" y="104" width="32" height="32" class="f-other-soft"/><rect x="404" y="104" width="32" height="32" class="l-other" stroke-width="1.5"/>
+  <text x="420" y="126" class="t s-other" font-size="14" text-anchor="middle">M</text>
+  <line x1="418" y1="136" x2="418" y2="238" class="l-other" stroke-width="1"/><line x1="422" y1="136" x2="422" y2="238" class="l-other" stroke-width="1"/>
+  <!-- measure Q -> b -->
+  <rect x="444" y="44" width="32" height="32" class="f-other-soft"/><rect x="444" y="44" width="32" height="32" class="l-other" stroke-width="1.5"/>
+  <text x="460" y="66" class="t s-other" font-size="14" text-anchor="middle">M</text>
+  <line x1="458" y1="76" x2="458" y2="288" class="l-other" stroke-width="1"/><line x1="462" y1="76" x2="462" y2="288" class="l-other" stroke-width="1"/>
+  <line x1="500" y1="40" x2="500" y2="200" class="l-faint" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- Bob corrections faded -->
+  <g opacity="0.45">
+    <line x1="558" y1="196" x2="558" y2="238" class="l-other" stroke-width="1"/><line x1="562" y1="196" x2="562" y2="238" class="l-other" stroke-width="1"/>
+    <rect x="544" y="164" width="32" height="32" class="f-panel"/><rect x="544" y="164" width="32" height="32" class="l-muted" stroke-width="1.5"/>
+    <text x="560" y="186" class="t s-muted" font-size="15" text-anchor="middle">X</text>
+    <line x1="618" y1="196" x2="618" y2="288" class="l-other" stroke-width="1"/><line x1="622" y1="196" x2="622" y2="288" class="l-other" stroke-width="1"/>
+    <rect x="604" y="164" width="32" height="32" class="f-panel"/><rect x="604" y="164" width="32" height="32" class="l-muted" stroke-width="1.5"/>
+    <text x="620" y="186" class="t s-muted" font-size="15" text-anchor="middle">Z</text>
+  </g>
+  <text x="300" y="320" class="ts s-muted" font-size="12" text-anchor="middle">Qiskit basis index of |B A Q⟩ = Q + 2·A + 4·B   (e.g. B A Q = 1 1 0 → 6)</text>
+</svg>
+<figcaption>Black wires carry qubits, the amber double lines carry classical bits. Grey labels give the Qiskit index: \(\mathsf{Q}\), \(\mathsf{A}\), \(\mathsf{B}\) are qubits 0, 1, 2 because the registers are passed in that order, and \(a\), \(b\) are classical bits 0, 1. Dashed lines are barriers. Bob's corrections (faded) come in Step 2.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>The source builds five one-wire registers and passes them to the circuit in this order:</p>
+<ul>
+  <li><code>QuantumRegister(1, "Q")</code>, <code>QuantumRegister(1, "A")</code>, <code>QuantumRegister(1, "B")</code>: one qubit each, named after the protocol's systems.</li>
+  <li><code>ClassicalRegister(1, "a")</code>, <code>ClassicalRegister(1, "b")</code>: one classical bit each, for Alice's outcomes.</li>
+  <li><code>QuantumCircuit(Q, A, B, a, b)</code> numbers the qubits in the order given: \(\mathsf{Q} \to 0\), \(\mathsf{A} \to 1\), \(\mathsf{B} \to 2\); and the bits \(a \to 0\), \(b \to 1\).</li>
+  <li><code>qc.barrier()</code> draws a dashed separator. It also stops the compiler from moving or merging gates across it; it does nothing to the state.</li>
+  <li><code>qc.measure(A, a)</code> measures \(\mathsf{A}\) in the standard basis and writes the outcome into \(a\); <code>qc.measure(Q, b)</code> does the same for \(\mathsf{Q}\) and \(b\).</li>
+</ul>
+<p>A three-qubit basis state \(|\mathsf{B}\,\mathsf{A}\,\mathsf{Q}\rangle\) is written in Qiskit with qubit 2 on the left and qubit 0 on the right, so its index is</p>
+<div class="math-scroll">\[ \text{index} = \mathsf{Q} + 2\,\mathsf{A} + 4\,\mathsf{B}. \]</div>
+<p>That is exactly the order \((\mathsf{B},\mathsf{A},\mathsf{Q})\) the source uses in its analysis: \(\mathsf{B}\) left, \(\mathsf{Q}\) right. The register order in the code was chosen so that the two agree.</p>
+
+<p class="part">Derivation</p>
+<h3>Reading the circuit from left to right</h3>
+<ol>
+  <li><strong>\(H\) on \(\mathsf{A}\), then CNOT \(\mathsf{A}\to\mathsf{B}\):</strong> \(|00\rangle \mapsto \tfrac{1}{\sqrt2}(|0\rangle+|1\rangle)|0\rangle \mapsto \tfrac{1}{\sqrt2}(|00\rangle + |11\rangle) = |\phi^+\rangle\) on \((\mathsf{A},\mathsf{B})\). The source notes that this preparation is not part of the protocol itself: in practice the e-bit would be shared in advance.</li>
+  <li><strong>Barrier.</strong> Visual only.</li>
+  <li><strong>CNOT with control \(\mathsf{Q}\), target \(\mathsf{A}\)</strong>, then <strong>\(H\) on \(\mathsf{Q}\)</strong>: Alice's two gates, which take \(|\pi_0\rangle\) to \(|\pi_2\rangle\).</li>
+  <li><strong>Measure \(\mathsf{A}\) into \(a\), \(\mathsf{Q}\) into \(b\).</strong> Note which is which: \(a\) comes from \(\mathsf{A}\) and \(b\) from \(\mathsf{Q}\).</li>
+</ol>
+<p>The code prints this circuit with <code>draw("text")</code> (output below the checkpoint). In that drawing the measurement result is written on the classical wire as <code>0</code>: that is the index of the bit <em>within</em> its one-bit register, not the circuit-wide index.</p>
+
+<p class="part">Verification</p>
+<ul>
+  <li><code>qc.find_bit(B[0]).index</code> returns 2, and similarly 0 for \(\mathsf{Q}\), 1 for \(\mathsf{A}\); <code>num_qubits = 3</code>, <code>num_clbits = 2</code>.</li>
+  <li>Index rule on an example: \(\mathsf{B}=1,\mathsf{A}=1,\mathsf{Q}=0\) gives \(0 + 2 + 4 = 6\), binary <code>110</code>, which is the label Qiskit prints with \(\mathsf{B}\) first. ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>The circuit is the protocol in a single picture, but the picture hides something: Alice's wires and Bob's wire may be far apart, and the only thing that crosses between them after the e-bit is shared is the pair of classical bits. On a simulator all three qubits sit in one state vector; that is a bookkeeping convenience, not a claim that they are in one place.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: named registers make the code read like the protocol; behind the names \(\mathsf{Q},\mathsf{A},\mathsf{B}\) are qubits 0, 1, 2 and \(a, b\) are bits 0, 1, so a basis label reads \(\mathsf{B}\,\mathsf{A}\,\mathsf{Q}\) from left to right.</p>
+
+<div class="checkpoint" data-answer="5" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>In this circuit, which integer index does Qiskit give the basis state with \(\mathsf{Q}=1\), \(\mathsf{A}=0\), \(\mathsf{B}=1\)?</p>
+  <div class="cp-controls">
+    <label>index = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 3"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>5, binary <code>101</code>.</strong></p>
+    <div class="math-scroll">\[ \mathsf{Q} + 2\,\mathsf{A} + 4\,\mathsf{B} = 1 + 0 + 4 = 5 . \]</div>
+    <p>Written as a label it is <code>101</code>, read as \(\mathsf{B}\,\mathsf{A}\,\mathsf{Q}\). Reading it the other way round (\(\mathsf{Q}\) first) gives the same string here because it is a palindrome, so this one is safe; but \(\mathsf{Q}=1,\mathsf{A}=1,\mathsf{B}=0\) is <code>011</code> = 3, not <code>110</code> = 6. The code checks <code>Statevector.from_label("101")</code>.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 1</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting3.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 3: Teleportation in Qiskit, and what it means</span>
+<span class="c1"># (runs after setup.py; every helper here is prefixed s3_)</span>
+<span class="c1"># Qiskit qubits: Q = qubit 0, A = qubit 1, B = qubit 2.</span>
+<span class="c1"># Classical bits: a = clbit 0 (outcome of A), b = clbit 1 (outcome of Q).</span>
+<span class="c1"># Basis-state index = Q + 2*A + 4*B (the RIGHT-most factor of |B A Q&gt; is qubit 0).</span>
+<span class="c1"># ============================================================</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.circuit.library</span><span class="w"> </span><span class="kn">import</span> <span class="n">UGate</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qiskit.result</span><span class="w"> </span><span class="kn">import</span> <span class="n">marginal_distribution</span>
+
+<span class="n">s3_SHOTS</span> <span class="o">=</span> <span class="mi">4000</span>          <span class="c1"># shots for every simulation on this page</span>
+<span class="n">s3_SEED</span> <span class="o">=</span> <span class="mi">1234</span>           <span class="c1"># fixed simulator seed, so the output below is reproducible</span>
+<span class="n">s3_sim</span> <span class="o">=</span> <span class="n">AerSimulator</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_registers</span><span class="p">():</span>
+    <span class="c1"># the five registers of the source: one qubit each, one bit each</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Q&quot;</span><span class="p">),</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;A&quot;</span><span class="p">),</span> <span class="n">QuantumRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;B&quot;</span><span class="p">),</span>
+            <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;a&quot;</span><span class="p">),</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;b&quot;</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_alice_part</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="c1"># e-bit preparation, Alice&#39;s two gates, Alice&#39;s two measurements</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>              <span class="c1"># (A, B) now hold |phi+&gt; = (|00&gt; + |11&gt;)/sqrt2</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>              <span class="c1"># control Q, target A</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>         <span class="c1"># outcome a comes from A</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>         <span class="c1"># outcome b comes from Q</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 1: Building the circuit&quot;</span><span class="p">)</span>
+<span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">s3_registers</span><span class="p">()</span>
+<span class="n">s3_alice</span> <span class="o">=</span> <span class="n">s3_alice_part</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s3_name</span><span class="p">,</span> <span class="n">s3_reg</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;Q&quot;</span><span class="p">,</span> <span class="n">Q</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;A&quot;</span><span class="p">,</span> <span class="n">A</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;B&quot;</span><span class="p">,</span> <span class="n">B</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;qubit </span><span class="si">{</span><span class="n">s3_name</span><span class="si">}</span><span class="s2"> -&gt; Qiskit qubit index </span><span class="si">{</span><span class="n">s3_alice</span><span class="o">.</span><span class="n">find_bit</span><span class="p">(</span><span class="n">s3_reg</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">s3_name</span><span class="p">,</span> <span class="n">s3_reg</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="n">a</span><span class="p">),</span> <span class="p">(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="n">b</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;bit   </span><span class="si">{</span><span class="n">s3_name</span><span class="si">}</span><span class="s2"> -&gt; Qiskit clbit index </span><span class="si">{</span><span class="n">s3_alice</span><span class="o">.</span><span class="n">find_bit</span><span class="p">(</span><span class="n">s3_reg</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">index</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;qubits:&quot;</span><span class="p">,</span> <span class="n">s3_alice</span><span class="o">.</span><span class="n">num_qubits</span><span class="p">,</span> <span class="s2">&quot;  classical bits:&quot;</span><span class="p">,</span> <span class="n">s3_alice</span><span class="o">.</span><span class="n">num_clbits</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s3_alice</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="c1"># checkpoint: the basis state with Q = 1, A = 0, B = 1</span>
+<span class="n">s3_idx</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">*</span> <span class="mi">1</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="mi">0</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;index of Q=1, A=0, B=1:&quot;</span><span class="p">,</span> <span class="n">s3_idx</span><span class="p">,</span> <span class="s2">&quot; = binary&quot;</span><span class="p">,</span> <span class="nb">format</span><span class="p">(</span><span class="n">s3_idx</span><span class="p">,</span> <span class="s2">&quot;03b&quot;</span><span class="p">),</span> <span class="s2">&quot;(read as B A Q)&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Statevector label check:&quot;</span><span class="p">,</span> <span class="n">Statevector</span><span class="o">.</span><span class="n">from_label</span><span class="p">(</span><span class="s2">&quot;101&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">probabilities_dict</span><span class="p">())</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 1: Building the circuit
+============================================================
+qubit Q -&gt; Qiskit qubit index 0
+qubit A -&gt; Qiskit qubit index 1
+qubit B -&gt; Qiskit qubit index 2
+bit   a -&gt; Qiskit clbit index 0
+bit   b -&gt; Qiskit clbit index 1
+qubits: 3   classical bits: 2
+                ░      ┌───┐ ░    ┌─┐ ░ 
+  Q: ───────────░───■──┤ H ├─░────┤M├─░─
+     ┌───┐      ░ ┌─┴─┐└───┘ ░ ┌─┐└╥┘ ░ 
+  A: ┤ H ├──■───░─┤ X ├──────░─┤M├─╫──░─
+     └───┘┌─┴─┐ ░ └───┘      ░ └╥┘ ║  ░ 
+  B: ─────┤ X ├─░────────────░──╫──╫──░─
+          └───┘ ░            ░  ║  ║  ░ 
+a: 1/═══════════════════════════╩══╬════
+                                0  ║    
+b: 1/══════════════════════════════╩════
+                                   0    
+index of Q=1, A=0, B=1: 5  = binary 101 (read as B A Q)
+Statevector label check: {np.str_('101'): np.float64(1.0)}
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-2" aria-labelledby="h-step-2">
+<div class="progress"><span class="plabel">Step 2 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-2" tabindex="-1">Step 2: Classically controlled gates</h2>
+
+<p class="part">Intuition</p>
+<p>Up to now every gate in our circuits was fixed before the circuit ran. Bob's gates are different: whether he applies \(X\) or \(Z\) depends on bits that do not exist until Alice has measured. A circuit in which later gates depend on earlier measurement results is called a <strong>dynamic circuit</strong>. In Qiskit we write it with <code>if_test</code>: “if this classical bit is 1, do this block”.</p>
+
+<p class="part">The concrete case</p>
+<p>Take \(\alpha = 0.6\), \(\beta = 0.8\), so \(\mathsf{Q}\) starts in \(0.6|0\rangle + 0.8|1\rangle\). Reading \(|\pi_2\rangle\) branch by branch tells us what \(\mathsf{B}\) holds after each outcome, before Bob does anything:</p>
+<figure>
+<svg viewBox="0 0 680 300" role="img" aria-label="Table of the four outcomes a b, each with probability one quarter, Bob's state before correction, the gate he applies, and the result 0.6 0 plus 0.8 1; the gate for a equals 1, b equals 0 is a question mark">
+  <text x="20" y="28" class="ts s-muted" font-size="13" font-weight="600">a b</text>
+  <text x="90" y="28" class="ts s-muted" font-size="13" font-weight="600">Pr</text>
+  <text x="150" y="28" class="ts s-muted" font-size="13" font-weight="600">B before Bob acts</text>
+  <text x="390" y="28" class="ts s-muted" font-size="13" font-weight="600">Bob applies</text>
+  <text x="520" y="28" class="ts s-muted" font-size="13" font-weight="600">B after</text>
+  <line x1="12" y1="40" x2="668" y2="40" class="l-faint" stroke-width="1"/>
+  <g class="t" font-size="15">
+    <text x="20" y="82" class="s-other">0 0</text><text x="90" y="82" class="s-muted">1/4</text>
+    <text x="150" y="82" class="s-ink">0.6|0⟩ + 0.8|1⟩</text>
+    <rect x="404" y="62" width="44" height="30" class="f-panel"/><rect x="404" y="62" width="44" height="30" class="l-muted" stroke-width="1.2"/>
+    <text x="426" y="82" class="s-muted" text-anchor="middle">I</text>
+    <text x="520" y="82" class="s-keep">0.6|0⟩ + 0.8|1⟩</text>
+
+    <text x="20" y="142" class="s-other">0 1</text><text x="90" y="142" class="s-muted">1/4</text>
+    <text x="150" y="142" class="s-ink">0.6|0⟩ <tspan class="s-other">−</tspan> 0.8|1⟩</text>
+    <rect x="404" y="122" width="44" height="30" class="f-gate-soft"/><rect x="404" y="122" width="44" height="30" class="l-gate" stroke-width="1.2"/>
+    <text x="426" y="142" class="s-gate" text-anchor="middle">Z</text>
+    <text x="520" y="142" class="s-keep">0.6|0⟩ + 0.8|1⟩</text>
+
+    <text x="20" y="202" class="s-other">1 0</text><text x="90" y="202" class="s-muted">1/4</text>
+    <text x="150" y="202" class="s-ink"><tspan class="s-other">0.8</tspan>|0⟩ + <tspan class="s-other">0.6</tspan>|1⟩</text>
+    <rect x="404" y="182" width="44" height="30" class="f-other-soft"/><rect x="404" y="182" width="44" height="30" class="l-other" stroke-width="1.2"/>
+    <text x="426" y="202" class="s-other" text-anchor="middle">?</text>
+    <text x="520" y="202" class="s-keep">0.6|0⟩ + 0.8|1⟩</text>
+
+    <text x="20" y="262" class="s-other">1 1</text><text x="90" y="262" class="s-muted">1/4</text>
+    <text x="150" y="262" class="s-ink"><tspan class="s-other">−0.8</tspan>|0⟩ + <tspan class="s-other">0.6</tspan>|1⟩</text>
+    <rect x="404" y="242" width="44" height="30" class="f-gate-soft"/><rect x="404" y="242" width="44" height="30" class="l-gate" stroke-width="1.2"/>
+    <text x="426" y="262" class="s-gate" text-anchor="middle">ZX</text>
+    <text x="520" y="262" class="s-keep">0.6|0⟩ + 0.8|1⟩</text>
+  </g>
+  <line x1="12" y1="104" x2="668" y2="104" class="l-faint" stroke-width="0.6"/>
+  <line x1="12" y1="164" x2="668" y2="164" class="l-faint" stroke-width="0.6"/>
+  <line x1="12" y1="224" x2="668" y2="224" class="l-faint" stroke-width="0.6"/>
+</svg>
+<figcaption>Amber marks what is wrong with Bob's qubit in each branch: a sign flip (fixed by \(Z\)), swapped entries (fixed by \(X\)), or both. Teal: the state after the correction, the same in every row. The gate for \(ab = 10\) is the checkpoint.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<p>In Qiskit 2.x a classically controlled block is written as a context manager:</p>
+<div class="math-scroll"><pre class="out" style="margin:8px 0">with qc.if_test((a, 1)):
+    qc.x(B)
+with qc.if_test((b, 1)):
+    qc.z(B)</pre></div>
+<ul>
+  <li><code>(a, 1)</code> is the condition: “the classical register <code>a</code> holds the value 1”. A single bit such as <code>a[0]</code> can be used in the same way.</li>
+  <li>Everything indented under <code>with</code> is applied only when the condition holds, in that shot, at that point of the circuit.</li>
+  <li>The two tests are independent, so Bob's total operation is \(Z^{\,b}X^{\,a}\): \(X\) first if \(a = 1\), then \(Z\) if \(b = 1\) (last gate leftmost).</li>
+</ul>
+<p>This follows the source: <em>\(X\) is controlled by \(a\) (from \(\mathsf{A}\)) and \(Z\) by \(b\) (from \(\mathsf{Q}\))</em>. Swapping the two conditions would break the protocol, as the branch table shows.</p>
+
+<p class="part">Derivation</p>
+<h3>Why each branch needs exactly \(Z^{\,b}X^{\,a}\)</h3>
+<ol>
+  <li>In \(|\pi_2\rangle\), the coefficient of \(|a\,b\rangle\) on \((\mathsf{A},\mathsf{Q})\) is \(\tfrac12\) times a state of \(\mathsf{B}\). Measuring gives each \((a,b)\) with probability \(\tfrac14\cdot 1 = \tfrac14\) and leaves \(\mathsf{B}\) in that state.</li>
+  <li>\(a = 1\) means the entries are swapped (\(\alpha\) sits on \(|1\rangle\)). \(X\) swaps them back: \(X(\alpha|1\rangle + \beta|0\rangle) = \alpha|0\rangle + \beta|1\rangle\).</li>
+  <li>\(b = 1\) means \(\beta\) carries a minus sign <em>once \(\alpha\) is back on \(|0\rangle\)</em>. \(Z\) flips the sign of \(|1\rangle\): \(Z(\alpha|0\rangle - \beta|1\rangle) = \alpha|0\rangle + \beta|1\rangle\).</li>
+  <li>For \(ab = 11\) the order matters: \(X(\alpha|1\rangle - \beta|0\rangle) = \alpha|0\rangle - \beta|1\rangle\), then \(Z\) gives \(\alpha|0\rangle + \beta|1\rangle\). With numbers: \(X(-0.8, 0.6) = (0.6, -0.8)\), \(Z(0.6, -0.8) = (0.6, 0.8)\). ✓</li>
+</ol>
+
+<p class="part">Verification</p>
+<p>The code builds the state just before Alice measures (with <code>initialize([0.6, 0.8], 0)</code> on \(\mathsf{Q}\)), picks out Bob's two amplitudes for each \((a, b)\) using index \(= b + 2a + 4\mathsf{B}\), normalises, and applies \(Z^bX^a\). All four rows print probability 0.25 and end at \((0.6, 0.8)\).</p>
+
+<p class="part">What it means</p>
+<p>The gates Bob applies are decided at run time, by bits that travel to him at or below the speed of light. Until they arrive, Bob does not know which of the four states he holds, so he cannot use his qubit; this is why teleportation does not send anything faster than light. On real IBM hardware, <code>if_test</code> is executed mid-circuit: the measurement result is read out and fed forward to the control electronics within the same shot.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: <code>with qc.if_test((a, 1))</code> applies a block only when the bit is 1; Bob's correction is \(Z^{\,b}X^{\,a}\), with \(X\) tied to \(a\) (from \(\mathsf{A}\)) and \(Z\) tied to \(b\) (from \(\mathsf{Q}\)).</p>
+
+<div class="checkpoint" data-alt="x|xonly|xgate|x(b)|xonb|bitflip|thexgate|onlyx">
+  <h3>Checkpoint</h3>
+  <p>Alice's outcomes are \(a = 1\), \(b = 0\). Which gate (or gates) does Bob apply to \(\mathsf{B}\)? Fill in the “?” in the table.</p>
+  <div class="cp-controls">
+    <label>Bob applies <input class="cp-input" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. Z"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>\(X\) only.</strong> The <code>if_test((a, 1))</code> block runs because \(a = 1\); the <code>if_test((b, 1))</code> block is skipped because \(b = 0\). So Bob applies \(Z^0X^1 = X\).</p>
+    <p>Check on the numbers: Bob holds \(0.8|0\rangle + 0.6|1\rangle\), and \(X\) swaps the entries to \(0.6|0\rangle + 0.8|1\rangle\). ✓ If he applied \(Z\) instead he would get \(0.8|0\rangle - 0.6|1\rangle\), which is wrong.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 2</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting3.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 2: Classically controlled gates&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_protocol</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">s3_alice_part</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">qc</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>     <span class="c1"># Bob: if a = 1, bit flip</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">qc</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">b</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>     <span class="c1"># Bob: if b = 1, phase flip</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="n">s3_prot</span> <span class="o">=</span> <span class="n">s3_protocol</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s3_prot</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+<span class="c1"># Branch-by-branch check with alpha = 0.6, beta = 0.8: build the state just</span>
+<span class="c1"># before Alice measures, read off Bob&#39;s part for each (a, b), apply Z^b X^a.</span>
+<span class="n">s3_X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]);</span> <span class="n">s3_Z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span>
+<span class="n">s3_pre</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">s3_pre</span><span class="o">.</span><span class="n">initialize</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>                 <span class="c1"># Q = 0.6|0&gt; + 0.8|1&gt;</span>
+<span class="n">s3_pre</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">s3_pre</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span> <span class="n">s3_pre</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="n">s3_pre</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s3_sv</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">(</span><span class="n">s3_pre</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
+<span class="k">for</span> <span class="n">s3_a</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">s3_b</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">s3_bob</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">s3_sv</span><span class="p">[</span><span class="n">s3_b</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">s3_a</span><span class="p">],</span> <span class="n">s3_sv</span><span class="p">[</span><span class="n">s3_b</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">s3_a</span> <span class="o">+</span> <span class="mi">4</span><span class="p">]])</span>  <span class="c1"># B = 0, B = 1</span>
+        <span class="n">s3_p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vdot</span><span class="p">(</span><span class="n">s3_bob</span><span class="p">,</span> <span class="n">s3_bob</span><span class="p">)</span><span class="o">.</span><span class="n">real</span>
+        <span class="n">s3_bob</span> <span class="o">=</span> <span class="n">s3_bob</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s3_p</span><span class="p">)</span>
+        <span class="n">s3_fix</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">s3_Z</span><span class="p">,</span> <span class="n">s3_b</span><span class="p">)</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_power</span><span class="p">(</span><span class="n">s3_X</span><span class="p">,</span> <span class="n">s3_a</span><span class="p">)</span>
+        <span class="n">s3_gate</span> <span class="o">=</span> <span class="p">{(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="s2">&quot;I&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="s2">&quot;Z&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="s2">&quot;X&quot;</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="s2">&quot;ZX&quot;</span><span class="p">}[(</span><span class="n">s3_a</span><span class="p">,</span> <span class="n">s3_b</span><span class="p">)]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;a=</span><span class="si">{</span><span class="n">s3_a</span><span class="si">}</span><span class="s2"> b=</span><span class="si">{</span><span class="n">s3_b</span><span class="si">}</span><span class="s2">: Pr = </span><span class="si">{</span><span class="n">s3_p</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">  Bob before = </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s3_bob</span><span class="o">.</span><span class="n">real</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span>
+              <span class="sa">f</span><span class="s2">&quot;  apply </span><span class="si">{</span><span class="n">s3_gate</span><span class="si">:</span><span class="s2">2s</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">((</span><span class="n">s3_fix</span><span class="w"> </span><span class="o">@</span><span class="w"> </span><span class="n">s3_bob</span><span class="p">)</span><span class="o">.</span><span class="n">real</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 2: Classically controlled gates
+============================================================
+                ░      ┌───┐ ░    ┌─┐ ░                                     »
+  Q: ───────────░───■──┤ H ├─░────┤M├─░─────────────────────────────────────»
+     ┌───┐      ░ ┌─┴─┐└───┘ ░ ┌─┐└╥┘ ░                                     »
+  A: ┤ H ├──■───░─┤ X ├──────░─┤M├─╫──░─────────────────────────────────────»
+     └───┘┌─┴─┐ ░ └───┘      ░ └╥┘ ║  ░ ┌────── ┌───┐ ───────┐ ┌────── ┌───┐»
+  B: ─────┤ X ├─░────────────░──╫──╫──░─┤ If-0  ┤ X ├  End-0 ├─┤ If-0  ┤ Z ├»
+          └───┘ ░            ░  ║  ║  ░ └──╥─── └───┘ ───────┘ └──╥─── └───┘»
+                                ║  ║    ┌──╨──┐                   ║         »
+a: 1/═══════════════════════════╩══╬════╡ 0x1 ╞═══════════════════╬═════════»
+                                0  ║    └─────┘                ┌──╨──┐      »
+b: 1/══════════════════════════════╩═══════════════════════════╡ 0x1 ╞══════»
+                                   0                           └─────┘      »
+«               
+«  Q: ──────────
+«               
+«  A: ──────────
+«      ───────┐ 
+«  B:   End-0 ├─
+«      ───────┘ 
+«a: 1/══════════
+«               
+«b: 1/══════════
+«               
+a=0 b=0: Pr = 0.25  Bob before = [0.6 0.8]  apply I  -&gt; [0.6 0.8]
+a=0 b=1: Pr = 0.25  Bob before = [ 0.6 -0.8]  apply Z  -&gt; [0.6 0.8]
+a=1 b=0: Pr = 0.25  Bob before = [0.8 0.6]  apply X  -&gt; [0.6 0.8]
+a=1 b=1: Pr = 0.25  Bob before = [-0.8  0.6]  apply ZX -&gt; [0.6 0.8]
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-3" aria-labelledby="h-step-3">
+<div class="progress"><span class="plabel">Step 3 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-3" tabindex="-1">Step 3: Testing with a random unitary</h2>
+
+<p class="part">Intuition</p>
+<p>How do we check, by running the circuit, that \(\mathsf{B}\) ends up in the input state? Measuring \(\mathsf{B}\) directly would only give us probabilities in the standard basis, which ignore phases. The trick is to choose a state we know how to undo. Make the input \(U|0\rangle\) for some unitary \(U\). If teleportation works, Bob holds \(U|0\rangle\); applying \(U^\dagger\) turns it back into \(|0\rangle\), and a measurement then gives 0 <em>every time</em>. Any error would show up as some 1s. Choosing \(U\) at random makes it unlikely that we picked a lucky special case.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 680 250" role="img" aria-label="Test circuit: Q starts in 0, U makes U 0, the teleportation protocol carries the state to B, U dagger on B returns it to 0, and measuring B into Result gives a question mark">
+  <text x="10" y="64" class="t s-ink" font-size="14">Q</text>
+  <text x="10" y="124" class="t s-ink" font-size="14">A</text>
+  <text x="10" y="184" class="t s-ink" font-size="14">B</text>
+  <text x="40" y="64" class="t s-muted" font-size="13">|0⟩</text>
+  <text x="40" y="124" class="t s-muted" font-size="13">|0⟩</text>
+  <text x="40" y="184" class="t s-muted" font-size="13">|0⟩</text>
+  <line x1="70" y1="60" x2="230" y2="60" class="l-ink" stroke-width="1.5"/>
+  <line x1="70" y1="120" x2="230" y2="120" class="l-ink" stroke-width="1.5"/>
+  <line x1="70" y1="180" x2="230" y2="180" class="l-ink" stroke-width="1.5"/>
+  <rect x="96" y="44" width="36" height="32" class="f-gate-soft"/><rect x="96" y="44" width="36" height="32" class="l-gate" stroke-width="1.5"/>
+  <text x="114" y="66" class="t s-gate" font-size="15" text-anchor="middle">U</text>
+  <text x="180" y="40" class="t s-gate" font-size="12" text-anchor="middle">U|0⟩</text>
+  <rect x="230" y="36" width="170" height="168" rx="8" class="f-panel"/><rect x="230" y="36" width="170" height="168" rx="8" class="l-muted" stroke-width="1.2"/>
+  <text x="315" y="110" class="ts s-ink" font-size="14" text-anchor="middle">teleportation</text>
+  <text x="315" y="130" class="ts s-muted" font-size="12" text-anchor="middle">(Steps 1–2)</text>
+  <line x1="400" y1="180" x2="660" y2="180" class="l-ink" stroke-width="1.5"/>
+  <text x="408" y="170" class="t s-keep" font-size="12">U|0⟩?</text>
+  <rect x="470" y="164" width="40" height="32" class="f-gate-soft"/><rect x="470" y="164" width="40" height="32" class="l-gate" stroke-width="1.5"/>
+  <text x="490" y="186" class="t s-gate" font-size="15" text-anchor="middle">U†</text>
+  <rect x="540" y="164" width="32" height="32" class="f-other-soft"/><rect x="540" y="164" width="32" height="32" class="l-other" stroke-width="1.5"/>
+  <text x="556" y="186" class="t s-other" font-size="14" text-anchor="middle">M</text>
+  <line x1="554" y1="196" x2="554" y2="228" class="l-other" stroke-width="1"/><line x1="558" y1="196" x2="558" y2="228" class="l-other" stroke-width="1"/>
+  <text x="566" y="240" class="t s-other" font-size="13">Result = ?</text>
+  <text x="70" y="235" class="ts s-muted" font-size="12">our seeded U: U|0⟩ = −0.383|0⟩ + (0.738 − 0.556i)|1⟩</text>
+</svg>
+<figcaption>Blue: the gate \(U\) and its inverse. The grey box is the protocol from Steps 1 and 2, unchanged. The Result bit is a third classical bit, index 2.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><code>UGate(theta, phi, lam)</code> is the general single-qubit gate
+  <div class="math-scroll">\[ U(\theta,\varphi,\lambda) = \begin{pmatrix} \cos\tfrac\theta2 & -e^{i\lambda}\sin\tfrac\theta2 \\ e^{i\varphi}\sin\tfrac\theta2 & e^{i(\varphi+\lambda)}\cos\tfrac\theta2 \end{pmatrix}. \]</div>
+  Every \(2\times2\) unitary equals one of these up to a global phase. Its first column is \(U|0\rangle\).</li>
+  <li>The source draws the three angles with Python's <code>random</code>, so its matrix changes every run. We use <code>np.random.default_rng(7)</code> so the page and your run agree: \(\theta = 3.9276\), \(\varphi = 5.6374\), \(\lambda = 4.8738\).</li>
+  <li><code>U.inverse()</code> is \(U^\dagger\), the conjugate transpose, with \(U^\dagger U = \mathbb{I}\).</li>
+  <li><code>test.compose(protocol)</code> appends the whole protocol circuit; <code>add_register(ClassicalRegister(1, "Result"))</code> adds the third bit, and <code>measure(B, Result)</code> fills it.</li>
+  <li><code>marginal_distribution(counts, [2])</code> (from <code>qiskit.result</code>) adds up the counts over all other bits and keeps only bit 2, the Result.</li>
+</ul>
+
+<p class="part">Derivation</p>
+<h3>Why Result must be 0</h3>
+<ol>
+  <li>Before the protocol, \(\mathsf{Q}\) is in \(|\psi\rangle = U|0\rangle\) (the first column of \(U\)).</li>
+  <li>Sitting 2 showed that after Bob's correction, \(\mathsf{B}\) is in \(|\psi\rangle\) in every branch \((a,b)\).</li>
+  <li>Bob's extra gate gives \(U^\dagger|\psi\rangle = U^\dagger U|0\rangle = \mathbb{I}|0\rangle = |0\rangle\).</li>
+  <li>The Born rule: \(\Pr(\text{Result} = 0) = |\langle 0|0\rangle|^2 = 1\), in every branch.</li>
+</ol>
+<p>Contrast: if Bob had skipped his corrections, in branch \(ab=10\) he would hold \(X|\psi\rangle\), and \(|\langle 0|U^\dagger X U|0\rangle|^2\) is in general less than 1. The test would then show some 1s.</p>
+
+<p class="part">Verification</p>
+<ul>
+  <li>\(U\) is unitary: the code checks \(U^\dagger U = \mathbb{I}\) numerically. \(|U|0\rangle|^2 = 0.383^2 + 0.738^2 + 0.556^2 \approx 0.147 + 0.544 + 0.309 = 1.000\). ✓</li>
+  <li>The simulation: <code>AerSimulator</code>, 4000 shots, <code>seed_simulator=1234</code>. The marginal on bit 2 is printed below the checkpoint.</li>
+  <li>Count keys read <code>'Result b a'</code>: registers are separated by spaces and the last-added register is on the left, mirroring the qubit convention.</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>This is a test of the whole channel without ever looking at the state itself: one random direction on the Bloch sphere, carried from \(\mathsf{Q}\) to \(\mathsf{B}\) and checked by rotating it back. Passing for one random \(U\) is strong evidence; Sitting 2's algebra is the proof that it passes for all.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: prepare \(U|0\rangle\), teleport, apply \(U^\dagger\) to \(\mathsf{B}\), measure: if teleportation works, the Result bit is 0 in every shot, whatever \(U\) is.</p>
+
+<div class="checkpoint" data-answer="1" data-tol="0.005">
+  <h3>Checkpoint</h3>
+  <p>Out of the 4000 shots, what fraction should show Result \(= 0\)?</p>
+  <div class="cp-controls">
+    <label>fraction = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 0.5"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>1 (all 4000 shots).</strong> In every branch Bob's corrected qubit is \(U|0\rangle\), and \(U^\dagger U|0\rangle = |0\rangle\) is measured as 0 with probability 1. The seeded run gives <code>{'0': 4000}</code>. This is not a statistical “about”: a single 1 would mean the protocol (or the code) is wrong.</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 3</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting3.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 3: Testing with a random unitary&quot;</span><span class="p">)</span>
+<span class="n">s3_rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span>                 <span class="c1"># seeded &quot;random&quot; angles</span>
+<span class="n">s3_theta</span><span class="p">,</span> <span class="n">s3_phi</span><span class="p">,</span> <span class="n">s3_lam</span> <span class="o">=</span> <span class="n">s3_rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span>
+<span class="n">s3_U</span> <span class="o">=</span> <span class="n">UGate</span><span class="p">(</span><span class="n">theta</span><span class="o">=</span><span class="n">s3_theta</span><span class="p">,</span> <span class="n">phi</span><span class="o">=</span><span class="n">s3_phi</span><span class="p">,</span> <span class="n">lam</span><span class="o">=</span><span class="n">s3_lam</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;angles (theta, phi, lam):&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">([</span><span class="n">s3_theta</span><span class="p">,</span> <span class="n">s3_phi</span><span class="p">,</span> <span class="n">s3_lam</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;U =</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s3_U</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">(),</span> <span class="mi">4</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;U unitary?&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">s3_U</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">()</span><span class="o">.</span><span class="n">conj</span><span class="p">()</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">s3_U</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">(),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">2</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;state to teleport U|0&gt; =&quot;</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">s3_U</span><span class="o">.</span><span class="n">to_matrix</span><span class="p">()[:,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
+
+<span class="n">s3_test</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="n">s3_test</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s3_U</span><span class="p">,</span> <span class="n">Q</span><span class="p">)</span>                           <span class="c1"># Q starts in U|0&gt;</span>
+<span class="n">s3_test</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+<span class="n">s3_test</span> <span class="o">=</span> <span class="n">s3_test</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">s3_prot</span><span class="p">)</span>                <span class="c1"># the whole protocol</span>
+<span class="n">s3_test</span><span class="o">.</span><span class="n">barrier</span><span class="p">()</span>
+<span class="n">s3_test</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s3_U</span><span class="o">.</span><span class="n">inverse</span><span class="p">(),</span> <span class="n">B</span><span class="p">)</span>                 <span class="c1"># undo U on Bob&#39;s qubit</span>
+<span class="n">s3_R</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Result&quot;</span><span class="p">)</span>
+<span class="n">s3_test</span><span class="o">.</span><span class="n">add_register</span><span class="p">(</span><span class="n">s3_R</span><span class="p">)</span>
+<span class="n">s3_test</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">s3_R</span><span class="p">)</span>                          <span class="c1"># Result = clbit 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">s3_test</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="s2">&quot;text&quot;</span><span class="p">))</span>
+
+<span class="n">s3_counts</span> <span class="o">=</span> <span class="n">s3_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">s3_test</span><span class="p">,</span> <span class="n">shots</span><span class="o">=</span><span class="n">s3_SHOTS</span><span class="p">,</span> <span class="n">seed_simulator</span><span class="o">=</span><span class="n">s3_SEED</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;raw counts (key = &#39;Result b a&#39;):&quot;</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">s3_counts</span><span class="o">.</span><span class="n">items</span><span class="p">())))</span>
+<span class="n">s3_onB</span> <span class="o">=</span> <span class="n">marginal_distribution</span><span class="p">(</span><span class="n">s3_counts</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;marginal on Result (clbit 2):&quot;</span><span class="p">,</span> <span class="n">s3_onB</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;fraction of 0:&quot;</span><span class="p">,</span> <span class="n">s3_onB</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">s3_SHOTS</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 3: Testing with a random unitary
+============================================================
+angles (theta, phi, lam): [3.9276 5.6374 4.8738]
+U =
+ [[-0.383 +0.j     -0.1484+0.9118j]
+ [ 0.7377-0.556j   0.1783+0.3389j]]
+U unitary? True
+state to teleport U|0&gt; = [-0.383 +0.j     0.7377-0.556j]
+          ┌─────────────────────────┐ ░            ░      ┌───┐ ░    ┌─┐ ░ »
+       Q: ┤ U(3.9276,5.6374,4.8738) ├─░────────────░───■──┤ H ├─░────┤M├─░─»
+          └─────────────────────────┘ ░ ┌───┐      ░ ┌─┴─┐└───┘ ░ ┌─┐└╥┘ ░ »
+       A: ────────────────────────────░─┤ H ├──■───░─┤ X ├──────░─┤M├─╫──░─»
+                                      ░ └───┘┌─┴─┐ ░ └───┘      ░ └╥┘ ║  ░ »
+       B: ────────────────────────────░──────┤ X ├─░────────────░──╫──╫──░─»
+                                      ░      └───┘ ░            ░  ║  ║  ░ »
+     a: 1/═════════════════════════════════════════════════════════╩══╬════»
+                                                                   0  ║    »
+     b: 1/════════════════════════════════════════════════════════════╩════»
+                                                                      0    »
+Result: 1/═════════════════════════════════════════════════════════════════»
+                                                                           »
+«                                                         ░ »
+«       Q: ───────────────────────────────────────────────░─»
+«                                                         ░ »
+«       A: ───────────────────────────────────────────────░─»
+«          ┌────── ┌───┐ ───────┐ ┌────── ┌───┐ ───────┐  ░ »
+«       B: ┤ If-0  ┤ X ├  End-0 ├─┤ If-0  ┤ Z ├  End-0 ├──░─»
+«          └──╥─── └───┘ ───────┘ └──╥─── └───┘ ───────┘  ░ »
+«          ┌──╨──┐                   ║                      »
+«     a: 1/╡ 0x1 ╞═══════════════════╬══════════════════════»
+«          └─────┘                ┌──╨──┐                   »
+«     b: 1/═══════════════════════╡ 0x1 ╞═══════════════════»
+«                                 └─────┘                   »
+«Result: 1/═════════════════════════════════════════════════»
+«                                                           »
+«                                           
+«       Q: ─────────────────────────────────
+«                                           
+«       A: ─────────────────────────────────
+«          ┌────────────────────────────┐┌─┐
+«       B: ┤ U(-3.9276,-4.8738,-5.6374) ├┤M├
+«          └────────────────────────────┘└╥┘
+«     a: 1/═══════════════════════════════╬═
+«                                         ║ 
+«     b: 1/═══════════════════════════════╬═
+«                                         ║ 
+«Result: 1/═══════════════════════════════╩═
+«                                         0 
+raw counts (key = 'Result b a'): {'0 0 0': 1007, '0 0 1': 1014, '0 1 0': 973, '0 1 1': 1006}
+marginal on Result (clbit 2): {'0': 4000}
+fraction of 0: 1.0
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-4" aria-labelledby="h-step-4">
+<div class="progress"><span class="plabel">Step 4 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-4" tabindex="-1">Step 4: Alice's outcomes are uniform</h2>
+
+<p class="part">Intuition</p>
+<p>The Result bit tells us the state arrived. The other two bits, \(a\) and \(b\), tell a different story: they are what Alice sends over the classical channel. If they depended on \(\alpha\) and \(\beta\), an eavesdropper reading them would learn something about the state. Sitting 2's analysis says they do not: each \((a,b)\) has probability \(\tfrac14\), whatever the input. The simulation should show four roughly equal piles.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 680 280" role="img" aria-label="Bar chart of counts for the four values of a and b out of 4000 shots: 1007, 1014, 973, 1006, all close to the dashed line at 1000">
+  <line x1="70" y1="230" x2="640" y2="230" class="l-muted" stroke-width="1"/>
+  <line x1="70" y1="30" x2="70" y2="230" class="l-muted" stroke-width="1"/>
+  <text x="62" y="234" class="t s-muted" font-size="11" text-anchor="end">0</text>
+  <text x="62" y="134" class="t s-muted" font-size="11" text-anchor="end">500</text>
+  <text x="62" y="34" class="t s-muted" font-size="11" text-anchor="end">1000</text>
+  <line x1="70" y1="30" x2="640" y2="30" class="l-keep" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="636" y="24" class="ts s-keep" font-size="12" text-anchor="end">N/4 = 1000</text>
+  <!-- scale: 0.2 px per count; 1000 -> 200px -->
+  <rect x="100" y="28.6" width="90" height="201.4" class="f-other-soft"/><rect x="100" y="28.6" width="90" height="201.4" class="l-other" stroke-width="1.2"/>
+  <rect x="235" y="27.2" width="90" height="202.8" class="f-other-soft"/><rect x="235" y="27.2" width="90" height="202.8" class="l-other" stroke-width="1.2"/>
+  <rect x="370" y="35.4" width="90" height="194.6" class="f-other-soft"/><rect x="370" y="35.4" width="90" height="194.6" class="l-other" stroke-width="1.2"/>
+  <rect x="505" y="28.8" width="90" height="201.2" class="f-other-soft"/><rect x="505" y="28.8" width="90" height="201.2" class="l-other" stroke-width="1.2"/>
+  <text x="145" y="130" class="t s-ink" font-size="14" text-anchor="middle">1007</text>
+  <text x="280" y="130" class="t s-ink" font-size="14" text-anchor="middle">1014</text>
+  <text x="415" y="130" class="t s-ink" font-size="14" text-anchor="middle">973</text>
+  <text x="550" y="130" class="t s-ink" font-size="14" text-anchor="middle">1006</text>
+  <text x="145" y="250" class="t s-other" font-size="13" text-anchor="middle">a=0 b=0</text>
+  <text x="280" y="250" class="t s-other" font-size="13" text-anchor="middle">a=1 b=0</text>
+  <text x="415" y="250" class="t s-other" font-size="13" text-anchor="middle">a=0 b=1</text>
+  <text x="550" y="250" class="t s-other" font-size="13" text-anchor="middle">a=1 b=1</text>
+  <text x="145" y="270" class="t s-muted" font-size="11" text-anchor="middle">key '00'</text>
+  <text x="280" y="270" class="t s-muted" font-size="11" text-anchor="middle">key '01'</text>
+  <text x="415" y="270" class="t s-muted" font-size="11" text-anchor="middle">key '10'</text>
+  <text x="550" y="270" class="t s-muted" font-size="11" text-anchor="middle">key '11'</text>
+</svg>
+<figcaption>The seeded run of Step 3 (random \(U\), 4000 shots), redrawn from the printed counts. Amber: Alice's two outcome bits. Teal dashed line: the expected \(N/4\). The grey keys are how <code>marginal_distribution(counts, [0, 1])</code> prints them, \(b\) on the left and \(a\) on the right.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><code>marginal_distribution(counts, [0, 1])</code> keeps bits 0 (\(a\)) and 1 (\(b\)) and sums over the Result bit. Its keys are two-character strings with the higher index on the left: <code>'ba'</code>.</li>
+  <li>For \(N\) independent shots with outcome probability \(p\), the expected count is \(Np\) and the typical scatter (standard deviation) is \(\sqrt{Np(1-p)}\).</li>
+</ul>
+
+<p class="part">Derivation</p>
+<h3>Why \(\Pr(a,b) = \tfrac14\) for every input</h3>
+<ol>
+  <li>In \(|\pi_2\rangle\) the branch \(|a\,b\rangle\) has coefficient \(\tfrac12\) times a state of \(\mathsf{B}\) of length 1: one of \(\alpha|0\rangle\pm\beta|1\rangle\) or \(\alpha|1\rangle\pm\beta|0\rangle\).</li>
+  <li>The probability of \((a,b)\) is the squared length of its branch: \(\big(\tfrac12\big)^2(|\alpha|^2 + |\beta|^2) = \tfrac14\cdot 1\).</li>
+  <li>The only thing about the input that enters is \(|\alpha|^2 + |\beta|^2\), which is 1 for every state. So the distribution of \((a,b)\) is the same for every input: uniform.</li>
+  <li>With \(N = 4000\): expected count \(1000\) each, scatter \(\sqrt{4000\cdot\tfrac14\cdot\tfrac34} = \sqrt{750} \approx 27.4\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>The run: 1007, 1014, 973, 1006. Deviations from 1000: \(+7, +14, -27, +6\), all within about one scatter (27.4). Total \(4000\). ✓</li>
+  <li>The code repeats the test with \(U = \mathbb{I}\) (input \(|0\rangle\)), \(U = H\) (input \(|+\rangle\)) and a real rotation, each with its own seed. The four counts stay near 1000 each time, and Result is 0 in every shot. ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>The two classical bits are pure noise to anyone who holds only them: a uniformly random pair, the same for every input. They carry no information about \(\alpha\) and \(\beta\) on their own. They are useful only together with Bob's half of the e-bit. This is how teleportation sends a qubit through a classical channel without the channel “knowing” the state, and also why it does not conflict with no-cloning: the bits alone cannot rebuild the state.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: every \((a,b)\) has probability exactly \(\tfrac14\) whatever the input, so the classical message is uniformly random and reveals nothing about the teleported state by itself.</p>
+
+<div class="checkpoint" data-answer="450" data-tol="0.5">
+  <h3>Checkpoint</h3>
+  <p>You run the same test with \(N = 1800\) shots and a different random \(U\). What is the expected number of shots with \(a = 1\), \(b = 0\)?</p>
+  <div class="cp-controls">
+    <label>expected count = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 900"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>450.</strong> \(N\cdot\tfrac14 = 1800/4 = 450\). The new \(U\) changes nothing, because \(\Pr(a,b) = \tfrac14\) for every input. A typical run lands within about \(\sqrt{1800\cdot\tfrac14\cdot\tfrac34} \approx 18.4\) of 450. In the printed key this outcome is <code>'01'</code> (\(b\) on the left).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 4</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting3.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 4: Alice&#39;s outcomes are uniform&quot;</span><span class="p">)</span>
+<span class="n">s3_ab</span> <span class="o">=</span> <span class="n">marginal_distribution</span><span class="p">(</span><span class="n">s3_counts</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>  <span class="c1"># key = &#39;b a&#39;</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;marginal on (a, b), key = &#39;b a&#39;:&quot;</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">s3_ab</span><span class="o">.</span><span class="n">items</span><span class="p">())))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;expected per outcome: N/4 =&quot;</span><span class="p">,</span> <span class="n">s3_SHOTS</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span>
+      <span class="s2">&quot;  typical scatter sqrt(N*(1/4)*(3/4)) =&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s3_SHOTS</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">/</span> <span class="mi">16</span><span class="p">),</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_test_with</span><span class="p">(</span><span class="n">gate</span><span class="p">):</span>
+    <span class="c1"># the same test, but with Q prepared by a different gate</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gate</span><span class="p">,</span> <span class="n">Q</span><span class="p">)</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">qc</span><span class="o">.</span><span class="n">compose</span><span class="p">(</span><span class="n">s3_prot</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">gate</span><span class="o">.</span><span class="n">inverse</span><span class="p">(),</span> <span class="n">B</span><span class="p">)</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Result&quot;</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">add_register</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="k">for</span> <span class="n">s3_k</span><span class="p">,</span> <span class="p">(</span><span class="n">s3_label</span><span class="p">,</span> <span class="n">s3_g</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="s2">&quot;U = I (Q = |0&gt;)&quot;</span><span class="p">,</span> <span class="n">UGate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span>
+                                         <span class="p">(</span><span class="s2">&quot;U = H (Q = |+&gt;)&quot;</span><span class="p">,</span> <span class="n">UGate</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">)),</span>
+                                         <span class="p">(</span><span class="s2">&quot;U = RY(1.2)&quot;</span><span class="p">,</span> <span class="n">UGate</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))]):</span>
+    <span class="n">s3_c</span> <span class="o">=</span> <span class="n">s3_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">s3_test_with</span><span class="p">(</span><span class="n">s3_g</span><span class="p">),</span> <span class="n">shots</span><span class="o">=</span><span class="n">s3_SHOTS</span><span class="p">,</span>
+                      <span class="n">seed_simulator</span><span class="o">=</span><span class="p">[</span><span class="mi">11</span><span class="p">,</span> <span class="mi">2222</span><span class="p">,</span> <span class="mi">98765</span><span class="p">][</span><span class="n">s3_k</span><span class="p">])</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">s3_label</span><span class="si">:</span><span class="s2">16s</span><span class="si">}</span><span class="s2"> (a,b) counts:&quot;</span><span class="p">,</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">marginal_distribution</span><span class="p">(</span><span class="n">s3_c</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">items</span><span class="p">())),</span>
+          <span class="s2">&quot;  Result=0 fraction:&quot;</span><span class="p">,</span> <span class="n">marginal_distribution</span><span class="p">(</span><span class="n">s3_c</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">s3_SHOTS</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;checkpoint: 1800 shots -&gt; expected count per (a, b) =&quot;</span><span class="p">,</span> <span class="mi">1800</span> <span class="o">/</span> <span class="mi">4</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 4: Alice's outcomes are uniform
+============================================================
+marginal on (a, b), key = 'b a': {'00': 1007, '01': 1014, '10': 973, '11': 1006}
+expected per outcome: N/4 = 1000.0   typical scatter sqrt(N*(1/4)*(3/4)) = 27.4
+U = I (Q = |0&gt;)  (a,b) counts: {'00': 976, '01': 1000, '10': 1019, '11': 1005}   Result=0 fraction: 1.0
+U = H (Q = |+&gt;)  (a,b) counts: {'00': 1029, '01': 1036, '10': 978, '11': 957}   Result=0 fraction: 1.0
+U = RY(1.2)      (a,b) counts: {'00': 996, '01': 1011, '10': 947, '11': 1046}   Result=0 fraction: 1.0
+checkpoint: 1800 shots -&gt; expected count per (a, b) = 450.0
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="step-5" aria-labelledby="h-step-5">
+<div class="progress"><span class="plabel">Step 5 of 5</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-step-5" tabindex="-1">Step 5: Further discussion</h2>
+
+<p class="part">Intuition</p>
+<p>We now know teleportation works. What is it <em>for</em>? Teleportation does not compute anything and does not make anything faster. It is a way of <strong>moving</strong> a qubit from Alice to Bob, paid for with one e-bit and two classical bits. So it is useful exactly as far as sending quantum information is useful. Its appeal is that the hard part, sharing e-bits, can be done in advance and checked, while the precious qubit itself never travels through a noisy channel.</p>
+
+<p class="part">The concrete case</p>
+<figure>
+<svg viewBox="0 0 680 270" role="img" aria-label="Entanglement distillation: six noisy e-bits are distilled into two good e-bits, which then teleport two qubits using four classical bits; below, gate teleportation applies an operation instead of only moving the state">
+  <text x="20" y="24" class="ts s-muted" font-size="12" font-weight="600">illustrative ratio: 3 noisy → 1 good</text>
+  <!-- noisy e-bits -->
+  <g class="l-faint" stroke-width="2" stroke-dasharray="3 3">
+    <line x1="30" y1="50" x2="110" y2="50"/><line x1="30" y1="72" x2="110" y2="72"/><line x1="30" y1="94" x2="110" y2="94"/>
+    <line x1="30" y1="116" x2="110" y2="116"/><line x1="30" y1="138" x2="110" y2="138"/><line x1="30" y1="160" x2="110" y2="160"/>
+  </g>
+  <g class="s-muted">
+    <circle cx="30" cy="50" r="4"/><circle cx="110" cy="50" r="4"/><circle cx="30" cy="72" r="4"/><circle cx="110" cy="72" r="4"/>
+    <circle cx="30" cy="94" r="4"/><circle cx="110" cy="94" r="4"/><circle cx="30" cy="116" r="4"/><circle cx="110" cy="116" r="4"/>
+    <circle cx="30" cy="138" r="4"/><circle cx="110" cy="138" r="4"/><circle cx="30" cy="160" r="4"/><circle cx="110" cy="160" r="4"/>
+  </g>
+  <text x="70" y="186" class="ts s-muted" font-size="12" text-anchor="middle">6 noisy e-bits</text>
+  <line x1="122" y1="105" x2="160" y2="105" class="l-muted" stroke-width="1.5"/>
+  <polygon points="160,100 170,105 160,110" class="s-muted"/>
+  <rect x="172" y="78" width="120" height="54" rx="8" class="f-panel"/><rect x="172" y="78" width="120" height="54" rx="8" class="l-muted" stroke-width="1.2"/>
+  <text x="232" y="102" class="ts s-ink" font-size="13" text-anchor="middle">distillation</text>
+  <text x="232" y="120" class="ts s-muted" font-size="11" text-anchor="middle">LOCC, may retry</text>
+  <line x1="292" y1="105" x2="322" y2="105" class="l-muted" stroke-width="1.5"/>
+  <polygon points="322,100 332,105 322,110" class="s-muted"/>
+  <!-- good e-bits -->
+  <line x1="344" y1="88" x2="424" y2="88" class="l-keep" stroke-width="3"/><circle cx="344" cy="88" r="5" class="s-keep"/><circle cx="424" cy="88" r="5" class="s-keep"/>
+  <line x1="344" y1="122" x2="424" y2="122" class="l-keep" stroke-width="3"/><circle cx="344" cy="122" r="5" class="s-keep"/><circle cx="424" cy="122" r="5" class="s-keep"/>
+  <text x="384" y="150" class="ts s-keep" font-size="12" text-anchor="middle">2 good e-bits</text>
+  <line x1="436" y1="105" x2="466" y2="105" class="l-muted" stroke-width="1.5"/>
+  <polygon points="466,100 476,105 466,110" class="s-muted"/>
+  <rect x="478" y="70" width="190" height="70" rx="8" class="f-gate-soft"/><rect x="478" y="70" width="190" height="70" rx="8" class="l-gate" stroke-width="1.2"/>
+  <text x="573" y="96" class="ts s-gate" font-size="13" text-anchor="middle">teleport 2 qubits</text>
+  <text x="573" y="118" class="ts s-other" font-size="12" text-anchor="middle">+ 4 classical bits</text>
+  <!-- gate teleportation -->
+  <line x1="12" y1="206" x2="668" y2="206" class="l-faint" stroke-width="1"/>
+  <text x="20" y="232" class="ts s-ink" font-size="13" font-weight="600">gate teleportation:</text>
+  <text x="150" y="232" class="ts s-ink" font-size="13">a specially prepared resource state + the same measure-and-correct pattern</text>
+  <text x="150" y="254" class="ts s-ink" font-size="13">→ Bob ends with <tspan class="t s-gate">G|ψ⟩</tspan> instead of <tspan class="t s-keep">|ψ⟩</tspan>: an <tspan font-style="italic">operation</tspan> is teleported.</text>
+</svg>
+<figcaption>Top: grey dashed pairs are imperfect e-bits; teal pairs are high-quality e-bits; blue is the teleportation that uses them; amber is the classical communication. Bottom: the one-line idea of gate teleportation.</figcaption>
+</figure>
+
+<p class="part">Definition</p>
+<ul>
+  <li><strong>Protocol vs. application.</strong> An application solves a problem someone cares about (factoring, simulation, secure key distribution). A protocol is a procedure that achieves a communication task. Teleportation is the second kind: it turns <em>1 e-bit + 2 classical bits</em> into <em>1 qubit of quantum communication</em>.</li>
+  <li><strong>Resource count.</strong> Teleporting \(n\) qubits uses up \(n\) e-bits and sends \(2n\) classical bits. Each e-bit is consumed: afterwards \(\mathsf{A}\) is in \(|a\rangle\) and no longer entangled with \(\mathsf{B}\).</li>
+  <li><strong>Entanglement distillation.</strong> A procedure using local operations and classical communication that turns many noisy (imperfect) e-bits into fewer, nearly perfect ones.</li>
+  <li><strong>Gate teleportation.</strong> A close relative of teleportation in which the resource state and corrections are chosen so that Bob receives \(G|\psi\rangle\) for some gate \(G\): the protocol applies an operation instead of only moving the state.</li>
+</ul>
+
+<p class="part">Derivation</p>
+<h3>Why distil e-bits instead of sending the qubit directly?</h3>
+<ol>
+  <li>Sending \(\mathsf{Q}\) itself through a noisy channel damages it, and there is no second copy (no-cloning). If it is lost, it is lost.</li>
+  <li>E-bits are interchangeable: any \(|\phi^+\rangle\) will do. So we can send many halves of e-bits through the same noisy channel, throw away failures, distil the rest, and simply try again if something goes wrong. Nothing precious is at risk.</li>
+  <li>Once a high-quality e-bit is in place, teleportation needs only the classical channel, which can be made reliable with ordinary error correction.</li>
+  <li>The quality of the e-bit matters directly. The code replaces the e-bit by \(|\phi^-\rangle = \tfrac{1}{\sqrt2}(|00\rangle - |11\rangle)\) (a \(Z\) error on \(\mathsf{B}\)) in 20% of shots and teleports \(|+\rangle\). An undetected \(Z\) error turns \(|+\rangle\) into \(|-\rangle\), so those shots fail the test: success \(= 1 - 0.2 = 0.8\).</li>
+</ol>
+
+<p class="part">Verification</p>
+<ul>
+  <li>Resource counts from the code: 1 qubit → (1 e-bit, 2 bits); 3 → (3, 6); 5 → (5, 10). ✓</li>
+  <li>Faulty e-bit run: 3200 good shots all give Result 0; 800 faulty shots all give Result 1; success fraction \(3200/4000 = 0.8\). ✓</li>
+</ul>
+
+<p class="part">What it means</p>
+<p>The source suggests teleportation could one day be a standard way to send quantum information: build up a store of distilled e-bits, then teleport. More broadly, the measure-and-correct pattern of teleportation is a cornerstone of quantum information. Variations of it turn up again and again, for example in gate teleportation and in measurement-based approaches to computation.</p>
+
+<p class="part">Digest</p>
+<p class="takeaway">Takeaway: teleportation is a communication protocol (1 e-bit + 2 classical bits → 1 qubit sent); distillation makes the e-bits reliable, and the same pattern can teleport gates as well as states.</p>
+
+<div class="checkpoint" data-answer="15" data-tol="0.01">
+  <h3>Checkpoint</h3>
+  <p>Alice wants to teleport 5 qubits to Bob. Their distillation procedure turns 3 noisy e-bits into 1 good e-bit. How many noisy e-bits do they need? (Then: how many classical bits does Alice send?)</p>
+  <div class="cp-controls">
+    <label>noisy e-bits = <input class="cp-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="e.g. 8"></label>
+    <button type="button" class="btn cp-check">Check</button>
+    <button type="button" class="btn quiet cp-tried">I've tried it</button>
+  </div>
+  <p class="cp-feedback" aria-live="polite"></p>
+  <details>
+    <summary>Answer and working</summary>
+    <p><strong>15 noisy e-bits; 10 classical bits.</strong> Each teleported qubit consumes 1 good e-bit, so 5 good e-bits are needed. At 3 noisy per good one: \(5 \times 3 = 15\). Teleportation then sends 2 classical bits per qubit: \(2 \times 5 = 10\) (distillation itself also needs some classical communication, not counted here).</p>
+  </details>
+</div>
+
+<details class="codeblock"><summary><span class="code-tag">Python</span> Code for step 5</summary><p class="code-note">Open this after you have answered the checkpoint: the comments and output show the answer. The code runs in order with the earlier steps (the full script is <code>code_sections/sitting3.py</code>, run after <code>setup.py</code>).</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="n">show</span><span class="p">(</span><span class="s2">&quot;Step 5: Further discussion&quot;</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_resources</span><span class="p">(</span><span class="n">n_qubits</span><span class="p">):</span>
+    <span class="c1"># each teleported qubit burns one e-bit and needs two classical bits</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s2">&quot;e-bits&quot;</span><span class="p">:</span> <span class="n">n_qubits</span><span class="p">,</span> <span class="s2">&quot;classical bits&quot;</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">n_qubits</span><span class="p">}</span>
+<span class="k">for</span> <span class="n">s3_n</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;teleport </span><span class="si">{</span><span class="n">s3_n</span><span class="si">}</span><span class="s2"> qubit(s):&quot;</span><span class="p">,</span> <span class="n">s3_resources</span><span class="p">(</span><span class="n">s3_n</span><span class="p">))</span>
+<span class="c1"># Why e-bit quality matters: suppose that with probability p the shared pair</span>
+<span class="c1"># is |phi-&gt; = (|00&gt; - |11&gt;)/sqrt2 instead of |phi+&gt; (a Z error on B).</span>
+<span class="c1"># Teleport Q = |+&gt; and test with H on B: the error turns |+&gt; into |-&gt;, so Result = 1.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_plus_test</span><span class="p">(</span><span class="n">bad_ebit</span><span class="p">):</span>
+    <span class="n">qc</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>                                       <span class="c1"># Q = |+&gt;</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">A</span><span class="p">);</span> <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>                          <span class="c1"># |phi+&gt;</span>
+    <span class="k">if</span> <span class="n">bad_ebit</span><span class="p">:</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>                                   <span class="c1"># ... or |phi-&gt; if the e-bit is faulty</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">);</span> <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">a</span><span class="p">);</span> <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">qc</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">qc</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">b</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+        <span class="n">qc</span><span class="o">.</span><span class="n">z</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>                                       <span class="c1"># undo the H that made |+&gt;</span>
+    <span class="n">R</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Result&quot;</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">add_register</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">R</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">qc</span>
+
+<span class="n">s3_p_bad</span> <span class="o">=</span> <span class="mf">0.2</span>
+<span class="n">s3_n_bad</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">s3_p_bad</span> <span class="o">*</span> <span class="n">s3_SHOTS</span><span class="p">)</span>
+<span class="n">s3_zero</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="k">for</span> <span class="n">s3_flag</span><span class="p">,</span> <span class="n">s3_n</span> <span class="ow">in</span> <span class="p">[(</span><span class="kc">False</span><span class="p">,</span> <span class="n">s3_SHOTS</span> <span class="o">-</span> <span class="n">s3_n_bad</span><span class="p">),</span> <span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">s3_n_bad</span><span class="p">)]:</span>
+    <span class="n">s3_c</span> <span class="o">=</span> <span class="n">s3_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">s3_plus_test</span><span class="p">(</span><span class="n">s3_flag</span><span class="p">),</span> <span class="n">shots</span><span class="o">=</span><span class="n">s3_n</span><span class="p">,</span> <span class="n">seed_simulator</span><span class="o">=</span><span class="n">s3_SEED</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+    <span class="n">s3_r</span> <span class="o">=</span> <span class="n">marginal_distribution</span><span class="p">(</span><span class="n">s3_c</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;e-bit </span><span class="si">{</span><span class="s1">&#39;|phi-&gt;&#39;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">s3_flag</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;|phi+&gt;&#39;</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">s3_n</span><span class="si">}</span><span class="s2"> shots, Result counts </span><span class="si">{</span><span class="nb">dict</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">s3_r</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">s3_zero</span> <span class="o">+=</span> <span class="n">s3_r</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;with </span><span class="si">{</span><span class="n">s3_p_bad</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2"> faulty e-bits: success fraction = </span><span class="si">{</span><span class="n">s3_zero</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">s3_SHOTS</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="c1"># checkpoint: 5 qubits, 3 noisy e-bits distilled into 1 good e-bit</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;checkpoint: noisy e-bits for 5 qubits at 3 per good e-bit =&quot;</span><span class="p">,</span> <span class="mi">5</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span>
+      <span class="s2">&quot;; classical bits sent =&quot;</span><span class="p">,</span> <span class="n">s3_resources</span><span class="p">(</span><span class="mi">5</span><span class="p">)[</span><span class="s2">&quot;classical bits&quot;</span><span class="p">])</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Step 5: Further discussion
+============================================================
+teleport 1 qubit(s): {'e-bits': 1, 'classical bits': 2}
+teleport 3 qubit(s): {'e-bits': 3, 'classical bits': 6}
+teleport 5 qubit(s): {'e-bits': 5, 'classical bits': 10}
+e-bit |phi+&gt;: 3200 shots, Result counts {'0': 3200}
+e-bit |phi-&gt;: 800 shots, Result counts {'1': 800}
+with 20% faulty e-bits: success fraction = 0.8
+checkpoint: noisy e-bits for 5 qubits at 3 per good e-bit = 15 ; classical bits sent = 10
+</pre></details></details>
+</section>
+
+<!-- ======================================================= -->
+<section class="step" id="consolidation" aria-labelledby="h-consolidation">
+<div class="progress"><span class="plabel">Consolidation</span><span class="dots" aria-label="Progress"></span></div>
+<h2 id="h-consolidation" tabindex="-1">Consolidation</h2>
+
+<h3>Digest of the sitting</h3>
+<ul>
+  <li><strong>Circuit:</strong> registers \(\mathsf{Q},\mathsf{A},\mathsf{B}\) are Qiskit qubits 0, 1, 2 and \(a, b\) are bits 0, 1; a basis label reads \(\mathsf{B}\,\mathsf{A}\,\mathsf{Q}\), index \(\mathsf{Q} + 2\mathsf{A} + 4\mathsf{B}\).</li>
+  <li><strong>Dynamic circuit:</strong> <code>with qc.if_test((a, 1)): qc.x(B)</code> and <code>with qc.if_test((b, 1)): qc.z(B)</code>; Bob applies \(Z^bX^a\), decided by bits measured mid-circuit.</li>
+  <li><strong>Test:</strong> prepare \(U|0\rangle\) with a random <code>UGate</code>, teleport, apply \(U^\dagger\) to \(\mathsf{B}\), measure: Result is 0 in all 4000 shots.</li>
+  <li><strong>Uniform outcomes:</strong> each \((a,b)\) appears with probability \(\tfrac14\) for any input; the classical message on its own says nothing about the state.</li>
+  <li><strong>Meaning:</strong> teleportation is a protocol, 1 e-bit + 2 bits → 1 qubit sent; distillation can supply good e-bits; gate teleportation moves operations.</li>
+</ul>
+<p><strong>The distinction to keep:</strong> the two classical bits are uniformly random and useless alone; the e-bit is useless without them. Only together do they carry the qubit, and both are used up in the process.</p>
+
+<h3>Check questions</h3>
+<p>Work them by hand first. The code box below has matching fill-in variables (<code>my_3a</code>, <code>my_3b</code>, <code>my_3c</code>).</p>
+<ol type="a">
+  <li>Bob forgets the \(Z\) correction entirely (he still applies \(X\) when \(a = 1\)). \(\mathsf{Q}\) starts in \(|+\rangle\), and the test applies \(H\) to \(\mathsf{B}\) and measures. What fraction of shots give Result \(= 0\)?</li>
+  <li>\(\mathsf{Q}\) starts in \(0.6|0\rangle + 0.8|1\rangle\). Before Alice's bits reach him, Bob measures \(\mathsf{B}\) in the standard basis. What is the probability of outcome 0?</li>
+  <li>Alice teleports a 3-qubit register to Bob, one qubit at a time. How many classical bits does she send?</li>
+</ol>
+
+<details>
+  <summary>Answer key (open after trying)</summary>
+  <h3>(a) \(1/2\)</h3>
+  <p>When \(b = 0\) (half the shots) no \(Z\) was needed, so Bob holds \(|+\rangle\), \(H|+\rangle = |0\rangle\), Result 0. When \(b = 1\) (the other half) Bob is left with \(Z|+\rangle = |-\rangle\), and \(H|-\rangle = |1\rangle\), Result 1. So \(\tfrac12\cdot 1 + \tfrac12\cdot 0 = \tfrac12\). (Had the input been \(|0\rangle\), the missing \(Z\) would go unnoticed, since \(Z|0\rangle = |0\rangle\): another reason to test with a random \(U\).)</p>
+
+  <h3>(b) \(1/2\)</h3>
+  <p>From Step 2, Bob's four possible states are \(0.6|0\rangle \pm 0.8|1\rangle\) and \(\pm0.8|0\rangle + 0.6|1\rangle\), each with probability \(\tfrac14\). Their probabilities of 0 are \(0.36, 0.36, 0.64, 0.64\), so \(\Pr(0) = \tfrac14(0.36+0.36+0.64+0.64) = \tfrac12\). Without the bits, Bob's qubit looks like a fair coin whatever the input: no information reaches him before the classical message does.</p>
+
+  <h3>(c) 6</h3>
+  <p>Two classical bits per teleported qubit: \(2\times 3 = 6\), and 3 e-bits are used up.</p>
+</details>
+
+<details class="codeblock" open><summary><span class="code-tag">Python</span> Check questions in code (fill in your answers, then run)</summary><p class="code-note">Replace each <code>None</code> with your answer (fractions such as <code>1/2</code> are fine) and run. Set the <code>SHOW_ANSWERS_3</code> switch to <code>True</code> to print the key.</p><div class="code-wrap"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre class="hl"><code><span class="c1"># ============================================================</span>
+<span class="c1"># SITTING 3 CHECK QUESTIONS</span>
+<span class="c1">#   (a) Bob forgets the Z correction entirely (he still applies X when a = 1).</span>
+<span class="c1">#       Q starts in |+&gt; and the test applies H to B and measures.</span>
+<span class="c1">#       Fraction of shots with Result = 0 = ?</span>
+<span class="c1">#   (b) Q = 0.6|0&gt; + 0.8|1&gt;. Before Alice&#39;s bits reach him, Bob measures B</span>
+<span class="c1">#       in the standard basis. Probability of outcome 0 = ?</span>
+<span class="c1">#   (c) Alice teleports a 3-qubit register to Bob. Classical bits sent = ?</span>
+<span class="c1"># Write fractions as numbers, e.g. 1/2.</span>
+<span class="c1"># ============================================================</span>
+<span class="n">my_3a</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">my_3b</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">my_3c</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="n">SHOW_ANSWERS_3</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">s3_check</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">mine</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">tol</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mine</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">) not answered&quot;</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">complex</span><span class="p">(</span><span class="n">mine</span><span class="p">)</span> <span class="o">-</span> <span class="n">right</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">tol</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;(</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">) &quot;</span> <span class="o">+</span> <span class="p">(</span><span class="s2">&quot;correct&quot;</span> <span class="k">if</span> <span class="n">ok</span> <span class="k">else</span> <span class="s2">&quot;not yet, try again&quot;</span><span class="p">))</span>
+
+<span class="n">show</span><span class="p">(</span><span class="s2">&quot;Checking your sitting 3 answers&quot;</span><span class="p">)</span>
+<span class="c1"># (a) the protocol without its Z correction, Q = |+&gt;</span>
+<span class="n">s3_qa</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="n">s3_qa</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">Q</span><span class="p">);</span> <span class="n">s3_qa</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">A</span><span class="p">);</span> <span class="n">s3_qa</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">);</span> <span class="n">s3_qa</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">A</span><span class="p">);</span> <span class="n">s3_qa</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span>
+<span class="n">s3_qa</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">a</span><span class="p">);</span> <span class="n">s3_qa</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">Q</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">s3_qa</span><span class="o">.</span><span class="n">if_test</span><span class="p">((</span><span class="n">a</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+    <span class="n">s3_qa</span><span class="o">.</span><span class="n">x</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="n">s3_qa</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="n">B</span><span class="p">)</span>
+<span class="n">s3_Ra</span> <span class="o">=</span> <span class="n">ClassicalRegister</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">&quot;Result&quot;</span><span class="p">)</span>
+<span class="n">s3_qa</span><span class="o">.</span><span class="n">add_register</span><span class="p">(</span><span class="n">s3_Ra</span><span class="p">)</span>
+<span class="n">s3_qa</span><span class="o">.</span><span class="n">measure</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">s3_Ra</span><span class="p">)</span>
+<span class="n">s3_ca</span> <span class="o">=</span> <span class="n">s3_sim</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">s3_qa</span><span class="p">,</span> <span class="n">shots</span><span class="o">=</span><span class="n">s3_SHOTS</span><span class="p">,</span> <span class="n">seed_simulator</span><span class="o">=</span><span class="n">s3_SEED</span><span class="p">)</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_counts</span><span class="p">()</span>
+<span class="n">s3_frac_a</span> <span class="o">=</span> <span class="n">marginal_distribution</span><span class="p">(</span><span class="n">s3_ca</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;0&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">/</span> <span class="n">s3_SHOTS</span>
+<span class="c1"># (b) Bob&#39;s qubit before any correction: Pr(B = 0) from the state before Alice measures</span>
+<span class="n">s3_pre_b</span> <span class="o">=</span> <span class="n">QuantumCircuit</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">s3_pre_b</span><span class="o">.</span><span class="n">initialize</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">],</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">s3_pre_b</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span> <span class="n">s3_pre_b</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">);</span> <span class="n">s3_pre_b</span><span class="o">.</span><span class="n">cx</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="n">s3_pre_b</span><span class="o">.</span><span class="n">h</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">s3_prob_b</span> <span class="o">=</span> <span class="n">Statevector</span><span class="p">(</span><span class="n">s3_pre_b</span><span class="p">)</span><span class="o">.</span><span class="n">probabilities</span><span class="p">([</span><span class="mi">2</span><span class="p">])[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">s3_check</span><span class="p">(</span><span class="s2">&quot;a&quot;</span><span class="p">,</span> <span class="n">my_3a</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">)</span>
+<span class="n">s3_check</span><span class="p">(</span><span class="s2">&quot;b&quot;</span><span class="p">,</span> <span class="n">my_3b</span><span class="p">,</span> <span class="n">s3_prob_b</span><span class="p">,</span> <span class="mf">0.005</span><span class="p">)</span>
+<span class="n">s3_check</span><span class="p">(</span><span class="s2">&quot;c&quot;</span><span class="p">,</span> <span class="n">my_3c</span><span class="p">,</span> <span class="n">s3_resources</span><span class="p">(</span><span class="mi">3</span><span class="p">)[</span><span class="s2">&quot;classical bits&quot;</span><span class="p">],</span> <span class="mf">0.01</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">SHOW_ANSWERS_3</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Answer key&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(a) b = 0 (half the shots): Bob holds |+&gt;, H gives |0&gt;, Result 0.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    b = 1 (half the shots): Bob holds Z|+&gt; = |-&gt;, H gives |1&gt;, Result 1.&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    exact 1/2; simulated:&quot;</span><span class="p">,</span> <span class="n">s3_frac_a</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(b) Bob&#39;s four branch states (Step 2) have |entry at 0|^2 = 0.36, 0.36, 0.64, 0.64,&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;    each branch has probability 1/4: (0.36 + 0.36 + 0.64 + 0.64)/4 = 1/2; computed:&quot;</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">s3_prob_b</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;(c) two classical bits per teleported qubit: 2 x 3 =&quot;</span><span class="p">,</span> <span class="n">s3_resources</span><span class="p">(</span><span class="mi">3</span><span class="p">)[</span><span class="s2">&quot;classical bits&quot;</span><span class="p">],</span>
+          <span class="s2">&quot;(and 3 e-bits are used up)&quot;</span><span class="p">)</span>
+</code></pre></div><details class="code-out"><summary>Output</summary><pre class="out">
+============================================================
+Checking your sitting 3 answers
+============================================================
+(a) not answered
+(b) not answered
+(c) not answered
+</pre></details></details>
+
+<h3>Next</h3>
+<p><strong>Next: <a href="sitting4_superdense_coding.html">Sitting 4: Superdense coding</a>.</strong> Teleportation spends 1 e-bit and 2 classical bits to send 1 qubit. Superdense coding runs the trade the other way: 1 e-bit and 1 qubit sent to transmit 2 classical bits.</p>
+</section>
+
+<p class="sub" style="margin-top:40px">Source: John Watrous, <em>Basics of quantum information</em>, Lesson 4 “Entanglement in action” (“Quantum teleportation”: “Further discussion”; Qiskit implementation: the teleportation circuit and its test), IBM Quantum Learning. Explanations, diagrams, worked numbers and code on this page are written for this course. Back to the <a href="index.html">Lesson 04 contents</a>.</p>
+
+</main>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var panels = Array.prototype.slice.call(document.querySelectorAll('section.step'));
+    if (panels.length < 2) return;
+    var LAST = panels.length - 1;            /* the consolidation panel */
+    var KEY = 'lesson04-sitting3-progress-v1';
+    var unlocked = 0, current = 0;           /* unlocked = highest panel index the learner may open */
+
+    try {
+      var saved = JSON.parse(window.localStorage.getItem(KEY) || 'null');
+      if (saved && typeof saved.u === 'number' && typeof saved.c === 'number') {
+        unlocked = Math.max(0, Math.min(LAST, Math.floor(saved.u)));
+        current = Math.max(0, Math.min(unlocked, Math.floor(saved.c)));
+      }
+    } catch (e) {}
+    function save() {
+      try { window.localStorage.setItem(KEY, JSON.stringify({ u: unlocked, c: current })); } catch (e) {}
+    }
+
+    /* small arithmetic parser: numbers, + - * /, parentheses, √ or sqrt */
+    function evaluate(raw) {
+      var s = String(raw).toLowerCase().replace(/[−–—]/g, '-').replace(/[×·]/g, '*')
+                         .replace(/sqrt/g, '√').replace(/\s+/g, '').replace(/°$/, '');
+      if (!s) return null;
+      var i = 0;
+      function peek() { return s.charAt(i); }
+      function num() {
+        var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+        if (!m) throw new Error('bad');
+        i += m[0].length; return parseFloat(m[0]);
+      }
+      function factor() {
+        var c = peek();
+        if (c === '+') { i++; return factor(); }
+        if (c === '-') { i++; return -factor(); }
+        if (c === '√') { i++; return Math.sqrt(factor()); }
+        if (c === '(') { i++; var v = expr(); if (peek() !== ')') throw new Error('bad'); i++; return v; }
+        return num();
+      }
+      function term() {
+        var v = factor();
+        for (;;) {
+          var c = peek();
+          if (c === '*' || c === '/') { i++; var w = factor(); v = (c === '*') ? v * w : v / w; }
+          else if (c === '√' || c === '(') { v = v * factor(); }
+          else return v;
+        }
+      }
+      function expr() {
+        var v = term();
+        for (;;) {
+          var c = peek();
+          if (c === '+' || c === '-') { i++; var w = term(); v = (c === '+') ? v + w : v - w; }
+          else return v;
+        }
+      }
+      try { var v = expr(); return (i === s.length && isFinite(v)) ? v : null; } catch (e) { return null; }
+    }
+
+    /* progress dots and Back / Next controls in every panel */
+    panels.forEach(function (panel, idx) {
+      var dots = panel.querySelector('.dots');
+      if (dots) {
+        panels.forEach(function (_, j) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'dot' + (j === LAST ? ' final' : '');
+          b.setAttribute('data-go', String(j));
+          b.setAttribute('aria-label', j === LAST ? 'Consolidation' : 'Step ' + (j + 1));
+          b.addEventListener('click', function () { go(j, true); });
+          dots.appendChild(b);
+        });
+      }
+      var nav = document.createElement('div');
+      nav.className = 'stepnav';
+      nav.innerHTML = '<button type="button" class="btn quiet nav-back">← Back</button>' +
+                      '<span class="nav-status" aria-live="polite"></span>' +
+                      (idx < LAST ? '<button type="button" class="btn nav-next">' +
+                        (idx === LAST - 1 ? 'Go to consolidation →' : 'Next step →') + '</button>' : '');
+      panel.appendChild(nav);
+      nav.querySelector('.nav-back').addEventListener('click', function () { go(idx - 1, true); });
+      var nx = nav.querySelector('.nav-next');
+      if (nx) nx.addEventListener('click', function () { go(idx + 1, true); });
+    });
+
+    /* checkpoints: committing (a typed answer or "I've tried it") unlocks the next panel */
+    Array.prototype.slice.call(document.querySelectorAll('.checkpoint')).forEach(function (cp) {
+      var panel = cp.closest('section.step');
+      var idx = panels.indexOf(panel);
+      var input = cp.querySelector('.cp-input');
+      var fb = cp.querySelector('.cp-feedback');
+      var target = parseFloat(cp.getAttribute('data-answer'));
+      var tol = parseFloat(cp.getAttribute('data-tol') || '0.005');
+      var alts = (cp.getAttribute('data-alt') || '').split('|').filter(Boolean).map(function (a) {
+        return a.toLowerCase().replace(/\s+/g, '');
+      });
+      function say(text, cls) { fb.textContent = text; fb.className = 'cp-feedback' + (cls ? ' ' + cls : ''); }
+      cp.querySelector('.cp-check').addEventListener('click', function () {
+        var raw = input.value;
+        var key = raw.toLowerCase().replace(/\s+/g, '').replace(/−/g, '-');
+        var ok;
+        if (alts.indexOf(key) !== -1) { ok = true; }
+        else if (isNaN(target)) { ok = false; }
+        else {
+          var v = evaluate(raw);
+          if (v === null) {
+            say('Type a number (for example 0.5, 1/2, -1 or (2+√3)/4), or press “I’ve tried it”.', '');
+            return;
+          }
+          ok = Math.abs(v - target) <= tol;
+        }
+        if (ok) say('Correct. Open the working below to compare your reasoning; the next step is now open.', 'ok');
+        else say('Not yet. Your answer is recorded and the next step is open, but first open the working below to see where it differs.', 'no');
+        commit(idx);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); cp.querySelector('.cp-check').click(); }
+      });
+      cp.querySelector('.cp-tried').addEventListener('click', function () {
+        say('Noted. Open the working below and compare it with what you wrote; the next step is now open.', '');
+        commit(idx);
+      });
+    });
+
+    function commit(idx) {
+      if (unlocked < idx + 1) unlocked = Math.min(LAST, idx + 1);
+      save(); render();
+    }
+
+    function go(j, user) {
+      if (j < 0 || j > unlocked || j > LAST) return;
+      current = j; save(); render();
+      if (user) {
+        var top = panels[j].getBoundingClientRect().top + window.pageYOffset - 8;
+        window.scrollTo(0, Math.max(0, top));
+        var h = panels[j].querySelector('h2');
+        if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
+      }
+    }
+
+    function render() {
+      panels.forEach(function (panel, idx) {
+        panel.classList.toggle('is-current', idx === current);
+        Array.prototype.slice.call(panel.querySelectorAll('.dot')).forEach(function (d) {
+          var j = parseInt(d.getAttribute('data-go'), 10);
+          d.classList.toggle('is-here', j === current);
+          d.classList.toggle('is-open', j <= unlocked);
+          d.disabled = j > unlocked;
+          if (j === current) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        var back = panel.querySelector('.nav-back');
+        if (back) back.disabled = idx === 0;
+        var nx = panel.querySelector('.nav-next');
+        if (nx) nx.disabled = idx >= unlocked;
+        var st = panel.querySelector('.nav-status');
+        if (st) {
+          st.textContent = (idx < LAST && idx >= unlocked)
+            ? 'Answer the checkpoint, or press “I’ve tried it”, to open the next step.'
+            : (idx === LAST ? 'All five steps done.' : '');
+        }
+      });
+    }
+
+    render();
+    root.classList.add('paced');
+  } catch (err) {
+    root.classList.remove('paced');   /* fall back to showing every step */
+  }
+})();
+</script>
+
+<script id="code-copy">
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.copy-code'); if (!b) return;
+  var t = b.parentNode.querySelector('pre.hl').innerText;
+  var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+  try { navigator.clipboard.writeText(t).then(done, done); } catch (err) { done(); }
+});
+</script>
+</body>
+</html>
